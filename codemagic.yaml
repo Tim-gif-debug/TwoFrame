@@ -3,6 +3,28 @@
 # icon.png and splash.png, native/ (TwoFrame's native helper in Swift) and scripts/.
 # Set up the same way as the game builds: the Codemagic App Store Connect integration named "Codemagic".
 workflows:
+  # Sends a build that is already processed in App Store Connect to App Review. Nothing is compiled.
+  # Set BUILD_ID to the build's App Store Connect id and VERSION to the version shown on the App Store.
+  ios-submit:
+    name: Maximum submit to App Store
+    instance_type: mac_mini_m2
+    max_build_duration: 30
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      vars:
+        BUILD_ID: 1de5f477-ea7e-41c4-a66e-0e8861cad045
+        VERSION: "1.1"
+    scripts:
+      - name: Submit for review
+        script: |
+          app-store-connect builds submit-to-app-store "$BUILD_ID" \
+            --platform IOS \
+            --version-string "$VERSION" \
+            --release-type AFTER_APPROVAL \
+            --cancel-previous-submissions \
+            --locale en-US \
+            --whats-new @file:release-notes-1.1.txt
   ios-app-store:
     name: Maximum iOS build
     instance_type: mac_mini_m2

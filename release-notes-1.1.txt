@@ -1,0 +1,15 @@
+A big update that makes editing on iPhone quicker and more fun.
+
+• New home screen: start a 9:16, 16:9, 1:1 or 4:5 video in one tap.
+• Pictures, text and stickers snap to the centre, the edges and each other, with guide lines.
+• The tool bar changes with what you select, and each kind of tool has its own colour.
+• Add text, music or a sticker straight from the timeline.
+• A faster timeline: pinch to zoom, clips close gaps on their own, and you can select several clips at once.
+• Better slow motion with Fast, Smooth and Ultra quality, plus one-tap speed ramps and frame holds.
+• One-tap motions such as Push in, Slide, Shake, Spin and Pop.
+• Beat Sync cuts your clips to the music.
+• 25 new effects, 12 new transitions and 22 new title styles, all with live previews.
+• 16 animated caption looks that you can edit word by word.
+• 18 new 3D stickers.
+• A clearer export screen that shows the time left.
+• Soft interface sounds you can turn off in Settings.
