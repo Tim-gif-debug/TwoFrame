@@ -14,7 +14,9 @@ workflows:
       vars:
         BUNDLE_ID: com.comicbookhistorians.twoframe
       node: 20
-      xcode: latest
+      # Xcode 27 only opens apps built on Apple's scene lifecycle, which this Capacitor 6 project does not use.
+      # Xcode 26 still builds it, and Apple accepts App Store builds made with Xcode 26 or later.
+      xcode: 26.4
       cocoapods: default
     scripts:
       - name: Arrange files
@@ -48,6 +50,9 @@ workflows:
           grep -n "TFBridgeViewController" ios/App/App/Base.lproj/Main.storyboard
           npx capacitor-assets generate --ios
           npx cap sync ios
+          # Newer Xcode refuses library targets that still ask for iOS 13 or 14; raise them to the app's iOS 17.
+          sed -i '' -E 's/IPHONEOS_DEPLOYMENT_TARGET = 1[0-6]\.[0-9];/IPHONEOS_DEPLOYMENT_TARGET = 17.0;/g' ios/App/Pods/Pods.xcodeproj/project.pbxproj
+          grep -c "IPHONEOS_DEPLOYMENT_TARGET = 17.0;" ios/App/Pods/Pods.xcodeproj/project.pbxproj || true
       - name: Apply signing
         script: |
           set -e
@@ -159,7 +164,14 @@ workflows:
           # Version shown on the App Store. Bump this for each update.
           agvtool new-marketing-version 1.1
       - name: Build
-        script: xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App --export-options-plist "$HOME/export_options.plist"
+        script: |
+          if ! xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App --export-options-plist "$HOME/export_options.plist"; then
+            echo "---- xcodebuild errors ----"
+            grep -h -E "error:|Error|requires a provisioning|No profiles|Signing for" /tmp/xcodebuild_logs/*.log | sort -u | head -60 || true
+            echo "---- end of xcodebuild log ----"
+            tail -n 60 /tmp/xcodebuild_logs/*.log || true
+            exit 1
+          fi
     cache:
       cache_paths:
         - $HOME/signkey
