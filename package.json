@@ -5,8 +5,7 @@
   "description": "TwoFrame video editor, iPhone app",
   "dependencies": {
     "@capacitor/core": "^6.1.2",
-    "@capacitor/ios": "^6.1.2",
-    "@capacitor/haptics": "^6.0.2"
+    "@capacitor/ios": "^6.1.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^6.1.2",
