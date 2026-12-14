@@ -205,3 +205,46 @@ workflows:
         auth: integration
         # Sends each build to TestFlight, so it can be installed on the phone for testing.
         submit_to_testflight: true
+
+  android-play:
+    name: Android Google Play build (Maximum Video Editor)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      android_signing:
+        - uscb_upload_key
+      vars:
+        PACKAGE_NAME: com.comicbookhistorians.twoframe
+        ANDROID_APP_NAME: "Maximum Video Editor"
+        ANDROID_ORIENTATION: portrait
+      node: 22
+      java: 21
+    scripts:
+      - name: Arrange files
+        script: |
+          rm -rf www assets android
+          mkdir -p www assets scripts
+          cp index.html www/index.html
+          cp community.json www/community.json
+          cp icon.png assets/icon.png
+          cp splash.png assets/splash.png
+          cp splash.png assets/splash-dark.png
+          curl -fsSL https://raw.githubusercontent.com/Tim-gif-debug/uscb-game/android/scripts/android-postadd.js -o scripts/android-postadd.js
+      - name: Install dependencies
+        script: |
+          node -e "const p=require('./package.json');p.dependencies={'@capacitor/core':'^8.5.0','@capacitor/android':'^8.5.0'};p.devDependencies={'@capacitor/cli':'^8.5.0','@capacitor/assets':'^3.0.5'};delete p.scripts;require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
+          rm -f package-lock.json
+          npm install
+      - name: Create the Android project
+        script: |
+          npx cap add android
+          node scripts/android-postadd.js
+          npx capacitor-assets generate --android
+          npx cap sync android
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
+      - name: Build the signed app bundle
+        script: |
+          cd android
+          ./gradlew bundleRelease -PversionCode=$BUILD_NUMBER -PversionName=1.0.$BUILD_NUMBER
+    artifacts:
+      - android/app/build/outputs/**/*.aab
