@@ -1,0 +1,13 @@
+The biggest update so far.
+
+• Edit moves: straight zoom, shake, smooth slow motion, ripple and a color grade. One tap each, or all of them on the beat of your song.
+• A simpler layout, with the buttons you use most in front.
+• New text looks made for edits: bold letters, strong glow, a small line over a big one, and full 3D when you want it.
+• Auto Cinema Captions writes your captions, picks the big words and styles every line.
+• Smooth Zoom: aim at a face, tap, and the picture glides there.
+• Fix stutter skips repeated frames, and slow motion is much smoother.
+• Watermark: put your name or logo on the whole video in one tap.
+• Beat Edit cuts your clips to a song, with 37 new transitions.
+• New color grades, including an Extreme group.
+• Effect Lab lets you mix effects and make your own transitions.
+• Compound clips: put several clips together, then double-tap to edit inside.

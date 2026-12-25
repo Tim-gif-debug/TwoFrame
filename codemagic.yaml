@@ -14,7 +14,7 @@ workflows:
     environment:
       vars:
         BUILD_ID: 1de5f477-ea7e-41c4-a66e-0e8861cad045
-        VERSION: "1.1"
+        VERSION: "1.2"
     scripts:
       - name: Submit for review
         script: |
@@ -24,7 +24,7 @@ workflows:
             --release-type AFTER_APPROVAL \
             --cancel-previous-submissions \
             --locale en-US \
-            --whats-new @file:release-notes-1.1.txt
+            --whats-new @file:release-notes-1.2.txt
   ios-app-store:
     name: Maximum iOS build
     instance_type: mac_mini_m2
@@ -184,7 +184,7 @@ workflows:
           cd ios/App
           agvtool new-version -all $BUILD_NUMBER
           # Version shown on the App Store. Bump this for each update.
-          agvtool new-marketing-version 1.1
+          agvtool new-marketing-version 1.2
       - name: Build
         script: |
           if ! xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App --export-options-plist "$HOME/export_options.plist"; then
@@ -206,6 +206,7 @@ workflows:
         # Sends each build to TestFlight, so it can be installed on the phone for testing.
         submit_to_testflight: true
 
+  # The Google Play app. Signed with the upload key kept in Codemagic under the name uscb_upload_key.
   android-play:
     name: Android Google Play build (Maximum Video Editor)
     instance_type: mac_mini_m2
@@ -216,12 +217,14 @@ workflows:
       vars:
         PACKAGE_NAME: com.comicbookhistorians.twoframe
         ANDROID_APP_NAME: "Maximum Video Editor"
-        ANDROID_ORIENTATION: portrait
+        # Version shown on Google Play. Bump this for each update.
+        VERSION_NAME: "1.2"
       node: 22
       java: 21
     scripts:
       - name: Arrange files
         script: |
+          set -e
           rm -rf www assets android
           mkdir -p www assets scripts
           cp index.html www/index.html
@@ -229,14 +232,16 @@ workflows:
           cp icon.png assets/icon.png
           cp splash.png assets/splash.png
           cp splash.png assets/splash-dark.png
-          curl -fsSL https://raw.githubusercontent.com/Tim-gif-debug/uscb-game/android/scripts/android-postadd.js -o scripts/android-postadd.js
+          cp android-postadd.js scripts/android-postadd.js
       - name: Install dependencies
         script: |
-          node -e "const p=require('./package.json');p.dependencies={'@capacitor/core':'^8.5.0','@capacitor/android':'^8.5.0'};p.devDependencies={'@capacitor/cli':'^8.5.0','@capacitor/assets':'^3.0.5'};delete p.scripts;require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
+          set -e
+          node -e "const p=require('./package.json');p.dependencies={'@capacitor/core':'8.7.2','@capacitor/android':'8.7.2'};p.devDependencies={'@capacitor/cli':'8.7.2','@capacitor/assets':'3.0.5'};delete p.scripts;require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
           rm -f package-lock.json
           npm install
       - name: Create the Android project
         script: |
+          set -e
           npx cap add android
           node scripts/android-postadd.js
           npx capacitor-assets generate --android
@@ -244,7 +249,10 @@ workflows:
           echo "sdk.dir=$ANDROID_SDK_ROOT" > android/local.properties
       - name: Build the signed app bundle
         script: |
+          set -e
           cd android
-          ./gradlew bundleRelease -PversionCode=$BUILD_NUMBER -PversionName=1.0.$BUILD_NUMBER
+          ./gradlew bundleRelease -PversionCode=$BUILD_NUMBER -PversionName=$VERSION_NAME
+          # Google Play refuses a bundle that is not signed, so stop here rather than at the upload.
+          jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep -q "jar verified" || { echo "The bundle is not signed. Check the uscb_upload_key keystore in Codemagic."; exit 1; }
     artifacts:
       - android/app/build/outputs/**/*.aab
