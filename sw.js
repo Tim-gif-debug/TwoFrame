@@ -8,7 +8,7 @@
 //   - Fonts are kept after their first use. Everything else goes straight to the network.
 const CACHE = 'maximum-shell-1', FONTS = 'maximum-fonts-1', KEEP = [CACHE, FONTS];
 const HOME = new URL('./', self.registration.scope).href;
-const EXTRAS = ['manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'].map((u) => new URL(u, HOME).href);
+const EXTRAS = ['voice.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'].map((u) => new URL(u, HOME).href);
 const SLOW = 3000;
 
 const isApp = (url) => url.origin === location.origin && (url.pathname === new URL(HOME).pathname || url.pathname === new URL('index.html', HOME).pathname);

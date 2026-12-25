@@ -45,6 +45,7 @@ workflows:
         script: |
           mkdir -p www assets
           cp index.html www/index.html
+          cp voice.js www/voice.js
           cp community.json www/community.json
           cp icon.png assets/icon.png
           cp splash.png assets/splash.png
@@ -228,6 +229,7 @@ workflows:
           rm -rf www assets android
           mkdir -p www assets scripts
           cp index.html www/index.html
+          cp voice.js www/voice.js
           cp community.json www/community.json
           cp icon.png assets/icon.png
           cp splash.png assets/splash.png
