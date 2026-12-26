@@ -1498,7 +1498,7 @@ body.lay-mobile .cutbar { display: none; }
 .hit-tile b { font-size: 13px; }
 .hit-demo { width: 100%; height: 48px; border-radius: 8px; overflow: hidden; display: block; position: relative; background: #000; }
 .hit-demo u { position: absolute; inset: 0; background: radial-gradient(circle at 50% 42%, #ffe08a 0 7px, transparent 8px), linear-gradient(#2b3a86, #ef6f5b 62%, #3b1d3f 63%); animation: 1.6s infinite; }
-.h-punch u { animation-name: hPunch; } .h-shake u { animation-name: hShake; } .h-tilt u { animation-name: hTilt; } .h-flash u { animation-name: hFlash; } .h-blink u { animation-name: hBlink; animation-timing-function: step-end; } .h-slam u { animation-name: hSlam; } .h-mix u { animation: hPunch 1.6s infinite, hBlink 1.6s .8s infinite step-end; }
+.h-punch u { animation-name: hPunch; } .h-shake u { animation-name: hShake; } .h-tilt u { animation-name: hTilt; } .h-flash u { animation-name: hFlash; } .h-blink u { animation-name: hBlink; animation-timing-function: step-end; } .h-slam u { animation-name: hSlam; } .h-ghost u { animation-name: hGhost; } @keyframes hGhost { 0%, 55%, 100% { box-shadow: 0 0 0 0 transparent; } 8% { box-shadow: 6px 3px 0 -1px #fff8, -6px -3px 0 -1px #fff8; } 25% { box-shadow: -4px 3px 0 -1px #fff6, 4px -3px 0 -1px #fff6; } } .h-mix u { animation: hPunch 1.6s infinite, hBlink 1.6s .8s infinite step-end; }
 @keyframes hPunch { 0%, 40% { transform: none; } 43% { transform: scale(1.55); } 56% { transform: scale(.94); } 66%, to { transform: none; } }
 @keyframes hShake { 0%, 40%, 72%, to { transform: none; } 43% { transform: translate(-7px, 4px) scale(1.12); } 48% { transform: translate(6px, -4px) scale(1.12); } 53% { transform: translate(-4px, -3px) scale(1.09); } 58% { transform: translate(3px, 2px) scale(1.06); } 64% { transform: translate(-1px, 1px); } }
 @keyframes hTilt { 0%, 40%, 80%, to { transform: none; } 45% { transform: rotate(15deg) scale(1.25); } 56% { transform: rotate(-8deg) scale(1.14); } 68% { transform: rotate(3deg) scale(1.05); } }
@@ -2040,6 +2040,25 @@ body.lay-mobile .pc-fold > summary { height: 50px; font-size: 15px; padding: 0 4
 .sl-play b { white-space: normal; line-height: 1.2; }
 body.lay-desktop .fun-side { display: flex; flex-direction: column; } body.lay-desktop .fun-side .openproj { flex: none; } body.lay-desktop .fun-side .v4-home { flex: 1; grid-template-columns: 1fr; margin: 0; } body.lay-desktop .v4-home button { padding: 14px 18px; } body.lay-desktop .v4-home b { font-size: 16.5px; } .cropwin .seg button { white-space: nowrap; } .cw { gap: 9px; } .ls-act .ls-voice { width: 34px; padding: 0; display: grid; place-items: center; } .ls-voice svg { width: 17px; height: 17px; } .ls-voice.off { opacity: .45; }
 body.lay-mobile .cw-stage { height: min(38vh, 340px); }
+</style>
+<style>.nl-see { width: 100%; height: auto; display: block; background: #050508; border-radius: 12px; margin-bottom: 10px; } .gt-words { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; } .gt-words button { font: 700 17px Syne, sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid #ffffff1f; background: #101014; cursor: pointer; }
+.cutoutwin .mbox { width: min(720px, calc(100vw - 20px)); max-width: none; } .co { display: flex; flex-direction: column; gap: 10px; align-items: center; } .co-stage { width: 100%; height: min(52vh, 460px); display: grid; place-items: center; background: #08080a; border-radius: 12px; overflow: hidden; container-type: size; } .co-cv { width: min(100cqw, calc(100cqh * var(--ar))); height: auto; display: block; touch-action: none; cursor: crosshair; } .co-stage.wait .co-cv { animation: coWait 1s infinite alternate; } @keyframes coWait { to { opacity: .55; } }
+.co-say { margin: 0; color: #c6c6cf; font-size: 14px; text-align: center; min-height: 20px; } .co-fix, .co-ways { justify-content: center; flex-wrap: wrap; } .co-fix[hidden], .co-last[hidden] { display: none; } .co-last { display: flex; flex-direction: column; gap: 10px; align-items: center; border-top: 1px solid #ffffff14; padding-top: 10px; width: 100%; } body.lay-mobile .co-stage { height: min(43vh, 400px); } .co-last { gap: 8px; } .co-ways .chip, .co-blur, .co-fix .chip { white-space: nowrap; padding-left: 12px; padding-right: 12px; }
+.flow { position: fixed; inset: 0; z-index: 45; background: #000; color: #f2f2f5; display: flex; flex-direction: column; align-items: stretch; padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); gap: 10px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
+.fl-top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; } .fl-ic { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: #c9c9d2; font-size: 24px; cursor: pointer; } .fl-ic svg { width: 22px; height: 22px; } .fl-time { text-align: right; font-size: 13px; color: #9c9ca8; font-variant-numeric: tabular-nums; }
+.fl-dots { display: flex; justify-content: center; gap: 10px; } .fl-dots i { width: 6px; height: 6px; border-radius: 50%; background: #ffffff2e; transition: background .25s, transform .25s; } .fl-dots i.on { background: #fff; transform: scale(1.5); transition: none; }
+.fl-stage { position: relative; flex: 1; min-height: 0; container-type: size; display: grid; place-items: center; touch-action: none; outline: none; cursor: pointer; } .fl-cam { position: relative; width: min(100cqw, calc(100cqh * var(--ar))); aspect-ratio: var(--ar); overflow: hidden; border-radius: 14px; background: #050507; container-type: size; } .fl-stage * { pointer-events: none; }
+.fl-sky { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; } .flow.card .fl-sky { opacity: 1; } .fl-slot { position: absolute; inset: 0; opacity: .002; z-index: 1; } .fl-slot.on { opacity: 1; } .fl-fly { position: absolute; inset: 0; display: grid; place-items: center; will-change: transform; } .fl-pic { width: 100%; height: 100%; overflow: hidden; background: #0b0b0e; } .fl-pic video, .fl-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.flow.card .fl-pic { width: 62cqmin; height: 62cqmin; border: 1.5px solid #fff; box-sizing: border-box; box-shadow: 0 0 22px #cfe0ff2e; } .fl-white { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 9; } .fl-pulse { position: absolute; inset: 0; margin: auto; width: min(100cqw, calc(100cqh * var(--ar))); aspect-ratio: var(--ar); border-radius: 14px; box-shadow: inset 0 0 0 2px #fff; opacity: 0; } .fl-pulse.go { animation: flPulse .42s ease-out; } @keyframes flPulse { from { opacity: .34; } to { opacity: 0; } }
+.fl-tag { position: absolute; bottom: 16px; left: 50%; translate: -50% 0; font-size: 14px; font-weight: 700; padding: 6px 13px; border-radius: 99px; background: #000a; opacity: 0; } .fl-tag.go { animation: flTag .9s; } @keyframes flTag { 0%, 60% { opacity: 1; } 100% { opacity: 0; } } .flow.slow .fl-tag { opacity: 1; animation: none; }
+.fl-play { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 560px; margin: 0 auto; transition: opacity .3s; } .flow.ready .fl-play, .flow.paused .fl-pads { opacity: .28; pointer-events: none; } .fl-next { display: flex; gap: 7px; justify-content: center; } .fl-next button { flex: 1; max-width: 74px; height: 44px; border-radius: 9px; border: 1.5px solid transparent; background: #1a1a1f center/cover; padding: 0; position: relative; opacity: .62; cursor: pointer; } .fl-next button.on { opacity: 1; border-color: #fff; } .fl-next span { position: absolute; left: 4px; bottom: 3px; font-size: 10px; font-weight: 700; color: #fff; background: #000a; border-radius: 5px; padding: 1px 5px; }
+.fl-pads { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .fl-pad { position: relative; height: 74px; border-radius: 16px; border: 1px solid #ffffff14; background: #17171b; color: #ececf1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font: inherit; cursor: pointer; touch-action: none; } .fl-pad svg { width: 23px; height: 23px; } .fl-pad b { font-size: 13px; font-weight: 600; } .fl-pad i { display: block; height: 23px; } .fl-pad kbd { position: absolute; right: 8px; top: 7px; font: 600 11px/1 inherit; color: #85859a; } .fl-pad.hit { animation: flPad .35s ease-out; } @keyframes flPad { from { background: #f4f4f8; color: #000; transform: scale(.95); } }
+.fl-end { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 8px; } .fl-end .btn, .fl-look { height: 46px; border-radius: 13px; justify-content: center; white-space: nowrap; padding: 0 8px; } .fl-look { display: flex; align-items: center; gap: 7px; background: #17171b; border: 1px solid #ffffff14; color: #ececf1; font: inherit; cursor: pointer; } .fl-look svg { width: 19px; height: 19px; display: block; } .fl-look b { font-size: 13.5px; font-weight: 600; } .flow.card .fl-look { border-color: #fff8; }
+.fl-ready { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -54%; z-index: 4; display: none; flex-direction: column; align-items: center; gap: 14px; padding: 0 22px; text-align: center; } .flow.ready .fl-ready, .flow.paused .fl-ready { display: flex; } .flow.ready .fl-stage, .flow.paused .fl-stage { opacity: .3; } .fl-ready > b { font-size: 21px; } .fl-ready p { margin: 0; color: #c9c9d3; font-size: 14.5px; max-width: 300px; } .fl-how { display: flex; gap: 10px; } .fl-how div { width: 100px; padding: 14px 6px; border-radius: 15px; background: #15151acc; border: 1px solid #ffffff14; display: flex; flex-direction: column; gap: 4px; } .fl-how b { font-size: 17px; } .fl-how span { font-size: 13px; color: #c3c3ce; } .fl-how small { font-size: 11px; color: #8f8f9e; }
+.fl-song { display: flex; flex-direction: column; gap: 10px; align-items: center; width: min(320px, 100%); } .fl-song .chip { display: flex; gap: 8px; align-items: center; } .fl-song .chip svg { width: 17px; height: 17px; display: block; } .fl-song label { display: grid; grid-template-columns: auto 1fr 38px; gap: 10px; align-items: center; width: 100%; font-size: 13px; color: #c3c3ce; } .fl-go { min-width: 190px; height: 52px; font-size: 17px; border-radius: 16px; justify-content: center; } .fl-songs { display: grid; gap: 6px; max-height: 56vh; overflow: auto; } .fl-songs button { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid transparent; background: #26262b; color: #f1f1f4; font: inherit; cursor: pointer; text-align: left; } .fl-songs small { color: #a3a3ae; } .fl-songs .on { border-color: var(--acc); }
+.fl-after { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .fl-after button { display: flex; gap: 11px; align-items: center; text-align: left; padding: 13px 12px; border-radius: 14px; border: 1px solid #ffffff12; background: #232328; color: #f1f1f4; font: inherit; cursor: pointer; } .fl-after svg { width: 22px; height: 22px; display: block; } .fl-after small { display: block; color: #a3a3ae; font-size: 12px; line-height: 1.25; margin-top: 2px; } .fl-text { margin-bottom: 12px; } .fl-text .btn i { width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: -4px; } .fl-text .btn svg { width: 18px; height: 18px; }
+body.lay-desktop .fl-play { max-width: 760px; } body.lay-desktop .fl-pad { height: 60px; } body.lay-desktop .fl-how div { width: 138px; } body.lay-mobile .v4-home { grid-template-columns: 1fr 1fr; } body.lay-mobile .v4-home [data-home=flow] { grid-column: 1 / -1; } @media (max-height: 640px) { .fl-pad { height: 56px; } .fl-next button { height: 34px; } }
+@media (prefers-reduced-motion: reduce) { .fl-pulse.go { animation: none; } }
 </style>
 </head>
 <body class="lay-mobile">
@@ -19211,6 +19230,9 @@ window.TFFx = (() => {
 window.TFHome = (() => {
   const WN_VERSION = 'v1.2';
   const whatsNew = [
+    'Flow: your song plays and you edit with your hands. Tap for the next clip, swipe to make it fly, hold for slow motion. It all lands on the beat.',
+    'Cut someone out by drawing around them, and they pop out in front of the picture.',
+    'Card in space, ghost shakes, titles with glowing words, and a line that writes your name.',
     'Instant edit on the home screen: pick a style and your clips, and get a finished edit you can still change.',
     '52 sound effects and 10 songs are built in, free to use, and one button puts sounds on your cuts.',
     'Lessons that show you where to press and wait until you’ve done it.',
@@ -22952,8 +22974,8 @@ in vec2 aPos; out vec2 vUv; void main(){ vUv = aPos; gl_Position = vec4(aPos * 2
 // sliders, with curves that jump, go past and settle, so everything can be
 // moved, copied, eased or deleted like any other keyframe.
 // ===========================================================================
-fx('hits', 'Hits', 'Motion', 'Punch, shake, tilt, flash, negative blink, ripple and blur slam. Add them from the Hits tool, then move their keyframes.', [
-  S('punch', 'Punch Zoom', 0, -1, 3), S('shake', 'Shake', 0, 0, 3), S('tilt', 'Tilt Swing', 0, -3, 3), S('slam', 'Blur Slam', 0, 0, 3), S('flash', 'Flash', 0, 0, 1), S('neg', 'Negative', 0, 0, 1), C('flashC', 'Flash Color', '#FFFFFFFF'), S('ring', 'Ripple', 0, 0, 1), S('ringAmt', 'Ripple Size', 1, 0, 3)], `
+fx('hits', 'Hits', 'Motion', 'Punch, shake, tilt, flash, negative blink, ripple, ghost and blur slam. Add them from the Hits tool, then move their keyframes.', [
+  S('punch', 'Punch Zoom', 0, -1, 3), S('shake', 'Shake', 0, 0, 3), S('tilt', 'Tilt Swing', 0, -3, 3), S('slam', 'Blur Slam', 0, 0, 3), S('flash', 'Flash', 0, 0, 1), S('neg', 'Negative', 0, 0, 1), C('flashC', 'Flash Color', '#FFFFFFFF'), S('ring', 'Ripple', 0, 0, 1), S('ringAmt', 'Ripple Size', 1, 0, 3), S('ghost', 'Ghost', 0, 0, 3)], `
 uniform vec3 hitPrev;
 vec2 hMir(vec2 u){ return abs(mod(u + 1.0, 2.0) - 1.0); }
 // One ring running outward from the middle. ring goes from 0 to 1 while it spreads and fades.
@@ -22965,10 +22987,10 @@ vec2 hMap(vec2 uv, float pz, float tl, float sh, float t){ uv = hRing(uv);
   c = c / z; c -= pv; c = vec2(c.x * cos(a) - c.y * sin(a), c.x * sin(a) + c.y * cos(a)) + pv;
   c += sh * 0.036 * vec2(sin(t * 91.0) + 0.5 * sin(t * 47.0 + 2.0), cos(t * 79.0 + 0.7) + 0.5 * sin(t * 53.0)); return c / asp + 0.5; }
 void main(){ vec4 acc = vec4(0.0); float ws = 0.0; float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
-  float mv = abs(punch - hitPrev.x) + abs(tilt - hitPrev.y) + max(shake, hitPrev.z) * 0.5 + slam;
+  float mv = abs(punch - hitPrev.x) + abs(tilt - hitPrev.y) + max(shake, hitPrev.z) * 0.5 + slam + ghost;
   if (mv < 0.002) acc = tfGet(hMir(hMap(vUv, punch, tilt, shake, acLocalTime))); else {
   for (int i = 0; i < 28; i++) { float k = (float(i) + j) / 28.0; float b = k - 1.0; vec2 u = hMap(vUv, mix(hitPrev.x, punch, 1.0 + b * 0.6), mix(hitPrev.y, tilt, 1.0 + b * 0.6), mix(hitPrev.z, shake, k), acLocalTime + b * 0.016);
-    u = 0.5 + (u - 0.5) / (1.0 + slam * 0.55 * k * k); vec4 s = tfGet(hMir(u)); acc += s * s; ws += 1.0; } acc = sqrt(acc / ws); }
+    u = 0.5 + (u - 0.5) / (1.0 + slam * 0.55 * k * k); if (ghost > 0.0015) { float gs = mod(float(i), 2.0) < 1.0 ? 1.0 : -1.0; float ga = floor(acLocalTime * 15.0) * 2.4; u += gs * ghost * 0.026 * vec2(cos(ga), 0.7 * sin(ga)) * vec2(1.0, acScreenSize.x / acScreenSize.y); } vec4 s = tfGet(hMir(u)); acc += s * s; ws += 1.0; } acc = sqrt(acc / ws); }
   if (neg > 0.001) { float a = max(acc.a, 1e-4); float v = smoothstep(0.08, 0.9, 1.0 - tfLum(acc.rgb / a)); acc.rgb = mix(acc.rgb, vec3(v) * acc.a, clamp(neg, 0.0, 1.0)); }
   float f = clamp(flash, 0.0, 1.0); acc.rgb = min(acc.rgb * (1.0 + f * 0.8), vec3(acc.a)); acc.rgb = mix(acc.rgb, flashC.rgb * acc.a, f * 0.9); gl_FragColor = acc; }`);
 
@@ -22976,7 +22998,7 @@ void main(){ vec4 acc = vec4(0.0); float ws = 0.0; float j = fract(52.9829189 * 
 // earlier go along, which is what the motion blur follows.
 FX_HOOKS['tf.hits'] = async (layer, fxi, v, t, R) => {
   const z = (x) => Math.abs(x || 0) < 0.0015;
-  if (z(v.punch) && z(v.shake) && z(v.tilt) && z(v.slam) && z(v.flash) && z(v.neg) && z(v.ring)) return false;
+  if (z(v.punch) && z(v.shake) && z(v.tilt) && z(v.slam) && z(v.flash) && z(v.neg) && z(v.ring) && z(v.ghost)) return false;
   const pt = t - 1 / ((R && R.project && R.project.fps) || 30), g = (k) => +evalProp(layer, `fx.${fxi.uid}.${k}`, pt) || 0;
   return { hitPrev: pt < 0 ? [v.punch, v.tilt, v.shake] : [g('punch'), g('tilt'), g('shake')] };
 };
@@ -22990,6 +23012,7 @@ const Hits = {
     { id: 'flash', name: 'Flash', path: 'flash', desc: 'A burst of white light', max: 1, env: [[-1, 0, 'hold'], [0, 0.95, [0.1, 0.6, 0.35, 1]], [0.24, 0, 'ease']] },
     { id: 'blink', name: 'Negative', path: 'neg', desc: 'Two quick black and white negatives', max: 1, flat: true, env: [[-1, 0, 'hold'], [0, 1, 'hold'], [0.07, 0, 'hold'], [0.135, 1, 'hold'], [0.17, 0, 'hold']] },
     { id: 'ring', name: 'Ripple', path: 'ring', desc: 'A ring runs outward from the middle, like a drop in water', max: 1, flat: true, env: [[-1, 0, 'hold'], [0, 0.03, 'linear'], [0.8, 1, 'hold'], [0.84, 0, 'hold']] },
+    { id: 'ghost', name: 'Ghost', path: 'ghost', desc: 'Splits the picture in two for a moment, like double vision', env: [[-1, 0, 'linear'], [0, 1, [0.2, 0.6, 0.45, 1]], [0.42, 0, 'ease']] },
     { id: 'slam', name: 'Blur slam', path: 'slam', desc: 'Blurs outward and snaps sharp', env: [[-1, 0, 'linear'], [0, 1, [0.1, 0.7, 0.3, 1]], [0.28, 0, 'ease']] }
   ],
   kind(id) { return this.KINDS.find(k => k.id === id); },
@@ -28646,7 +28669,7 @@ const PC = {
     const b = (icon, title, act, fn, id) => el('button', { class: 'ib xs', id, title, 'aria-label': title, 'data-act': act || null, onclick: fn, html: ICON[icon] || '' }), sep = () => el('i', { class: 'tbsep' }), need = (fn) => () => { if (!App.layer()) { const t = Cuts.target(); if (!t) { toast('Pick a clip first.'); return; } App.sel = t.id; App.selIds = new Set([t.id]); UI.refresh(); } fn(App.layer()); }, act = (id) => () => { const a = UI.keyActions().find(k => k[0] === id); a && a[3](); };
     const L = el('div', { id: 'pcTools', class: 'd-only pcg' }, b('arrow', 'Select', 'selmode', () => PC.mode('select'), 'pcSel'), b('blade', 'Split mode: click a clip to cut it there', 'blademode', () => PC.mode('blade'), 'pcBlade'), sep(), b('undo', 'Undo', 'undo', () => App.undo(), 'pcUndo'), b('redo', 'Redo', 'redo', () => App.redo(), 'pcRedo'), sep(),
       b('split', 'Split', 'split', act('split')), b('cutLeft', 'Delete left', 'trimleft', act('trimleft')), b('cutRight', 'Delete right', 'trimright', act('trimright')), b('trash', 'Delete', 'delete', () => App.remove()), b('marker', 'Add marker', 'marker', act('marker')), sep(),
-      b('compound', 'Create compound clip', 'compound', act('compound'), 'pcComp'), b('freeze', 'Freeze frame', 'freeze', need(() => App.freezeFrame())), b('reverse', 'Reverse', '', need(() => App.toggleReverse())), b('mirror', 'Mirror', '', need((l) => UI.setClip(() => { l.transform.flipX = !l.transform.flipX; }))), b('rotate90', 'Rotate', 'rotate', act('rotate')), b('crop', 'Crop', 'crop', act('crop')), sep(), el('button', { class: 'ib xs txtbtn cutbar-be', title: 'Cuts your clips to a song', onclick: () => Cuts.openBeatEdit(), html: ICON.beatEdit + '<span>Beat Edit</span>' }), el('button', { class: 'ib xs txtbtn', id: 'pcMoves', title: 'Zoom, shake, smooth slow motion, ripple and color grade in one click', onclick: () => UI.openTool('moves'), html: ICON.moves + '<span>Edit moves</span>' }));
+      b('compound', 'Create compound clip', 'compound', act('compound'), 'pcComp'), b('freeze', 'Freeze frame', 'freeze', need(() => App.freezeFrame())), b('reverse', 'Reverse', '', need(() => App.toggleReverse())), b('mirror', 'Mirror', '', need((l) => UI.setClip(() => { l.transform.flipX = !l.transform.flipX; }))), b('rotate90', 'Rotate', 'rotate', act('rotate')), b('crop', 'Crop', 'crop', act('crop')), sep(), el('button', { class: 'ib xs txtbtn cutbar-be', title: 'Cuts your clips to a song', onclick: () => Cuts.openBeatEdit(), html: ICON.beatEdit + '<span>Beat Edit</span>' }), el('button', { class: 'ib xs txtbtn', id: 'pcMoves', title: 'Zoom, shake, smooth slow motion, ripple and color grade in one click', onclick: () => UI.openTool('moves'), html: ICON.moves + '<span>Edit moves</span>' }), el('button', { class: 'ib xs txtbtn', id: 'pcFlow', title: 'Play your song and edit with your hands', onclick: () => Flow.open(), html: (ICON.flow || '') + '<span>Flow</span>' }), el('button', { class: 'ib xs txtbtn', id: 'pcCut', title: 'Draw around someone to cut them out', onclick: () => CutOut.open(), html: (ICON.scissor || '') + '<span>Cut out</span>' }));
     const R = el('div', { id: 'pcRight', class: 'd-only pcg' }, b('mic', 'Record voiceover', '', () => UI.openTool('voice')), sep(), b('magnet', 'Main track magnet', 'magnet', act('magnet'), 'pcMag'), b('snap', 'Auto snapping', 'snap', act('snap'), 'pcSnap'), b('linkage', 'Linkage: titles and overlays move with the clip under them', 'linkage', act('linkage'), 'pcLink'), b('axis', 'Preview axis: point at the timeline to see that moment', 'axis', act('axis'), 'pcAxis'), sep(), b('fit', 'Zoom to fit', 'fit', () => UI.zoomFit()), b('minus', 'Zoom out', 'zoomout', () => UI.zoom(1 / 1.4)));
     bar.append(L, el('span', { class: 'grow d-only pcg' }), R); const z = $('#zoomSlider'); if (z) { PC._z = z; R.append(z); } R.append(b('plus', 'Zoom in', 'zoomin', () => UI.zoom(1.4)));
   };
@@ -28992,8 +29015,8 @@ if (AndroidApp.on) {
 // ===========================================================================
 const PhoneSimple = {
   ORDER: {
-    project: ['Add', 'Audio', 'Text', 'Effects', 'Overlay', 'Captions', 'Aspect', 'Filters', 'Adjust', 'Stickers', 'Background', 'Transitions', 'Beat Edit', 'Edit moves', 'Grade', 'Zoom', 'Voiceover', 'Watermark', 'Fix stutter'],
-    clip: ['Split', 'Speed', 'Volume', 'Edit moves', 'Animate', 'Effects', 'Delete', 'Crop', 'Replace', 'Filters', 'Adjust', 'Grade', 'Edit', 'Cut left', 'Cut right', 'Transition', 'Zoom', 'Slow-mo', 'Fix stutter', 'Mask', 'Blend', 'Duplicate', 'Freeze', 'Reverse', 'Compound', 'Open', 'Undo compound'],
+    project: ['Add', 'Flow', 'Audio', 'Text', 'Effects', 'Overlay', 'Captions', 'Aspect', 'Filters', 'Adjust', 'Stickers', 'Background', 'Transitions', 'Beat Edit', 'Edit moves', 'Grade', 'Zoom', 'Voiceover', 'Watermark', 'Fix stutter'],
+    clip: ['Split', 'Speed', 'Volume', 'Edit moves', 'Animate', 'Effects', 'Cut out', 'Delete', 'Crop', 'Replace', 'Filters', 'Adjust', 'Grade', 'Edit', 'Cut left', 'Cut right', 'Transition', 'Zoom', 'Slow-mo', 'Fix stutter', 'Mask', 'Blend', 'Duplicate', 'Freeze', 'Reverse', 'Compound', 'Open', 'Undo compound'],
     text: ['Edit text', 'Style', 'Animate', 'Split', 'Delete', '3D text', 'Effects', 'Edit', 'Duplicate', 'Zoom', 'Cut left', 'Cut right', 'Blend', 'Keyframe'],
     audio: ['Split', 'Volume', 'Speed', 'Sound FX', 'Beat Sync', 'Delete', 'Replace', 'Duplicate', 'Cut left', 'Cut right']
   },
@@ -29274,6 +29297,483 @@ const Instant = {
 (() => {
   const home = UI.showHome, put = () => { const side = $('.fun-side'); if (!side || $('#v4Home')) return; side.append(el('div', { class: 'v4-home', id: 'v4Home' }, el('button', { onclick: () => Instant.open() }, el('i', { html: ICON.instant }), el('span', {}, el('b', {}, 'Instant edit'), el('small', {}, 'Pick clips, get a finished edit'))), el('button', { onclick: () => Lessons.open() }, el('i', { html: ICON.learn }), el('span', {}, el('b', {}, 'Lessons'), el('small', {}, 'Learn by doing'))))); };
   UI.showHome = function (...a) { const r = home.apply(this, a); put(); return r; }; setTimeout(put, 0); addEventListener('load', () => setTimeout(put, 200));
+})();
+</script>
+<script>// ===========================================================================
+// Building blocks for framed-picture edits:
+//   Card in space   the clip becomes a small framed picture flying through stars
+//   Glow title      a line of text where any word can have its own glowing color
+//   Name line       a name that a moving line writes, then wipes away again
+// (The fourth one, Ghost, is a hit: see v2-cuts/20-hits.js.)
+// ===========================================================================
+ICON.spaceCard = svgIcon('<rect x="7" y="7" width="10" height="10"/><path d="M3 4v.01M20 3v.01M4 20v.01M21 14v.01M12 3v.01M20 21v.01"/>');
+ICON.ghost2 = svgIcon('<rect x="3.500" y="6" width="12" height="12" rx="1.500"/><path d="M18.500 8.500v9a1.500 1.500 0 0 1-1.500 1.500H8"/>');
+ICON.nameLine = svgIcon('<path d="M4 15l2.500-6L9 15M5 13h3M12 9v6M12 9l4 6V9"/><path d="M20.500 5v14"/>');
+ICON.glowTitle = svgIcon('<path d="M4 7h16M12 7v11"/><path d="M4 21h16" stroke-dasharray="2 3"/>');
+
+fx('spacecard', 'Card in Space', 'Motion', 'The clip becomes a small framed picture floating through stars. Swipes in Flow make it fly in and out.', [
+  S('size', 'Card Size', 0.62, 0.2, 1), S('shape', 'Card Height', 1, 0.5, 1.8), S('px', 'Left / Right', 0, -0.5, 0.5), S('py', 'Up / Down', 0, -0.5, 0.5), S('inzoom', 'Zoom Inside', 1, 1, 3), S('aimY', 'Show Higher / Lower', 0, -0.5, 0.5), S('line', 'White Edge', 1, 0, 4), S('round', 'Round Corners', 0, 0, 1), S('glow', 'Glow', 0.6, 0, 2), S('stars', 'Stars', 1, 0, 2), S('drift', 'Drift', 0.5, 0, 3), C('sky', 'Space Color', '#FF020206'), S('flyX', 'Fly Left / Right', 0, -1, 1), S('flyY', 'Fly Up / Down', 0, -1, 1)], `
+uniform vec2 cardPrev;
+const float TILE = 2.0;
+vec2 scH(vec2 p){ vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973)); q += dot(q, q.yzx + 33.33); return fract((q.xx + q.yz) * q.zy); }
+// One sheet of stars. n cells fill a tile, and the pattern repeats after a tile, so a card that leaves on one side
+// and the next one that arrives from the other share the same sky.
+float scSheet(vec2 c, float n, vec2 fly, float t, float seed){
+  vec2 q = c / TILE * n + fly * n * 0.5 + vec2(0.11, 0.06) * t * (0.6 + seed * 0.3); vec2 id = floor(q), f = fract(q); vec2 h = scH(mod(id, n) + seed * 17.0), g = scH(mod(id, n) + seed * 31.0 + 5.0);
+  float d = length(f - (0.2 + 0.6 * h)) / n * TILE; float big = pow(g.x, 9.0); float r = 0.0016 + 0.0022 * g.y + 0.0085 * big * 7.0 / n; vec2 w2 = min(f, 1.0 - f); float win = smoothstep(0.0, 0.16, min(w2.x, w2.y)); float tw = 0.72 + 0.28 * sin(t * (1.0 + 3.0 * g.x) + g.y * 40.0);
+  return (smoothstep(r, r * 0.35, d) + 0.32 * win * exp(-d * d / (r * r * 9.0))) * tw * (0.35 + 0.65 * g.y + big); }
+float scStars(vec2 c, vec2 fly, float t){ return scSheet(c, 7.0, fly, t, 1.0) + scSheet(c, 13.0, fly, t, 2.0) * 0.8 + scSheet(c, 23.0, fly, t, 3.0) * 0.6; }
+void main(){ vec2 cardOff = vec2(px, py); float m = min(acScreenSize.x, acScreenSize.y); vec2 ext = acScreenSize / m; vec2 c = (vUv - 0.5) * ext; vec2 hs = 0.5 * size * vec2(1.0, shape); vec2 fly = vec2(flyX, flyY), mv = fly - cardPrev;
+  vec2 travel = 0.5 * ext + hs + 0.03; float kf = min(ext.x / (2.0 * hs.x), ext.y / (2.0 * hs.y)); float room = 1.0 - min(1.0, 2.0 * hs.y * kf / ext.y); float pw = 1.0 / m, lw = line * 0.0042, rad = round * min(hs.x, hs.y);
+  int n = dot(mv, mv) > 1e-6 ? 14 : 1; float j = n > 1 ? fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) : 1.0;
+  vec4 acc = vec4(0.0); float st = 0.0, halo = 0.0;
+  for (int i = 0; i < 14; i++) { if (i >= n) break; float k = n > 1 ? (float(i) + j) / 14.0 : 1.0; vec2 fl = mix(cardPrev, fly, k); st += scStars(c, -fl, acTime * drift);
+    vec2 d = c - cardOff * ext - fl * travel; vec2 q = abs(d) - (hs - rad); float sd = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - rad;
+    vec2 u = 0.5 + d * kf / inzoom / ext + vec2(0.0, aimY * (1.0 - (1.0 - room) / inzoom)); vec4 s = tfGet(clamp(u, 0.001, 0.999)); float in_ = smoothstep(pw * 0.75, -pw * 0.75, sd); float e = smoothstep(pw * 0.75, -pw * 0.75, abs(sd) - lw * 0.5) * step(0.001, line);
+    vec4 o = vec4(s.rgb, 1.0) * in_; o = mix(o, vec4(1.0), e * 0.93); acc += o; halo += exp(-max(sd, 0.0) * 26.0) * (1.0 - in_); }
+  float w = float(n); acc /= w; st /= w; halo /= w; vec3 bg = sky.rgb + vec3(0.93, 0.96, 1.0) * st * stars + vec3(0.8, 0.86, 1.0) * halo * glow * 0.16;
+  gl_FragColor = vec4(min(bg * (1.0 - acc.a) + acc.rgb, 1.0), 1.0); }`);
+FX_HOOKS['tf.spacecard'] = async (layer, fxi, v, t, R) => { const pt = t - 1 / ((R && R.project && R.project.fps) || 30), g = (k) => +evalProp(layer, `fx.${fxi.uid}.${k}`, pt) || 0; return { cardPrev: pt < 0 ? [v.flyX, v.flyY] : [g('flyX'), g('flyY')] }; };
+
+const Space = {
+  ID: 'tf.spacecard',
+  fxOf(l) { return (l.effects || []).find(e => e.defId === this.ID); },
+  // dirIn / dirOut: which way the camera pushes things, [x, y] on the screen, y down. Call inside App.change.
+  put(l, o = {}) {
+    let f = this.fxOf(l); if (!f) { f = { uid: uid('fx'), defId: this.ID, enabled: true, params: { ...defaultParams(EffectLib.get(this.ID)), ...(Cuts.load('card', {})) }, open: false }; const h = l.effects.findIndex(e => e.defId === 'tf.hits'); l.effects.splice(h < 0 ? l.effects.length : h, 0, f); }
+    const fps = App.project.fps, fr = (t) => Math.round(t * fps) / fps; l.keys = l.keys || {};
+    [['flyX', 0], ['flyY', 1]].forEach(([k, i]) => { const path = `fx.${f.uid}.${k}`, ks = [], a = o.dirIn ? -o.dirIn[i] : 0, b = o.dirOut ? o.dirOut[i] : 0; const tin = Math.min(0.34, l.dur * 0.55), tout = Math.min(0.13, l.dur * 0.3); delete l.keys[path]; if (a) ks.push({ t: 0, v: a, e: 'bezier', bz: [0.08, 0.82, 0.22, 1] }, { t: fr(tin), v: 0, e: 'linear' }); if (b) ks.push({ t: Math.max(fr(l.dur - tout), ks.length ? fr(tin) + 1 / fps : 0), v: 0, e: 'bezier', bz: [0.7, 0, 0.95, 0.5] }, { t: l.dur, v: b, e: 'linear' }); if (ks.length) l.keys[path] = ks; }); return f;
+  },
+  off(l) { const f = this.fxOf(l); if (!f) return; for (const k of Object.keys(l.keys || {})) if (k.startsWith('fx.' + f.uid + '.')) delete l.keys[k]; l.effects = l.effects.filter(e => e !== f); },
+  // Ways a card can leave, used when a whole row of clips turns into cards.
+  WAYS: [[-1, 0], [0, 1], [1, 0], [0, -1]],
+  toggle(ls) {
+    const on = !ls.every(l => this.fxOf(l)); App._label = 'Card in space'; const row = ls.slice().sort((a, b) => a.start - b.start), touch = (a, b) => a && b && Math.abs(a.start + a.dur - b.start) < 0.05;
+    App.change(() => row.forEach((l, i) => { if (!on) { this.off(l); return; } const w = (n) => this.WAYS[n % 4], prev = touch(row[i - 1], l), next = touch(l, row[i + 1]); this.put(l, { dirIn: prev && i % 2 === 0 ? w(i / 2) : null, dirOut: next && i % 2 ? w((i + 1) / 2) : null }); if (l.transIn && prev) delete l.transIn; })); return on;
+  }
+};
+
+// ---- the name that a line writes -------------------------------------------------------------------------
+VISUAL_TYPES.add('nametag');
+const NAME_DEFAULTS = { content: 'YOUR NAME', font: 'Syne', size: 60, color: [1, 1, 1, 1], every: 4, slant: 0.22, glow: 0.6 };
+CANVAS_LAYERS.nametag = (layer, t, scale) => {
+  const n = { ...NAME_DEFAULTS, ...layer.nametag }, fps = 30, E = Math.max(2, n.every), u = ((t % E) + E) % E, q = Math.round(u * fps) / fps, ease = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }, W = 0.6; Fonts.ensure(n.font);
+  // Written during the first 0.6 s, wiped during the last 0.6 s. The line rests at an end in between, then blinks out.
+  const a = ease(q / W), b = ease((q - (E - W)) / W), show = q < W + 0.7 || q > E - W - 0.5, wiping = q >= E - W, still = q > W + 0.7 && q < E - W - 0.5;
+  return { key: ['nm', n.content, n.font, n.size, n.color.join(), n.slant, n.glow, scale.toFixed(3), still ? 'rest' : q.toFixed(3)].join('|'), draw() {
+    const k = scale, sz = n.size * k, c = document.createElement('canvas'), g = c.getContext('2d'), font = `800 ${sz}px "${n.font}", sans-serif`, sp = sz * 0.16, chars = Array.from(n.content); g.font = font; const ws = chars.map(x => g.measureText(x).width + sp), tw = ws.reduce((x, y) => x + y, 0) - sp, pad = sz * 0.9, w = tw + pad * 2, h = sz * 2.2; c.width = Math.max(2, Math.ceil(w)); c.height = Math.max(2, Math.ceil(h));
+    g.font = font; g.textBaseline = 'middle'; const col = `rgba(${n.color.slice(0, 3).map(x => Math.round(x * 255)).join()},${n.color[3] ?? 1})`, x0 = pad * 0.62, x1 = w - pad * 0.62, at = wiping ? x0 + (x1 - x0) * b : q < E - W - 0.5 ? x0 + (x1 - x0) * a : x0; g.fillStyle = col; if (n.glow > 0) { g.shadowColor = col; g.shadowBlur = sz * 0.42 * n.glow; }
+    g.save(); g.beginPath(); if (wiping) g.rect(at, 0, w - at, h); else if (q < W) g.rect(0, 0, at, h); else g.rect(0, 0, w, h); g.clip(); g.transform(1, 0, -n.slant, 1, n.slant * h / 2, 0); let x = pad; chars.forEach((ch, i) => { g.fillText(ch, x, h / 2 + sz * 0.04); x += ws[i]; }); g.restore();
+    if (show) { const bw = Math.max(1.5, sz * 0.075); g.fillRect(at - bw / 2, h * 0.16, bw, h * 0.68); } return { canvas: c, w: w / k, h: h / k };
+  } };
+};
+const NameLine = {
+  name() { try { return localStorage.getItem('tf.wmname') || ''; } catch (e) { return ''; } },
+  add(text) {
+    const p = App.project, l = App.baseLayer('nametag', 'Name: ' + text.slice(0, 18)); l.start = 0; l.dur = Math.max(1, p.duration); l.nametag = { ...NAME_DEFAULTS, content: text.toUpperCase(), size: Math.round(Math.min(p.width, p.height) * 0.052) }; l.transform.y = Math.round(p.height * (p.height > p.width ? 0.8 : 0.86)); Fonts.ensure(l.nametag.font); App._label = 'Name line'; App.addLayer(l, { kind: 'text' }); return l;
+  },
+  open() {
+    const inp = el('input', { type: 'text', class: 'cine-name', value: this.name(), maxlength: 24, placeholder: 'Your name', 'aria-label': 'Name' }), cv = el('canvas', { width: 640, height: 150, class: 'nl-see', 'aria-hidden': 'true' }), done = () => { const n = inp.value.trim(); if (!n) { toast('Type a name first.'); inp.focus(); return; } try { localStorage.setItem('tf.wmname', n); } catch (e) { } UI.closeModal(); this.add(n); toast('Your name shows for the whole video. Drag it to move it.'); }; inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') done(); });
+    let last = 0; const tick = (now) => { if (!cv.isConnected) { if (now - last > 4000 && last) return; requestAnimationFrame(tick); return; } requestAnimationFrame(tick); if (now - last < 33) return; last = now; const d = CANVAS_LAYERS.nametag({ nametag: { content: (inp.value.trim() || 'Your name').toUpperCase(), size: 60 } }, now / 1000, 1).draw(), g = cv.getContext('2d'), s = Math.min(1, cv.width / d.w); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(d.canvas, (cv.width - d.w * s) / 2, (cv.height - d.h * s) / 2, d.w * s, d.h * s); }; last = performance.now(); requestAnimationFrame(tick);
+    UI.modal('Name line', el('div', {}, cv, inp, el('p', { class: 'hint' }, 'A thin line writes your name, then wipes it away and starts over.')), [['Cancel', () => UI.closeModal()], ['Add', done, 'primary']]); if (Layout.mode === 'desktop') inp.focus();
+  },
+  panel(body, l) {
+    const n = l.nametag, set = (o, key) => { App._label = 'Name line'; App.change(() => Object.assign(l.nametag, o), key + l.id); App.requestRender(); }, row = (label, k, a, b, st) => { const out = el('output', {}, String(n[k])); return el('label', { class: 'cutp-len' }, el('span', {}, label), el('input', { type: 'range', min: a, max: b, step: st, value: n[k], 'aria-label': label, oninput: (e) => { out.textContent = e.target.value; set({ [k]: +e.target.value }, 'nl' + k); } }), out); }, hex = '#' + n.color.slice(0, 3).map(x => Math.round(x * 255).toString(16).padStart(2, '0')).join('');
+    body.append(el('input', { type: 'text', class: 'cine-name', value: n.content, maxlength: 24, 'aria-label': 'Name', oninput: (e) => set({ content: e.target.value || ' ' }, 'nltext'), onkeydown: (e) => e.stopPropagation() }), row('Size', 'size', 16, 260, 1), row('Writes itself every … seconds', 'every', 2, 12, 0.5), row('Glow', 'glow', 0, 2, 0.05), row('Slant', 'slant', 0, 0.5, 0.01), el('label', { class: 'cutp-len' }, el('span', {}, 'Color'), el('input', { type: 'color', value: hex, 'aria-label': 'Color', oninput: (e) => set({ color: [1, 3, 5].map(i => parseInt(e.target.value.slice(i, i + 2), 16) / 255).concat(1) }, 'nlcol') })));
+  }
+};
+
+// ---- a title where every word can glow in its own color -----------------------------------------------------
+const GlowTitle = {
+  COLORS: [null, [1, 0.12, 0.16], [0.1, 0.86, 1], [0.24, 1, 0.42], [1, 0.8, 0.14], [0.74, 0.32, 1], [1, 0.32, 0.72]],
+  text(str, picks, size) {
+    const words = str.split(/\s+/).filter(Boolean), marks = []; let at = 0; words.forEach((w, i) => { const n = Array.from(w).length, c = this.COLORS[picks[i] || 0]; if (c) marks.push({ from: at, to: at + n, c: [...c, 1], glow: 1 }); at += n + 1; });
+    return { ...TEXT_DEFAULTS, content: words.join(' '), font: 'Syne', weight: 800, size, letterSpacing: 0, glowOn: true, glowColor: [1, 1, 1, 0.85], glowSize: Math.round(size * 0.5), marks: marks.length ? marks : undefined, animIn: 'none' };
+  },
+  // The largest size at which the longest line still fits.
+  fit(str, picks, wide) { const d = drawTextCanvas({ ...this.text(str, picks, 100), glowOn: false }, 1, 5, 9, 0); return Math.floor(100 * wide / Math.max(1, d.w)); },
+  open() {
+    let picks = []; const p = App.project, inp = el('input', { type: 'text', class: 'cine-name', maxlength: 60, value: '', placeholder: 'Type your line', 'aria-label': 'Title' }), chips = el('div', { class: 'gt-words' }), cv = el('canvas', { width: 720, height: 170, class: 'nl-see', 'aria-hidden': 'true' }); Fonts.ensure('Syne');
+    const line = () => (inp.value.trim() || 'BEST MOMENT EVER').toUpperCase(), css = (c) => c ? `rgb(${c.map(x => Math.round(x * 255)).join()})` : '#fff', see = () => { const g = cv.getContext('2d'), size = Math.min(78, this.fit(line(), picks, cv.width * 0.9)), d = drawTextCanvas(this.text(line(), picks, size), 1, 5, 9, 0); g.clearRect(0, 0, cv.width, cv.height); g.drawImage(d.canvas, (cv.width - d.w) / 2, (cv.height - d.h) / 2); }, draw = () => { const ws = line().split(/\s+/); chips.innerHTML = ''; ws.forEach((w, i) => { const c = this.COLORS[picks[i] || 0]; chips.append(el('button', { style: { color: css(c), textShadow: c ? `0 0 14px ${css(c)}` : 'none' }, 'aria-label': `Change the color of ${w}`, onclick: () => { picks[i] = ((picks[i] || 0) + 1) % this.COLORS.length; Cuts.snd('tap'); draw(); } }, w)); }); see(); };
+    inp.addEventListener('input', draw); inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') done(); }); const done = () => { const s = inp.value.trim().toUpperCase(); if (!s) { toast('Type your line first.'); inp.focus(); return; } UI.closeModal(); this.add(s, picks); };
+    draw(); setTimeout(draw, 500); UI.modal('Glow title', el('div', {}, cv, inp, chips, el('p', { class: 'hint' }, 'Tap a word to change its color.')), [['Cancel', () => UI.closeModal()], ['Add', done, 'primary']]); if (Layout.mode === 'desktop') inp.focus();
+  },
+  add(s, picks) { const p = App.project, l = App.baseLayer('text', s.slice(0, 24)); l.start = clamp(App.time, 0, Math.max(0, p.duration - 0.2)); l.dur = Math.min(2, Math.max(0.5, p.duration - l.start)); l.text = this.text(s, picks, Math.min(this.fit(s, picks, p.width * 0.86), Math.round(p.height * 0.12))); if (!l.text.marks) delete l.text.marks; Fonts.ensure('Syne'); App._label = 'Glow title'; App.addLayer(l, { kind: 'text' }); toast('The title is at the playhead. Drag it to move it.'); return l; }
+};
+
+(() => {
+  // The name line has its own settings.
+  const clipTools = UI.clipTools, style = UI.panel_style; UI.clipTools = function (l) { const t = clipTools.call(this, l); if (l && l.type === 'nametag') t.unshift(['style', 'Name', 'nameLine']); return t; };
+  UI.panel_style = function (body, l) { if (l && l.type === 'nametag') return NameLine.panel(body, l); return style.apply(this, arguments); };
+  // Edit moves: Card in space and Ghost sit with the others. Like Sound, they are not part of Do it all.
+  const pm = UI.panel_moves; UI.panel_moves = function (body) {
+    pm.call(this, body); const list = $('.mv-list', body) || body.querySelector('.mv-list'); if (!list) return; const ls = Moves.clips(), again = () => { if (Layout.mode === 'desktop' && UI.leftTool === 'moves') UI.renderLeft(); if (UI.tool === 'moves') UI.refreshPanel(); };
+    const tile = (id, icon, name, hint, on, go) => el('button', { class: 'mv-tile' + (on ? ' on' : ''), 'data-move': id, 'aria-pressed': String(!!on), disabled: ls.length ? null : 'disabled', onclick: () => { go(); Cuts.snd(on ? 'toggle' : 'pop'); Moves.done(ls, !on); again(); }, html: `<i>${ICON[icon]}</i><span><b>${name}</b><small>${hint}</small></span><em></em>` });
+    const g = ls.length && ls.every(l => l.moves && l.moves.ghost); list.append(tile('ghost', 'ghost2', 'Ghost', 'Double vision on the cut', g, () => { App._label = 'Ghost'; App.change(() => ls.forEach(l => { Moves.dropKeys(l, 'ghost'); l.moves = { ...(l.moves || {}) }; if (g) { delete l.moves.ghost; if (!Object.keys(l.moves).length) delete l.moves; } else { l.moves.ghost = 1; Hits.write(l, 'ghost', 0, Moves.strength()); } })); }), tile('card', 'spaceCard', 'Card in space', 'A framed picture in the stars', ls.length && ls.every(l => Space.fxOf(l)), () => Space.toggle(ls)));
+  };
+  window.Space = Space; window.NameLine = NameLine; window.GlowTitle = GlowTitle;
+})();
+</script>
+<script>// ===========================================================================
+// Cut out by hand: draw loosely around someone, and the edge snaps to them.
+// Works on anything (people, drawings, cars), with no connection, because it
+// runs the picture itself: colors inside the loop are compared with colors
+// outside, and the best border between the two is found (a graph cut).
+// The result is a photo of its own that pops out in front of the clip.
+// ===========================================================================
+ICON.scissor = svgIcon('<circle cx="6" cy="6.500" r="2.700"/><circle cx="6" cy="17.500" r="2.700"/><path d="M8.300 8L20 17.500M8.300 16L20 6.500"/>');
+
+// Self-contained, so it can run in a worker. px: RGBA of a w x h picture, hint: 0 surely out, 1 surely in, 2 perhaps out,
+// 3 perhaps in. Returns 1 where the thing is.
+function CutMaker() {
+  // Max-flow on a pixel grid with 8 neighbors (search trees grown from both ends, reused between paths).
+  function mincut(w, h, cap, tr) {
+    const n = w * h, off = [1, -1, w, -w, w + 1, -w - 1, w - 1, -w + 1], tree = new Int8Array(n), par = new Int8Array(n).fill(-1), ts = new Int32Array(n), dist = new Int32Array(n), inq = new Uint8Array(n), Q = new Int32Array(n + 1); let qh = 0, qt = 0, time = 0; const N = n + 1;
+    const push = (i) => { if (!inq[i]) { inq[i] = 1; Q[qt] = i; qt = (qt + 1) % N; } }, orphans = []; const T = 100, NONE = -1;
+    for (let i = 0; i < n; i++) if (tr[i] !== 0) { tree[i] = tr[i] > 0 ? 1 : 2; par[i] = T; dist[i] = 1; push(i); }
+    const orphan = (i) => { par[i] = NONE; orphans.push(i); };
+    while (qh !== qt) {
+      const i = Q[qh]; if (!tree[i]) { qh = (qh + 1) % N; inq[i] = 0; continue; } let a = -1, b = -1, ab = -1; const side = tree[i];
+      for (let d = 0; d < 8; d++) {
+        const c = side === 1 ? cap[i * 8 + d] : 0, j = i + off[d]; if (side === 1) { if (c <= 0) continue; } else { if (j < 0 || j >= n || cap[j * 8 + (d ^ 1)] <= 0) continue; }
+        if (!tree[j]) { tree[j] = side; par[j] = d ^ 1; ts[j] = ts[i]; dist[j] = dist[i] + 1; push(j); }
+        else if (tree[j] !== side) { if (side === 1) { a = i; b = j; ab = i * 8 + d; } else { a = j; b = i; ab = j * 8 + (d ^ 1); } break; }
+        else if (ts[j] <= ts[i] && dist[j] > dist[i] + 1) { par[j] = d ^ 1; ts[j] = ts[i]; dist[j] = dist[i] + 1; }
+      }
+      if (a < 0) { qh = (qh + 1) % N; inq[i] = 0; continue; }
+      // Send as much as fits along this path.
+      time++; let f = cap[ab], x = a; while (par[x] !== T) { const d = par[x], y = x + off[d]; f = Math.min(f, cap[y * 8 + (d ^ 1)]); x = y; } f = Math.min(f, tr[x]); x = b; while (par[x] !== T) { const d = par[x]; f = Math.min(f, cap[x * 8 + d]); x += off[d]; } f = Math.min(f, -tr[x]);
+      const bd = ab & 7; cap[ab] -= f; cap[b * 8 + (bd ^ 1)] += f; if (cap[ab] < 1e-9) cap[ab] = 0;
+      x = a; while (par[x] !== T) { const d = par[x], y = x + off[d], e = y * 8 + (d ^ 1); cap[x * 8 + d] += f; cap[e] -= f; if (cap[e] < 1e-9) { cap[e] = 0; orphan(x); } x = y; } tr[x] -= f; if (tr[x] < 1e-9) { tr[x] = 0; orphan(x); }
+      x = b; while (par[x] !== T) { const d = par[x], y = x + off[d], e = x * 8 + d; cap[y * 8 + (d ^ 1)] += f; cap[e] -= f; if (cap[e] < 1e-9) { cap[e] = 0; orphan(x); } x = y; } tr[x] += f; if (tr[x] > -1e-9) { tr[x] = 0; orphan(x); }
+      // Find new parents for what was cut off.
+      while (orphans.length) {
+        const o = orphans.pop(), s = tree[o]; let best = -1, bd2 = 1e9;
+        for (let d = 0; d < 8; d++) { const j = o + off[d]; if (j < 0 || j >= n || tree[j] !== s || par[j] === NONE) continue; if ((s === 1 ? cap[j * 8 + (d ^ 1)] : cap[o * 8 + d]) <= 0) continue; let y = j, k = 0, okk = false; for (;;) { if (ts[y] === time) { k += dist[y]; okk = true; break; } k++; const q = par[y]; if (q === T) { ts[y] = time; dist[y] = 1; okk = true; break; } if (q === NONE) break; y += off[q]; } if (!okk) continue; if (k < bd2) { bd2 = k; best = d; } y = j; while (ts[y] !== time) { ts[y] = time; dist[y] = k--; y += off[par[y]]; } }
+        if (best >= 0) { par[o] = best; ts[o] = time; dist[o] = bd2 + 1; continue; }
+        for (let d = 0; d < 8; d++) { const j = o + off[d]; if (j < 0 || j >= n || tree[j] !== s) continue; if ((s === 1 ? cap[j * 8 + (d ^ 1)] : cap[o * 8 + d]) > 0) push(j); if (par[j] !== NONE && par[j] !== T && j + off[par[j]] === o) orphan(j); }
+        tree[o] = 0; par[o] = NONE;
+      }
+    }
+    return tree;
+  }
+  // Colors described as a few soft blobs.
+  const K = 5, LEAN = 2.4;
+  function blobs(px, idx, old) {
+    const n = idx.length, lab = new Uint8Array(n), mu = []; if (!n) return null;
+    if (old) for (let i = 0; i < n; i++) lab[i] = near(old, px, idx[i] * 4); else { for (let k = 0; k < K; k++) { const q = idx[Math.floor((k + 0.5) * n / K)] * 4; mu.push([px[q], px[q + 1], px[q + 2]]); } const far = (q, m) => (px[q] - m[0]) ** 2 + (px[q + 1] - m[1]) ** 2 + (px[q + 2] - m[2]) ** 2;
+      for (let k = 1; k < K; k++) { let b = 0, bv = -1; for (let i = (k * 7) % 11; i < n; i += Math.max(1, n >> 9)) { const q = idx[i] * 4; let v = 1e9; for (let m = 0; m < k; m++) v = Math.min(v, far(q, mu[m])); if (v > bv) { bv = v; b = i; } } const q = idx[b] * 4; mu[k] = [px[q], px[q + 1], px[q + 2]]; }
+      for (let it = 0; it < 8; it++) { const s = mu.map(() => [0, 0, 0, 0]); for (let i = 0; i < n; i++) { const q = idx[i] * 4; let b = 0, bv = 1e9; for (let k = 0; k < K; k++) { const v = far(q, mu[k]); if (v < bv) { bv = v; b = k; } } lab[i] = b; const t = s[b]; t[0] += px[q]; t[1] += px[q + 1]; t[2] += px[q + 2]; t[3]++; } s.forEach((t, k) => { if (t[3]) mu[k] = [t[0] / t[3], t[1] / t[3], t[2] / t[3]]; }); } }
+    const st = Array.from({ length: K }, () => new Float64Array(10)); for (let i = 0; i < n; i++) { const q = idx[i] * 4, r = px[q], g = px[q + 1], b = px[q + 2], s = st[lab[i]]; s[0]++; s[1] += r; s[2] += g; s[3] += b; s[4] += r * r; s[5] += r * g; s[6] += r * b; s[7] += g * g; s[8] += g * b; s[9] += b * b; }
+    return st.filter(s => s[0] > 0).map(s => { const c = s[0], m = [s[1] / c, s[2] / c, s[3] / c], e = 6, a = s[4] / c - m[0] * m[0] + e, d = s[5] / c - m[0] * m[1], f = s[6] / c - m[0] * m[2], g = s[7] / c - m[1] * m[1] + e, h = s[8] / c - m[1] * m[2], i = s[9] / c - m[2] * m[2] + e, det = a * (g * i - h * h) - d * (d * i - h * f) + f * (d * h - g * f), D = Math.max(det, 1e-6); return { w: c / n, m, i: [(g * i - h * h) / D, (f * h - d * i) / D, (d * h - f * g) / D, (a * i - f * f) / D, (d * f - a * h) / D, (a * g - d * d) / D], c: c / n / Math.sqrt(D) }; });
+  }
+  const val = (b, px, q) => { const x = px[q] - b.m[0], y = px[q + 1] - b.m[1], z = px[q + 2] - b.m[2], v = b.i; return b.c * Math.exp(-0.5 * (x * (v[0] * x + 2 * v[1] * y + 2 * v[2] * z) + y * (v[3] * y + 2 * v[4] * z) + z * z * v[5])); };
+  const near = (g, px, q) => { let b = 0, bv = -1; g.forEach((x, k) => { const v = val(x, px, q); if (v > bv) { bv = v; b = k; } }); return b; }, like = (g, px, q) => { let s = 0; for (const b of g) s += val(b, px, q); return -Math.log(Math.max(s, 1e-14)); };
+  return function cut(px, w, h, hint, rounds = 4) {
+    const n = w * h, off = [1, w, w + 1, w - 1], inside = new Uint8Array(n); for (let i = 0; i < n; i++) inside[i] = hint[i] & 1; let sum = 0, cnt = 0; const diff = (i, j) => (px[i * 4] - px[j * 4]) ** 2 + (px[i * 4 + 1] - px[j * 4 + 1]) ** 2 + (px[i * 4 + 2] - px[j * 4 + 2]) ** 2;
+    const okn = (i, k) => { const x = i % w, y = (i / w) | 0; return k === 0 ? x < w - 1 : k === 1 ? y < h - 1 : k === 2 ? x < w - 1 && y < h - 1 : x > 0 && y < h - 1; }; for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) if (okn(i, k)) { sum += diff(i, i + off[k]); cnt++; } const beta = sum > 0 ? 1 / (2 * sum / cnt) : 0, G = 50, base = new Float32Array(n * 8);
+    for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) if (okn(i, k)) { const j = i + off[k], v = G * Math.exp(-beta * diff(i, j)) * (k > 1 ? 0.7071 : 1); base[i * 8 + k * 2] = v; base[j * 8 + k * 2 + 1] = v; }
+    let fg = null, bg = null;
+    // Whoever is circled fills the loop: the deeper inside it, the more proof it takes to call something background.
+    const deep = new Float32Array(n); let mx = 0; for (let i = 0; i < n; i++) { const x = i % w, y = (i / w) | 0, d = hint[i] & 1 ? 1e6 : 0; deep[i] = Math.min(d, x > 0 ? deep[i - 1] + 1 : 1e6, y > 0 ? deep[i - w] + 1 : 1e6); } for (let i = n - 1; i >= 0; i--) { const x = i % w; deep[i] = Math.min(deep[i], x < w - 1 ? deep[i + 1] + 1 : 1e6, i + w < n ? deep[i + w] + 1 : 1e6); if (deep[i] > mx && deep[i] < 1e5) mx = deep[i]; }
+    for (let r = 0; r < rounds; r++) {
+      const a = [], b = []; for (let i = 0; i < n; i++) if (hint[i] !== 4) (inside[i] ? a : b).push(i); if (a.length < 12 || b.length < 12) break; fg = blobs(px, a, fg); bg = blobs(px, b, bg);
+      const tr = new Float32Array(n), cap = base.slice(); for (let i = 0; i < n; i++) tr[i] = hint[i] === 0 || hint[i] === 4 ? -1e6 : hint[i] === 1 ? 1e6 : Math.max(-12, Math.min(12, like(bg, px, i * 4) - like(fg, px, i * 4))) + (mx ? LEAN * Math.sqrt(Math.min(1, deep[i] / mx * 1.5)) : 0); const t = mincut(w, h, cap, tr); let ch = 0; for (let i = 0; i < n; i++) { const v = t[i] === 1 ? 1 : 0; if (v !== inside[i]) { inside[i] = v; ch++; } } if (ch < n * 0.0008) break;
+    }
+    // Specks go, small holes fill up.
+    const seen = new Uint8Array(n), stack = []; let total = 0; for (let i = 0; i < n; i++) total += inside[i];
+    for (let i = 0; i < n; i++) if (!seen[i]) { const v = inside[i], list = []; let keep = false; stack.push(i); seen[i] = 1; while (stack.length) { const q = stack.pop(), x = q % w; list.push(q); if (hint[q] === (v ? 1 : 0)) keep = true; for (const j of [x > 0 ? q - 1 : -1, x < w - 1 ? q + 1 : -1, q - w, q + w]) if (j >= 0 && j < n && !seen[j] && inside[j] === v) { seen[j] = 1; stack.push(j); } } if (!keep && list.length < (v ? total * 0.03 : Math.max(6, total * 0.004))) for (const q of list) inside[q] = v ? 0 : 1; }
+    return inside;
+  };
+}
+
+const CutOut = {
+  SMALL: 340, worker: null, jobs: new Map(), n: 0,
+  run(px, w, h, hint) {
+    return new Promise((ok, no) => {
+      const here = () => setTimeout(() => { try { ok(CutMaker()(px, w, h, hint)); } catch (e) { no(e); } }, 20);
+      try {
+        if (this.worker === null) { this.worker = new Worker(URL.createObjectURL(new Blob([`const C=(${CutMaker.toString()})();onmessage=e=>{const d=e.data;try{postMessage({n:d.n,r:C(d.px,d.w,d.h,d.hint)})}catch(x){postMessage({n:d.n,e:String(x)})}}`], { type: 'text/javascript' }))); this.worker.onmessage = (e) => { const j = this.jobs.get(e.data.n); this.jobs.delete(e.data.n); if (j) e.data.r ? j.ok(e.data.r) : j.no(new Error(e.data.e)); }; this.worker.onerror = () => { this.worker = false; for (const j of this.jobs.values()) j.here(); this.jobs.clear(); }; }
+        if (!this.worker) return here(); const n = ++this.n; this.jobs.set(n, { ok, no, here }); this.worker.postMessage({ n, px, w, h, hint });
+      } catch (e) { this.worker = false; here(); }
+    });
+  },
+  clip() { const l = App.layer(), vis = (x) => x && (x.type === 'video' || x.type === 'image') && !x.hidden, T = App.time; if (vis(l) && T >= l.start - 1e-6 && T < l.start + l.dur) return l; return App.project.layers.filter(x => vis(x) && T >= x.start - 1e-6 && T < x.start + x.dur).sort((a, b) => (App.track(b.track)?.kind === 'main') - (App.track(a.track)?.kind === 'main'))[0] || null; },
+  // The picture of the clip at the playhead, at its own size (up to 1600 pixels).
+  async still(l) {
+    const m = Media.items.get(l.mediaId), k = Math.min(1, 1600 / Math.max(m.w, m.h)), c = document.createElement('canvas'); c.width = Math.round(m.w * k); c.height = Math.round(m.h * k); const g = c.getContext('2d', { willReadFrequently: true });
+    if (m.type === 'image') { g.drawImage(m.image, 0, 0, c.width, c.height); return { c, k, m }; } const t = clamp(srcTimeFor(l, clamp(App.time - l.start, 0, l.dur)), 0, Math.max(0, m.duration - 0.05)); let f = null; try { f = typeof FrameSource !== 'undefined' ? await FrameSource.frameAt(m, t) : null; } catch (e) { }
+    if (f) { try { g.drawImage(f, 0, 0, c.width, c.height); } finally { f.close(); } } else { const v = await Cuts.reader(m); await withTimeout(seekVideo(v, t), 2500); g.drawImage(v, 0, 0, c.width, c.height); } return { c, k, m };
+  },
+  // Turns the small answer into a soft, full-size edge that follows the picture (a guided filter).
+  soften(rgba, W, H, small, w, h) {
+    const n = W * H, I = new Float32Array(n), p = new Float32Array(n); for (let i = 0; i < n; i++) I[i] = (rgba[i * 4] * 0.3 + rgba[i * 4 + 1] * 0.59 + rgba[i * 4 + 2] * 0.11) / 255;
+    for (let y = 0; y < H; y++) { const fy = clamp((y + 0.5) * h / H - 0.5, 0, h - 1), y0 = fy | 0, y1 = Math.min(h - 1, y0 + 1), b = fy - y0; for (let x = 0; x < W; x++) { const fx_ = clamp((x + 0.5) * w / W - 0.5, 0, w - 1), x0 = fx_ | 0, x1 = Math.min(w - 1, x0 + 1), a = fx_ - x0; p[y * W + x] = (small[y0 * w + x0] * (1 - a) + small[y0 * w + x1] * a) * (1 - b) + (small[y1 * w + x0] * (1 - a) + small[y1 * w + x1] * a) * b; } }
+    const r = Math.max(2, Math.round(W / w * 1.3)), box = (s) => { const t = new Float32Array(n), o = new Float32Array(n), d = 2 * r + 1; for (let y = 0; y < H; y++) { let v = 0; const b = y * W; for (let x = -r; x <= r; x++) v += s[b + clamp(x, 0, W - 1)]; for (let x = 0; x < W; x++) { t[b + x] = v / d; v += s[b + Math.min(W - 1, x + r + 1)] - s[b + Math.max(0, x - r)]; } } for (let x = 0; x < W; x++) { let v = 0; for (let y = -r; y <= r; y++) v += t[clamp(y, 0, H - 1) * W + x]; for (let y = 0; y < H; y++) { o[y * W + x] = v / d; v += t[Math.min(H - 1, y + r + 1) * W + x] - t[Math.max(0, y - r) * W + x]; } } return o; };
+    const mul = (a, b) => { const o = new Float32Array(n); for (let i = 0; i < n; i++) o[i] = a[i] * b[i]; return o; }, mI = box(I), mp = box(p), cIp = box(mul(I, p)), cII = box(mul(I, I)), a = new Float32Array(n), b = new Float32Array(n); for (let i = 0; i < n; i++) { a[i] = (cIp[i] - mI[i] * mp[i]) / (cII[i] - mI[i] * mI[i] + 0.0006); b[i] = mp[i] - a[i] * mI[i]; } const A = box(a), Bb = box(b), out = new Uint8ClampedArray(n); for (let i = 0; i < n; i++) { const v = p[i] < 0.002 ? 0 : p[i] > 0.998 ? 1 : clamp((A[i] * I[i] + Bb[i] - 0.56) * 2.6 + 0.5, 0, 1); out[i] = v * 255; } return out;
+  },
+
+  async open(layer) {
+    const l = layer || this.clip(); if (!l) { toast('Move the playhead over a video or photo first.'); return; } if (Player.playing) Player.pause(); if (Layout.mode === 'mobile' && UI.sheetOpen) UI.closeSheet(true); let s; UI.busy('Getting the picture…'); try { s = await this.still(l); } catch (e) { console.warn('cut out', e); toast('That picture couldn’t be read.'); return; } finally { UI.busy(null); }
+    const { c: pic, m } = s, W = pic.width, H = pic.height, k = Math.min(1, this.SMALL / Math.max(W, H)), w = Math.max(8, Math.round(W * k)), h = Math.max(8, Math.round(H * k)), tiny = document.createElement('canvas'); tiny.width = w; tiny.height = h; const tg = tiny.getContext('2d', { willReadFrequently: true }); tg.imageSmoothingQuality = 'high'; tg.drawImage(pic, 0, 0, w, h); const px = tg.getImageData(0, 0, w, h).data;
+    const st = { loop: null, strokes: [], mode: 'loop', small: null, mask: null, busy: 0 }, cv = el('canvas', { class: 'co-cv', width: W, height: H }), g = cv.getContext('2d'), say = el('p', { class: 'co-say' }), wrap = el('div', { class: 'co-stage' }, cv); wrap.style.setProperty('--ar', W / H); let cur = null, pid = null, dash = 0;
+    const maskPic = document.createElement('canvas'); maskPic.width = W; maskPic.height = H;
+    const draw = () => {
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(pic, 0, 0); const lw = Math.max(W, H) / 260;
+      if (st.mask) { g.fillStyle = 'rgba(6,6,10,.74)'; g.fillRect(0, 0, W, H); g.drawImage(maskPic, 0, 0); } else if (cur && st.mode === 'loop' || st.loop) { g.fillStyle = 'rgba(6,6,10,.35)'; g.fillRect(0, 0, W, H); }
+      const path = (p, close) => { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (close) g.closePath(); }; g.lineJoin = g.lineCap = 'round';
+      if (cur && st.mode === 'loop' || st.loop && !st.mask) { path(cur && st.mode === 'loop' ? cur.p : st.loop, !cur); g.strokeStyle = '#000a'; g.lineWidth = lw * 2.4; g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = lw * 1.2; g.stroke(); }
+      else if (cur) { path(cur.p); g.strokeStyle = st.mode === 'add' ? 'rgba(60,220,140,.7)' : 'rgba(255,70,80,.7)'; g.lineWidth = cur.r * 2; g.stroke(); }
+    };
+    const hint = () => {
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d', { willReadFrequently: true }), out = new Uint8Array(w * h), fill = (fn) => { q.clearRect(0, 0, w, h); q.fillStyle = q.strokeStyle = '#fff'; q.lineJoin = q.lineCap = 'round'; fn(); return q.getImageData(0, 0, w, h).data; };
+      const poly = () => { q.beginPath(); st.loop.forEach(([x, y], i) => i ? q.lineTo(x * k, y * k) : q.moveTo(x * k, y * k)); q.closePath(); }, d = fill(() => { poly(); q.fill(); }); let x0 = w, y0 = h, x1 = 0, y1 = 0; for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 127) { out[i] = 3; const x = i % w, y = (i / w) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+      // Only the surroundings close by say what the background looks like (4 = far away: out, but not looked at).
+      const mx = Math.max(12, (x1 - x0) * 0.35), my = Math.max(12, (y1 - y0) * 0.35); for (let i = 0; i < w * h; i++) if (!out[i]) { const x = i % w, y = (i / w) | 0; if (x < x0 - mx || x > x1 + mx || y < y0 - my || y > y1 + my) out[i] = 4; }
+      // The loop itself runs outside of them, except where it follows the edge of the picture.
+      const e = fill(() => { poly(); q.lineWidth = Math.max(2, Math.max(w, h) * 0.012); q.stroke(); }); for (let i = 0; i < w * h; i++) if (e[i * 4 + 3] > 127 && out[i] === 3) { const x = i % w, y = (i / w) | 0; if (x > 3 && y > 3 && x < w - 4 && y < h - 4) out[i] = 2; }
+      for (const s of st.strokes) { const z = fill(() => { q.lineWidth = Math.max(2, s.r * 2 * k); q.beginPath(); s.p.forEach(([x, y], i) => i ? q.lineTo(x * k, y * k) : q.moveTo(x * k, y * k)); if (s.p.length < 2) q.lineTo(s.p[0][0] * k + 0.1, s.p[0][1] * k); q.stroke(); }); for (let i = 0; i < w * h; i++) if (z[i * 4 + 3] > 127) out[i] = s.add ? 1 : 0; } return out;
+    };
+    const find = async () => {
+      const my = ++st.busy; say.textContent = 'Finding the edge…'; wrap.classList.add('wait'); let r = null; const hn = hint(); try { r = await this.run(px.slice(), w, h, hn); } catch (e) { console.warn('cut out', e); } if (my !== st.busy || !cv.isConnected) return;
+      let sum = 0, loop = 0; if (r) for (let i = 0; i < r.length; i++) { sum += r[i]; loop += hn[i] & 1 || hn[i] === 2 ? 1 : 0; } if (!r || sum < Math.max(20, loop * 0.04)) { r = new Uint8Array(w * h); for (let i = 0; i < r.length; i++) r[i] = hn[i] === 1 || hn[i] === 3 ? 1 : 0; }
+      st.small = r; const a = this.soften(pic.getContext('2d').getImageData(0, 0, W, H).data, W, H, r, w, h), mg = maskPic.getContext('2d'), im = pic.getContext('2d').getImageData(0, 0, W, H); for (let i = 0; i < a.length; i++) im.data[i * 4 + 3] = a[i]; mg.putImageData(im, 0, 0); st.mask = a; wrap.classList.remove('wait'); mode(st.mode === 'loop' ? 'add' : st.mode); draw(); if (window.TFFx) TFFx.haptic('light');
+    };
+    const pt = (e) => { const r = cv.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width, 0, 1) * W, clamp((e.clientY - r.top) / r.height, 0, 1) * H]; };
+    cv.addEventListener('pointerdown', (e) => { if (pid != null || st.mask && st.mode === 'loop') return; e.preventDefault(); pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (x) { } const r = cv.getBoundingClientRect(); cur = { p: [pt(e)], r: (e.pointerType === 'mouse' ? 9 : 13) * W / r.width, add: st.mode === 'add' }; if (st.mode === 'loop') st.loop = null; draw(); });
+    cv.addEventListener('pointermove', (e) => { if (e.pointerId !== pid || !cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [], q = evs.length ? evs : [e]; for (const x of q) { const a = pt(x), b = cur.p[cur.p.length - 1]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > W / 400) cur.p.push(a); } draw(); });
+    const up = (e) => { if (e.pointerId !== pid) return; pid = null; const c = cur; cur = null; if (!c) return; if (st.mode === 'loop') { let area = 0; c.p.forEach(([x, y], i) => { const [a, b] = c.p[(i + 1) % c.p.length]; area += x * b - a * y; }); if (c.p.length < 6 || Math.abs(area / 2) < W * H * 0.002) { say.textContent = 'Draw all the way around them, like a loop.'; draw(); return; } st.loop = c.p; } else st.strokes.push(c); draw(); find(); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    const tools = [['add', 'Add'], ['cut', 'Take away']].map(([v, n]) => el('button', { class: 'chip', 'data-co': v, onclick: () => mode(v) }, n)), undo = el('button', { class: 'chip', onclick: () => { if (st.strokes.length) { st.strokes.pop(); find(); } else again(); } }, 'Undo'), blur = { checked: Cuts.load('coBlur', true) }, blurB = el('button', { class: 'chip co-blur' + (blur.checked ? ' on' : ''), 'aria-pressed': String(blur.checked), onclick: () => { blur.checked = !blur.checked; Cuts.store('coBlur', blur.checked); blurB.classList.toggle('on', blur.checked); blurB.setAttribute('aria-pressed', String(blur.checked)); } }, 'Blur what’s behind'), prev = Cuts.before(l), early = Math.abs(App.time - l.start) < 0.5 && prev;
+    const how = [['pop', 'Pop out here'], ...(prev ? [['early', 'Jump in before the cut']] : []), ['still', 'Just add it']]; let way = early ? 'early' : 'pop'; const ways = el('div', { class: 'chips co-ways' }), drawWays = () => { ways.innerHTML = ''; ways.append(...how.map(([v, n]) => el('button', { class: 'chip' + (way === v ? ' on' : ''), 'data-way': v, onclick: () => { way = v; drawWays(); } }, n))); }; drawWays();
+    const fix = el('div', { class: 'chips co-fix' }, tools, undo), last = el('div', { class: 'co-last' }, ways, blurB), mode = (v) => { st.mode = v; for (const b of tools) b.classList.toggle('on', b.dataset.co === v); fix.hidden = last.hidden = !st.loop; say.textContent = v === 'loop' ? 'Draw a loop around them. It doesn’t have to be neat.' : v === 'add' ? 'Missing a bit? Paint over it.' : 'Too much? Paint over what should go.'; const go = $('#modal .btn.primary'); if (go) go.disabled = !st.mask; }, again = () => { st.loop = st.mask = st.small = null; st.strokes = []; st.busy++; wrap.classList.remove('wait'); mode('loop'); draw(); };
+    const done = async () => { if (!st.mask) return; const o = { blur: blur.checked, way }; UI.closeModal(); try { await this.place(l, m, pic, st.mask, s.k, o); } catch (e) { console.warn('cut out', e); toast('The cutout couldn’t be saved: ' + errText(e), 5000); } };
+    UI.modal('Cut out', el('div', { class: 'co' }, wrap, say, fix, last), [['Start over', () => again()], ['Cancel', () => UI.closeModal()], ['Use it', done, 'primary']], 'cutoutwin'); mode('loop'); draw(); this.now = { st, find, cv, done, W, H };
+  },
+
+  // The cutout becomes a photo on its own track, exactly over the place it came from.
+  async place(l, m, pic, mask, k, o) {
+    const W = pic.width, H = pic.height; let x0 = W, y0 = H, x1 = 0, y1 = 0; for (let i = 0; i < mask.length; i++) if (mask[i] > 20) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 <= x0) return null; x0 = Math.max(0, x0 - 2); y0 = Math.max(0, y0 - 2); x1 = Math.min(W - 1, x1 + 2); y1 = Math.min(H - 1, y1 + 2);
+    const c = document.createElement('canvas'); c.width = x1 - x0 + 1; c.height = y1 - y0 + 1; const im = pic.getContext('2d').getImageData(x0, y0, c.width, c.height); for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) im.data[(y * c.width + x) * 4 + 3] = mask[(y + y0) * W + x + x0]; c.getContext('2d').putImageData(im, 0, 0); UI.busy('Saving the cutout…');
+    let q; try { const b = await new Promise(r => c.toBlob(r, 'image/png')); q = await Media.importFile(new File([b], 'Cutout ' + (m.name || '').replace(/\.[^.]+$/, '') + '.png', { type: 'image/png' })); Media.makeThumbs(q, () => { UI.renderTimeline(); UI.renderLibrary && UI.renderLibrary(); }); } finally { UI.busy(null); }
+    const p = App.project, fps = p.fps, fr = (t) => Math.round(t * fps) / fps, T = clamp(App.time, l.start, l.start + l.dur - 1 / fps), early = o.way === 'early', tr = worldTransform(l, early ? 0 : T - l.start, p.layers), s = (tr.scale ?? 100) / 100, a = (tr.rotation || 0) * Math.PI / 180, dx = ((x0 + c.width / 2) / k - m.w / 2) * s * (l.transform.flipX ? -1 : 1), dy = ((y0 + c.height / 2) / k - m.h / 2) * s * (l.transform.flipY ? -1 : 1);
+    const cx = tr.x + dx * Math.cos(a) - dy * Math.sin(a), cy = tr.y + dx * Math.sin(a) + dy * Math.cos(a), sc = Math.round(s / k * 1000) / 10, n = App.baseLayer('image', 'Cutout'); n.mediaId = q.id; n.cutout = 1; Object.assign(n.transform, { x: Math.round(cx), y: Math.round(cy), scale: sc, rotation: tr.rotation || 0, flipX: !!l.transform.flipX, flipY: !!l.transform.flipY });
+    const prev = Cuts.before(l), room = early && prev ? Math.min(0.55, prev.dur * 0.6) : 0; n.start = early ? fr(l.start - room) : fr(T); n.dur = early ? fr(room) : Math.max(4 / fps, fr(Math.min(o.way === 'still' ? 99 : 1.4, l.start + l.dur - n.start))); const base = early ? prev : l;
+    if (o.way === 'pop') n.keys['transform.scale'] = [{ t: 0, v: sc, e: 'bezier', bz: [0.1, 0.8, 0.25, 1] }, { t: fr(Math.min(0.24, n.dur * 0.5)), v: sc * 1.22, e: 'linear' }, { t: n.dur, v: sc * 1.32, e: 'linear' }];
+    else if (early) { const up = Math.min(0.3, n.dur * 0.6); n.keys['transform.y'] = [{ t: 0, v: cy + p.height * 0.85, e: 'bezier', bz: [0.12, 0.85, 0.25, 1] }, { t: fr(up), v: cy, e: 'linear' }]; n.keys['transform.scale'] = [{ t: 0, v: sc * 1.5, e: 'bezier', bz: [0.12, 0.85, 0.25, 1] }, { t: fr(up), v: sc * 1.06, e: 'linear' }, { t: n.dur, v: sc, e: 'linear' }]; }
+    App._label = 'Cut out'; App.change(r => {
+      r.library = r.library || []; if (!r.library.includes(q.id)) r.library.push(q.id); n.track = App.trackFor('overlay', n.start, n.start + n.dur).id; r.layers.push(n);
+      if (o.blur && o.way !== 'still') { const f = { uid: uid('fx'), defId: 'tf.behindblur', enabled: true, params: defaultParams(EffectLib.get('tf.behindblur')), open: false }, at = base.effects.findIndex(e => e.defId === 'tf.spacecard' || e.defId === 'tf.hits'); base.effects.splice(at < 0 ? base.effects.length : at, 0, f); const t0 = fr(n.start - base.start), t1 = Math.min(base.dur, fr(n.start + n.dur - base.start)), ks = [{ t: Math.max(0, t0), v: 0, e: 'easeOut' }, { t: Math.max(0, t0) + Math.min(0.2, n.dur * 0.4), v: 1, e: 'linear' }]; if (t1 < base.dur - 0.12) ks.push({ t: t1, v: 1, e: 'easeOut' }, { t: t1 + 0.12, v: 0, e: 'linear' }); base.keys = base.keys || {}; base.keys[`fx.${f.uid}.amount`] = ks; }
+    });
+    App.sel = n.id; App.selIds = new Set([n.id]); Runtime.clearCaches(); UI.refresh(); Cuts.snd('success'); toast(early ? 'They jump in just before the cut. Drag them to move them.' : 'Cut out and placed on top. Drag it to move it.'); if (o.way !== 'still') Cuts.playSpan(Math.max(0, n.start - 0.4), n.start + n.dur + 0.4); return n;
+  }
+};
+fx('behindblur', 'Blur Behind', 'Blur', 'Blurs, darkens and slowly enlarges the picture, so a cutout stands out in front of it.', [S('amount', 'Amount', 1, 0, 1), S('blur', 'Blur', 1, 0, 3), S('zoom', 'Enlarge', 0.18, 0, 0.6), S('dark', 'Darken', 0.28, 0, 1)], `
+void main(){ vec2 uv = 0.5 + (vUv - 0.5) / (1.0 + zoom * amount); float r = 0.022 * blur * amount; vec2 asp = vec2(1.0, acScreenSize.x / acScreenSize.y); if (acScreenSize.x < acScreenSize.y) asp = vec2(acScreenSize.y / acScreenSize.x, 1.0) * (acScreenSize.x / acScreenSize.y) * 1.6; float j = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2832;
+  vec4 a = vec4(0.0); for (int i = 0; i < 36; i++) { float f = (float(i) + 0.5) / 36.0; float t = float(i) * 2.39996 + j; vec4 s = tfGet(abs(mod(uv + vec2(cos(t), sin(t)) * sqrt(f) * r * asp + 1.0, 2.0) - 1.0)); a += s * s; } a = sqrt(a / 36.0); a.rgb *= 1.0 - dark * amount; gl_FragColor = a; }`);
+FX_HOOKS['tf.behindblur'] = async (l, f, v) => v.amount < 0.002 ? false : {};
+window.CutOut = CutOut;
+(() => {
+  const add = (t, x, ...after) => { if (t.some(q => q && q[0] === x[0])) return t; let at = -1; for (const a of after) { at = t.findIndex(q => q && q[0] === a); if (at >= 0) break; } t.splice(at < 0 ? t.length : at + 1, 0, x); return t; }, go = () => CutOut.open();
+  const cf = UI.clipFront; if (cf) UI.clipFront = function (l) { const t = cf.call(this, l); return l && (l.type === 'video' || l.type === 'image') && !l.cutout ? add(t, ['handcut', 'Cut out', 'scissor', go], 'moves', 'volume', 'speed', 'split') : t; };
+  const ot = UI.openTool; UI.openTool = function (id, ...a) { if (id === 'handcut') { CutOut.open(); return; } return ot.call(this, id, ...a); };
+})();
+</script>
+<script>// ===========================================================================
+// Flow: play the song and edit with your hands, live.
+//   tap     the next clip            swipe   the next clip flies in that way
+//   hold    slow motion while held   pads    Zoom, Shake, Ghost, Flash
+// Nothing has to be exact: every touch slides onto the beat closest to it.
+// What you play is written down as moves, and turned into ordinary clips at the
+// end, in one undo step. The screen you play on uses plain video players and
+// CSS movement, so it answers at once, also on a phone.
+// ===========================================================================
+ICON.flow = svgIcon('<path d="M3 12c2.500-6 5-6 7 0s4.500 6 7 0"/><circle cx="20" cy="9" r="1.600" fill="currentColor"/><path d="M3 19h18" opacity=".45"/>');
+const Flow = {
+  on: null, SLOW: 0.32,
+  PADS: [['punch', 'Zoom', 'mvZoom', 'z'], ['shake', 'Shake', 'mvShake', 'x'], ['ghost', 'Ghost', 'ghost2', 'c'], ['flash', 'Flash', 'sparkle', 'v']],
+
+  // ---- the material -----------------------------------------------------------------------------------
+  // The good moments of every clip, best first, spread over the clip.
+  moments(m, lk, from, to) {
+    if (m.type === 'image') return [0]; const len = Math.min(1.6, Math.max(0.3, (to - from) * 0.5)), room = Math.max(0, to - from - len), n = Math.max(1, Math.min(24, Math.ceil(room / 0.35))), all = []; for (let i = 0; i < n; i++) { const a = from + (n > 1 ? room * i / (n - 1) : 0); all.push({ a, v: lk ? Cuts.rate(lk, a, a + len, 0.7) : 0 }); }
+    const out = []; all.sort((x, y) => y.v - x.v); for (const q of all) if (out.every(o => Math.abs(o - q.a) > Math.min(1.2, len * 0.8))) out.push(q.a); return out.slice(0, 8);
+  },
+  async gather() {
+    const list = Cuts.clipChoices().filter(c => c.on || c.layers.length), use = list.length ? list : Cuts.clipChoices(), out = []; let done = 0; for (const c of use) { UI.busy(`Looking at your clips… ${++done} of ${use.length}`); try { await Cuts.look(c.m, clamp(4200 / use.length, 300, 900)); } catch (e) { } const l = c.layers.length === 1 && !c.layers[0].be ? c.layers[0] : null; let a = 0, z = c.m.type === 'video' ? c.m.duration : 0; if (l && l.video && l.video.freeze == null && c.m.type === 'video') { const s0 = srcTimeFor(l, 0), s1 = srcTimeFor(l, l.dur), x = Math.min(s0, s1), y = Math.max(s0, s1); if (y - x > 0.8) { a = x; z = Math.min(z, y); } } out.push({ m: c.m, at: this.moments(c.m, c.m._look, a, z), n: 0, a, z }); } Cuts.dropReaders(); return out;
+  },
+
+  async open() {
+    if (this.on) return; const p = App.project; if (!p) return; if (Player.playing) Player.pause(); Cuts.stopPlay(); if (!Cuts.clipChoices().length) { toast('Add a few clips first, then open Flow.'); return; } if (Layout.mode === 'mobile' && UI.sheetOpen) UI.closeSheet(true);
+    let pool; try { pool = await this.gather(); } finally { UI.busy(null); } if (!pool.length || App.project !== p) return; const song = Cuts.songNow();
+    const S = this.on = { p, pool, shots: [], T: 0, state: 'ready', look: Cuts.load('flowLook', 'full'), queue: [], song: null, from: 0, beats: [], raf: 0, slowAt: null, base: null }; this.fill(); this.screen(); await this.setSong(song ? { m: song.m, from: (song.layer && song.layer.in) || 0 } : { id: Cuts.load('flowSong', 'nightdrive') });
+  },
+  // From the home screen: pick files, and play with them right away.
+  start() { UI.pickFiles('video/*,image/*,audio/*,.mp4,.mov,.m4v,.webm,.mp3,.m4a,.wav', async (fs) => { fs = [...(fs || [])]; if (fs.length) await this.startWith(fs); }, true); },
+  async startWith(fs) {
+    if (!fs.some(f => ['video', 'image'].includes(mediaKind(f)))) { toast('Pick at least one video or photo.'); return; } const wide = Layout.mode !== 'mobile', p = App.newProject(wide ? { w: 1920, h: 1080 } : { w: 1080, h: 1920 }, 30); p.name = 'Flow edit'; await Store.put('projects', p.id, p); await App.open(p); await App.addMediaFiles(fs, { libraryOnly: true }); const all = Desk.mediaList(), vis = all.filter(m => m.type !== 'audio'); if (!vis.length || App.project !== p) return;
+    if (wide) { const k = vis[0].w / vis[0].h, [a, b] = k > 1.25 ? [16, 9] : k > 0.9 ? [1, 1] : [9, 16]; p.width = a >= b ? Math.round(1080 * a / b / 2) * 2 : 1080; p.height = a >= b ? 1080 : Math.round(1080 * b / a / 2) * 2; } App.setPreviewQuality(); UI.fitStage && UI.fitStage(); for (const m of vis) App.placeMedia(m); App.compactMain(App.project); const song = all.find(m => m.type === 'audio'); if (song) { const l = App.placeMedia(song); if (l) l.start = 0; } App.sel = null; App.selIds.clear(); UI.refresh(); await this.open();
+  },
+
+  // ---- what comes next -----------------------------------------------------------------------------------
+  take(k) { const c = this.on.pool[k], a = c.at[c.n++ % c.at.length]; return { k, m: c.m, in: a }; },
+  fill() { const S = this.on, q = S.queue; while (q.length < Math.max(4, Math.min(6, S.pool.length))) { const last = q.length ? q[q.length - 1].k : S.shots.length ? S.shots[S.shots.length - 1].k : -1; q.push(this.take((last + 1) % S.pool.length)); } },
+  thumb(m) { const t = m.thumbs && m.thumbs[0]; return m.type === 'image' ? m.url : t && t.url || ''; },
+
+  // ---- the song --------------------------------------------------------------------------------------------
+  async setSong(o) {
+    const S = this.on; if (!S) return; S.loading = true; this.paintReady(); let m = o.m; try { if (!m) { m = await SoundLib.media(o.id); Cuts.store('flowSong', o.id); } if (m.audioReady) await m.audioReady; await Sound.analyze(m); } catch (e) { console.warn('flow song', e); } if (this.on !== S) return; S.loading = false; if (!m) { toast('That song couldn’t be read. Pick another one.'); this.paintReady(); return; }
+    S.song = m; S.songId = o.id || null; S.from = clamp(o.from || 0, 0, Math.max(0, m.duration - 3)); const b = m.beats && m.beats.length > 3 ? m.beats : null, step = b ? (b[b.length - 1] - b[0]) / (b.length - 1) : 0.5; S.step = step; S.beats = b ? b.slice() : Array.from({ length: Math.ceil(m.duration / 0.5) }, (_, i) => i * 0.5); if (b) { while (S.beats[0] - step > -0.02) S.beats.unshift(Math.max(0, S.beats[0] - step)); while (S.beats[S.beats.length - 1] + step < m.duration) S.beats.push(S.beats[S.beats.length - 1] + step); } S.audio.src = m.url; S.audio.load(); this.paintReady();
+  },
+  // The touch at song time t belongs to the closest beat or half beat.
+  snap(t) { const S = this.on, b = S.beats; let i = b.findIndex(x => x > t); if (i < 0) i = b.length - 1; const c = [b[i - 1], b[i]].filter(x => x != null), h = c.length === 2 ? [...c, (c[0] + c[1]) / 2] : c; let best = t, d = 1e9; for (const x of h) { const q = Math.abs(x - t) * (c.includes(x) ? 1 : 1.35); if (q < d) { d = q; best = x; } } return Math.abs(best - t) < S.step * 0.5 ? best : t; },
+  now() { const S = this.on, a = S.audio, t = performance.now(); if (a.paused) return S.clock ?? S.from; const c = a.currentTime; if (S.lc !== c) { S.lc = c; S.lp = t; } return c + Math.min(0.12, (t - S.lp) / 1000); },
+
+  // ---- the screen ------------------------------------------------------------------------------------------
+  screen() {
+    const S = this.on, p = S.p, slot = () => el('div', { class: 'fl-slot' }, el('div', { class: 'fl-fly' }, el('div', { class: 'fl-pic' })));
+    S.audio = new Audio(); S.audio.preload = 'auto'; S.audio.addEventListener('ended', () => this.finish()); S.sky = el('canvas', { class: 'fl-sky', 'aria-hidden': 'true' }); S.slots = [slot(), slot(), slot()]; S.flashEl = el('i', { class: 'fl-white' }); S.cam = el('div', { class: 'fl-cam' }, S.sky, S.slots, S.flashEl); S.stage = el('div', { class: 'fl-stage', role: 'button', tabindex: '0', 'aria-label': 'Picture. Tap for the next clip, swipe to make it fly, hold for slow motion.' }, S.cam, S.pulse = el('i', { class: 'fl-pulse' }), S.tag = el('span', { class: 'fl-tag' })); S.stage.style.setProperty('--ar', p.width / p.height); S.stage.style.setProperty('--card', Math.min(1, p.height / p.width));
+    const icon = (n, label, fn, cls = '') => el('button', { class: 'fl-ic ' + cls, 'aria-label': label, title: label, onclick: fn, html: ICON[n] || label });
+    S.dots = el('div', { class: 'fl-dots', 'aria-hidden': 'true' }, Array.from({ length: 8 }, () => el('i'))); S.time = el('span', { class: 'fl-time' }, '0:00'); S.next = el('div', { class: 'fl-next', 'aria-label': 'Coming up' });
+    S.pads = el('div', { class: 'fl-pads' }, this.PADS.map(([k, n, ic, key]) => el('button', { class: 'fl-pad', 'data-pad': k, onpointerdown: (e) => { e.preventDefault(); this.hit(k); }, onclick: (e) => { if (!e.detail) this.hit(k); }, html: `<i>${ICON[ic] || ''}</i><b>${n}</b>${Layout.mode === 'desktop' ? `<kbd>${key.toUpperCase()}</kbd>` : ''}` })));
+    S.card = el('button', { class: 'fl-look', onclick: () => this.setLook(S.look === 'card' ? 'full' : 'card') }); S.backB = el('button', { class: 'btn', onclick: () => this.back() }, 'Back 4 beats'); S.doneB = el('button', { class: 'btn primary', onclick: () => this.finish() }, 'Done'); S.ready = el('div', { class: 'fl-ready' });
+    S.box = el('div', { class: 'flow ready', role: 'dialog', 'aria-label': 'Flow' }, el('div', { class: 'fl-top' }, icon('close', 'Close', () => this.close()), S.dots, S.time), S.stage, S.ready, el('div', { class: 'fl-play' }, S.next, S.pads, el('div', { class: 'fl-end' }, S.backB, S.card, S.doneB)));
+    if (!S.box.querySelector('.fl-ic').firstChild) S.box.querySelector('.fl-ic').textContent = '×'; document.body.append(S.box); document.body.classList.add('in-flow'); this.gestures(); S.keys = (e) => this.key(e); addEventListener('keydown', S.keys, true); S.ku = (e) => { if (e.key === 'Shift' || e.key === 's') this.slow(false); }; addEventListener('keyup', S.ku, true); S.vis = () => { if (document.hidden && S.state === 'play') this.pause(); }; document.addEventListener('visibilitychange', S.vis);
+    this.stars(); this.setLook(S.look, true); this.strip(); this.show(S.queue[0], 0, true); this.prep();
+  },
+  paintReady() {
+    const S = this.on; if (!S || S.state === 'play') return; const R = S.ready; R.innerHTML = ''; const name = S.song ? S.song.name.replace(/\.[^.]+$/, '') : '', mm = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+    if (S.state === 'paused') { R.append(el('b', {}, 'Take your time'), el('button', { class: 'btn primary fl-go', onclick: () => this.play() }, 'Keep going')); return; }
+    const desk = Layout.mode === 'desktop'; R.append(el('div', { class: 'fl-how' }, [['Tap', desk ? 'or Space' : '', 'next clip'], ['Swipe', desk ? 'or arrow keys' : '', 'it flies that way'], ['Hold', desk ? 'or Shift' : '', 'slow motion']].map(([a, k, b]) => el('div', {}, el('b', {}, a), k ? el('small', {}, k) : null, el('span', {}, b)))), el('p', {}, 'You don’t have to hit the beat exactly. It lands there by itself.'));
+    if (S.loading) { R.append(el('p', { class: 'fl-wait' }, 'Getting the song ready…')); return; } if (S.song) { const out = el('output', {}, mm(S.from)), sl = el('input', { type: 'range', min: 0, max: Math.max(1, S.song.duration - 4), step: 0.1, value: S.from, 'aria-label': 'Where the song starts' }); sl.addEventListener('input', () => { S.from = +sl.value; out.textContent = mm(S.from); S.audio.currentTime = S.from; S.audio.play().catch(() => { }); clearTimeout(S.hear); S.hear = setTimeout(() => { if (S.state === 'ready') S.audio.pause(); }, 2200); }); R.append(el('div', { class: 'fl-song' }, el('button', { class: 'chip', onclick: () => this.songs() }, el('i', { html: ICON.music || ICON.audio || '' }), el('span', {}, name)), el('label', {}, el('span', {}, 'Start at'), sl, out))); } else R.append(el('button', { class: 'btn', onclick: () => this.songs() }, 'Pick a song'));
+    if (S.song) R.append(el('button', { class: 'btn primary fl-go', onclick: () => this.play() }, 'Start'));
+  },
+  songs() {
+    const S = this.on; clearTimeout(S.hear); S.audio.pause(); const mine = Desk.mediaList().filter(m => m.type === 'audio' && !(S.p.madeSounds && S.p.madeSounds[m.id])), pick = (o) => { UI.closeModal(); this.setSong(o); }, row = (n, s, fn, on) => el('button', { class: on ? 'on' : '', onclick: fn }, el('b', {}, n), el('small', {}, s));
+    UI.modal('Song', el('div', { class: 'fl-songs' }, row('Use my own song…', 'From this device', () => UI.pickFiles('audio/*,video/*,.mp3,.m4a,.wav', async (f) => { f = [...(f || [])]; if (!f.length) return; UI.closeModal(); const old = new Set(Desk.mediaList().map(m => m.id)); await App.addMediaFiles(f.slice(0, 1), { libraryOnly: true }); const m = Desk.mediaList().find(x => !old.has(x.id)); if (m && this.on) this.setSong({ m }); }, false)), mine.map(m => row(m.name.replace(/\.[^.]+$/, ''), 'In this project', () => pick({ m }), S.song === m)), SoundLib.MUSIC.map(([id, n, g, b]) => row(n, `${g}, ${b} BPM`, () => pick({ id }), S.songId === id))), [['Close', () => UI.closeModal()]], 'flow-songs');
+  },
+  setLook(v, quiet) { const S = this.on; S.look = v; Cuts.store('flowLook', v); S.card.innerHTML = `<i>${ICON[v === 'card' ? 'spaceCard' : 'media'] || ''}</i><b>${v === 'card' ? 'In space' : 'Full screen'}</b>`; S.card.setAttribute('aria-label', v === 'card' ? 'Framed picture in space. Press for full screen.' : 'Full screen. Press for a framed picture in space.'); S.box.classList.toggle('card', v === 'card'); const c = S.shots[S.shots.length - 1]; if (c && S.state !== 'ready' && c.card !== (v === 'card')) this.relook(c, v === 'card'); if (!quiet) this.feel('light'); },
+  // Switching in the middle of a clip: the same clip goes on, cut on the beat, in its new look.
+  srcAt(c, t) { return c.q.in + (t - c.t) - c.slow.reduce((a, s) => a + Math.max(0, Math.min(s[1], t) - Math.min(s[0], t)), 0) * (1 - this.SLOW); },
+  relook(c, card) { const S = this.on; this.slow(false); const t = this.snap(this.now()); if (t - c.t < 0.3 || c.q.m.type === 'image' && t - c.t < 0.3) { c.card = card; return; } const q = { k: c.k, m: c.q.m, in: c.q.m.type === 'image' ? 0 : this.srcAt(c, t) }; S.shots.push({ t, k: c.k, q, move: 'cut', dir: null, card, more: true, slow: [], hits: [] }); if (S.cur && S.cur.q === c.q) S.cur.q = q; },
+  feel(k) { try { window.TFFx && TFFx.haptic(k); } catch (e) { } },
+  say(t) { const S = this.on; S.tag.textContent = t; S.tag.classList.remove('go'); void S.tag.offsetWidth; S.tag.classList.add('go'); },
+  strip() { const S = this.on; S.next.innerHTML = ''; S.next.append(...S.queue.slice(S.state === 'ready' ? 0 : 0, 6).map((q, i) => { const u = this.thumb(q.m); return el('button', { class: i ? '' : 'on', 'aria-label': i ? 'Use this one next' : 'Next clip', style: u ? { backgroundImage: `url("${u}")` } : {}, onclick: () => { if (!i) return; const [x] = S.queue.splice(i, 1); S.queue.unshift(x); this.feel('selection'); this.strip(); this.prep(); } }, i ? null : el('span', {}, 'Next')); })); },
+
+  // Three players take turns: one is showing, one holds the next clip ready, one is leaving.
+  load(slot, q) {
+    if (slot.q === q) return; slot.q = q; const box = slot.querySelector('.fl-pic'); let n; if (q.m.type === 'image') { n = el('img', { src: q.m.url, alt: '', draggable: 'false' }); box.replaceChildren(n); slot.v = null; return; }
+    if (slot.v && slot.v.dataset.m === q.m.id) n = slot.v; else { n = document.createElement('video'); n.muted = n.defaultMuted = true; n.playsInline = true; n.setAttribute('playsinline', ''); n.setAttribute('muted', ''); n.preload = 'auto'; n.dataset.m = q.m.id; n.src = typeof Proxies !== 'undefined' ? Proxies.src(q.m) : q.m.url; const u = this.thumb(q.m); if (u) n.poster = u; if (slot.v) { try { slot.v.pause(); slot.v.removeAttribute('src'); slot.v.load(); } catch (e) { } } box.replaceChildren(n); slot.v = n; }
+    const go = () => { if (slot.q === q && Math.abs(n.currentTime - q.in) > 0.03) try { n.currentTime = q.in; } catch (e) { } }; n.pause(); if (n.readyState > 0) go(); else n.addEventListener('loadedmetadata', go, { once: true });
+  },
+  prep() { const S = this.on, free = S.slots.filter(s => s !== S.cur && s !== S.leaving), q = S.queue[0]; let s = free.find(x => x.q === q) || free.find(x => x.v && x.v.dataset.m === q.m.id) || free[0]; this.load(s, q); S.nextSlot = s; },
+  // Puts a clip on screen. dir: [x, y] when it flies in.
+  show(q, _, quiet, dir) {
+    const S = this.on; let s = S.slots.find(x => x.q === q && x !== S.cur); if (!s) { s = S.slots.find(x => x !== S.cur && x !== S.leaving) || S.slots.find(x => x !== S.cur); this.load(s, q); } const old = S.cur; S.cur = s; S.leaving = old || null;
+    for (const x of S.slots) x.classList.toggle('on', x === s || x === old && !!dir); for (const x of S.slots) x.style.zIndex = x === s ? 3 : x === old ? 2 : 1; const fly = (n, a, b, ms, ez) => { const f = n.querySelector('.fl-fly'); f.getAnimations && f.getAnimations().forEach(z => z.cancel()); if (f.animate) f.animate([{ transform: `translate(${a[0] * 100}cqw, ${a[1] * 100}cqh)` }, { transform: `translate(${b[0] * 100}cqw, ${b[1] * 100}cqh)` }], { duration: ms, easing: ez }); }; if (dir) { const w = 1.05; fly(s, [-dir[0] * w, -dir[1] * w], [0, 0], 300, 'cubic-bezier(.1,.85,.25,1)'); if (old) fly(old, [0, 0], [dir[0] * w, dir[1] * w], 300, 'cubic-bezier(.1,.85,.25,1)'); S.shift = { d: dir, t: performance.now() }; const o = old; setTimeout(() => { if (o && this.on === S && S.cur !== o) { o.classList.remove('on'); if (o.v) o.v.pause(); } }, 290); } else if (old) { old.classList.remove('on'); if (old.v) old.v.pause(); }
+    if (s.v) { s.v.playbackRate = 1; if (!quiet) s.v.play().catch(() => { }); }
+  },
+
+  // ---- playing ------------------------------------------------------------------------------------------------
+  play() {
+    const S = this.on; if (!S || !S.song || S.state === 'play') return; clearTimeout(S.hear); const fresh = S.state === 'ready'; try { SoundLib.stop(); } catch (e) { } if (fresh) { const b = S.beats.find(t => t >= S.from - 0.05); S.from = Math.max(0, (b != null && b - S.from < S.step * 1.2 ? b : S.from) - 0.0); S.audio.currentTime = S.from; } S.state = 'play'; S.box.classList.remove('ready', 'paused'); S.audio.play().catch((e) => { console.warn('flow play', e); }); S.lc = null;
+    if (fresh) { const q = S.queue.shift(); S.shots = [{ t: S.from, k: q.k, q, move: 'cut', card: S.look === 'card', slow: [], hits: [] }]; if (!S.cur || S.cur.q !== q) this.show(q); else if (S.cur.v) S.cur.v.play().catch(() => { }); this.fill(); this.strip(); this.prep(); } else if (S.cur && S.cur.v) S.cur.v.play().catch(() => { }); cancelAnimationFrame(S.raf); const tick = () => { if (this.on !== S || S.state !== 'play') return; S.raf = requestAnimationFrame(tick); this.frame(); }; tick();
+  },
+  pause() { const S = this.on; if (!S || S.state !== 'play') return; this.slow(false); S.clock = this.now(); S.state = 'paused'; S.audio.pause(); if (S.cur && S.cur.v) S.cur.v.pause(); S.box.classList.add('paused'); this.paintReady(); },
+  frame() {
+    const S = this.on, t = this.now(); S.clock = t; let i = S.bi || 0; if (S.beats[i] > t) i = 0; while (i < S.beats.length && S.beats[i + 1] <= t) i++; if (i !== S.bi) { S.bi = i; const n = i % 8; [...S.dots.children].forEach((d, k) => d.classList.toggle('on', k === n)); S.pulse.classList.remove('go'); void S.pulse.offsetWidth; S.pulse.classList.add('go'); if (this.left() < S.step * 1.08) this.again(S.beats[i]); } else if (S.cur && S.cur.v && (S.cur.v.ended || this.left() < 0.03)) this.again(t);
+    const s = Math.max(0, t - S.from), txt = Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); if (S.time.textContent !== txt) S.time.textContent = txt; const v = S.cur && S.cur.v; if (v && v.ended === false && v.paused && v.readyState > 2) v.play().catch(() => { });
+  },
+  // How many seconds of footage the clip on screen still has.
+  left() { const S = this.on, c = this.cur_(), v = S.cur && S.cur.v; if (!v || !c || S.cur.q !== c.q) return 99; return Math.min(this.on.pool[c.k].z, v.duration || 99) - this.srcAt(c, this.now()) - (S.slowAt != null ? -(this.now() - Math.max(c.t, S.slowAt)) * (1 - this.SLOW) : 0); },
+  // A clip that runs out starts over, on the beat, so the picture never freezes.
+  again(at) {
+    const S = this.on, c = this.cur_(), P = S.pool[c.k], v = S.cur.v, held = S.slowAt != null; if (at - c.t < 3 / S.p.fps) return; if (held) this.slow(false, at); const q = { k: c.k, m: c.q.m, in: P.z - P.a > 1.4 ? P.a : c.q.in < (P.a + P.z) / 2 ? c.q.in : P.a }; S.shots.push({ t: at, k: c.k, q, move: 'cut', dir: null, card: c.card, more: true, slow: [], hits: [] }); S.cur.q = q; try { v.currentTime = q.in + Math.max(0, this.now() - at); } catch (e) { } v.play().catch(() => { }); if (held) this.slow(true, at);
+  },
+  cur_() { return this.on.shots[this.on.shots.length - 1]; },
+  // The next clip. at: the song time of the touch.
+  next(dir, at) {
+    const S = this.on; if (S.state !== 'play') return; this.slow(false, at); let t = this.snap(at ?? this.now()); const c = this.cur_(), min = 3 / S.p.fps; if (t < c.t + min) t = Math.max(c.t + min, at ?? this.now()); const q = S.queue.shift(); S.shots.push({ t, k: q.k, q, move: dir ? 'fly' : 'cut', dir: dir || null, card: S.look === 'card', slow: [], hits: [] }); this.show(q, 0, false, dir); this.fill(); this.strip(); setTimeout(() => { if (this.on === S) this.prep(); }, dir ? 300 : 30); this.feel(dir ? 'medium' : 'light');
+  },
+  hit(k) {
+    const S = this.on; if (!S) return; const pad = S.pads.querySelector(`[data-pad=${k}]`); pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); if (S.state === 'play') { const at = this.now(), t = this.snap(at), c = this.cur_(); let s = c; if (t < c.t - 0.001) s = c; s.hits.push({ k, t: Math.max(t, s.t) }); } this.feel('medium');
+    const A = { punch: [[{ transform: 'scale(1.3)' }, { transform: 'scale(.97)', offset: 0.6 }, { transform: 'none' }], 340], shake: [[[14, -9, 1.4], [-12, 10, -1.2], [9, 7, 0.9], [-7, -6, -0.6], [4, 3, 0.3], [0, 0, 0]].map(([x, y, r]) => ({ transform: `translate(${x}px,${y}px) rotate(${r}deg) scale(1.04)` })).concat({ transform: 'none' }), 460], ghost: [[{ filter: 'drop-shadow(9px 5px 0 #ffffff66) blur(.6px)', transform: 'translate(-4px,-3px)' }, { filter: 'drop-shadow(-7px 5px 0 #ffffff55) blur(.5px)', transform: 'translate(4px,-2px)' }, { filter: 'none', transform: 'none' }], 400] }[k]; if (k === 'flash') { S.flashEl.animate && S.flashEl.animate([{ opacity: 0.95 }, { opacity: 0 }], { duration: 260, easing: 'ease-out' }); } else if (S.cam.animate) S.cam.animate(A[0], { duration: A[1], easing: 'cubic-bezier(.2,.7,.3,1)' });
+  },
+  slow(on, at) {
+    const S = this.on; if (!S || S.state !== 'play') return; const c = this.cur_(); if (on) { if (S.slowAt != null) return; S.slowAt = at ?? this.now(); S.box.classList.add('slow'); this.say('Slow'); this.feel('selection'); } else { if (S.slowAt == null) return; const a = Math.max(c.t, S.slowAt), b = at ?? this.now(); if (b - a > 0.08) c.slow.push([a, b]); S.slowAt = null; S.box.classList.remove('slow'); }
+    const v = S.cur && S.cur.v; if (v) try { v.playbackRate = on ? this.SLOW : 1; } catch (e) { }
+  },
+  // Takes the last four beats back and plays on from there.
+  back() {
+    const S = this.on; if (!S || S.state === 'ready') return; this.slow(false); const t = this.now(), i = S.beats.findIndex(x => x > t), T = Math.max(S.from, S.beats[Math.max(0, (i < 0 ? S.beats.length : i) - 5)] ?? S.from); while (S.shots.length > 1 && S.shots[S.shots.length - 1].t > T - 0.02) { const x = S.shots.pop(); if (!x.more) S.queue.unshift(x.q); } const c = this.cur_(); c.hits = c.hits.filter(h => h.t <= T); c.slow = c.slow.filter(s => s[0] < T).map(s => [s[0], Math.min(s[1], T)]);
+    if (c.card !== (S.look === 'card')) { S.look = c.card ? 'card' : 'full'; this.setLook(S.look, true); } S.audio.currentTime = T; S.clock = T; S.lc = null; if (S.cur.q !== c.q) this.show(c.q, 0, S.state !== 'play'); const v = S.cur.v; if (v) { const at = this.srcAt(c, T); try { v.currentTime = Math.min(at, (v.duration || 1e9) - 0.05); } catch (e) { } } this.strip(); this.prep(); this.say('Back'); this.feel('light');
+  },
+  key(e) {
+    const S = this.on; if (!S || !$('#modal').classList.contains('hidden') || e.target.closest && e.target.closest('input[type=text]')) return; const k = e.key, D = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }; const pad = this.PADS.find(p => p[3] === k.toLowerCase()); let used = true;
+    if (k === 'Escape') S.state === 'play' ? this.pause() : this.close(); else if (k === 'Enter') S.state === 'play' ? this.finish() : this.play(); else if (S.state !== 'play') { if (k === ' ') this.play(); else used = false; } else if (e.repeat) used = k === ' ' || !!D[k] || k === 'Shift'; else if (k === ' ') this.next(null, this.now()); else if (D[k]) this.next(D[k], this.now()); else if (k === 'Shift' || k === 's') this.slow(true); else if (pad) this.hit(pad[0]); else if (k.toLowerCase() === 'b') this.setLook(S.look === 'card' ? 'full' : 'card'); else if (k === 'Backspace') this.back(); else used = false; if (used || !e.ctrlKey && !e.metaKey) { e.preventDefault(); e.stopPropagation(); }
+  },
+  gestures() {
+    const S = this.on, n = S.stage; let d = null; n.addEventListener('contextmenu', (e) => e.preventDefault());
+    n.addEventListener('pointerdown', (e) => { if (e.button > 0) return; e.preventDefault(); if (S.state !== 'play') { if (S.state === 'paused' || S.song && !S.loading) this.play(); return; } if (d) { this.end_(d, d.lx, d.ly); } try { n.setPointerCapture(e.pointerId); } catch (x) { } d = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, at: this.now(), slow: false, gone: false }; const me = d; d.t = setTimeout(() => { if (d === me && !me.gone) { me.slow = true; this.slow(true, me.at); } }, 230); });
+    n.addEventListener('pointermove', (e) => { if (!d || e.pointerId !== d.id || d.gone) return; d.lx = e.clientX; d.ly = e.clientY; const x = d.lx - d.x, y = d.ly - d.y; if (!d.slow && Math.hypot(x, y) > 34) { clearTimeout(d.t); d.gone = true; this.next(Math.abs(x) > Math.abs(y) ? [Math.sign(x), 0] : [0, Math.sign(y)], d.at); } });
+    const up = (e) => { if (!d || e.pointerId !== d.id) return; const q = d; d = null; this.end_(q); }; n.addEventListener('pointerup', up); n.addEventListener('pointercancel', (e) => { if (d && e.pointerId === d.id) { clearTimeout(d.t); if (d.slow) this.slow(false); d = null; } });
+  },
+  end_(d) { clearTimeout(d.t); if (d.gone) return; if (d.slow) this.slow(false); else this.next(null, d.at); },
+  // The small star field behind framed pictures.
+  stars() {
+    const S = this.on, c = S.sky, g = c.getContext('2d'), R = beRand(7), st = Array.from({ length: 130 }, () => [R(), R(), 0.4 + R() * R() * 2.2, 0.3 + 0.7 * R()]); let ox = 0, oy = 0; const draw = () => { if (this.on !== S) return; requestAnimationFrame(draw); if (S.look !== 'card') return; const w = c.clientWidth, h = c.clientHeight; if (!w) return; const k = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * k)) { c.width = Math.round(w * k); c.height = Math.round(h * k); } const t = performance.now(); let vx = 0.00016, vy = 0.00009; if (S.shift) { const u = (t - S.shift.t) / 300; if (u < 1) { const v = 0.09 * (1 - u) * (1 - u); vx += S.shift.d[0] * v; vy += S.shift.d[1] * v; } } ox += vx; oy += vy; g.fillStyle = '#020206'; g.fillRect(0, 0, c.width, c.height); g.fillStyle = g.strokeStyle = '#eef3ff'; for (const [x, y, r, a] of st) { const X = ((x + ox) % 1 + 1) % 1 * c.width, Y = ((y + oy) % 1 + 1) % 1 * c.height; g.globalAlpha = a; const lx = vx * c.width * 0.9, ly = vy * c.height * 0.9; if (Math.abs(lx) + Math.abs(ly) > 3) { g.lineWidth = r * k * 0.9; g.beginPath(); g.moveTo(X, Y); g.lineTo(X - lx, Y - ly); g.stroke(); } else { g.beginPath(); g.arc(X, Y, r * k * 0.6, 0, 7); g.fill(); } } g.globalAlpha = 1; }; draw();
+  },
+  close(force) {
+    const S = this.on; if (!S) return; if (!force && S.shots.length > 1) { if (S.state === 'play') this.pause(); UI.modal('Leave Flow?', el('p', {}, 'What you just played will be lost.'), [['Stay', () => UI.closeModal()], ['Leave', () => { UI.closeModal(); this.close(true); }, 'primary']]); return; }
+    this.on = null; cancelAnimationFrame(S.raf); clearTimeout(S.hear); S.audio.pause(); S.audio.removeAttribute('src'); for (const s of S.slots) if (s.v) try { s.v.pause(); s.v.removeAttribute('src'); s.v.load(); } catch (e) { } removeEventListener('keydown', S.keys, true); removeEventListener('keyup', S.ku, true); document.removeEventListener('visibilitychange', S.vis); S.box.remove(); document.body.classList.remove('in-flow');
+  },
+
+  // ---- from moves to clips -----------------------------------------------------------------------------------------
+  async finish() {
+    const S = this.on; if (!S || S.ending) return; if (S.state === 'ready' || S.shots.length < 2) { toast('Play a little first. Tap the picture to change clips.'); return; } this.slow(false); const end0 = this.now(); S.ending = true; const end = Math.max(this.cur_().t + 0.35, this.snap(end0)); this.close(true); UI.busy('Putting it together…'); await new Promise(r => setTimeout(r, 30)); let n = 0;
+    try { n = this.build(S, end); UI.busy('Finding the action…'); await Aim.put(Lessons.clips().filter(l => l.flow)); this.join(); } catch (e) { console.warn('flow', e); toast('That couldn’t be put together: ' + errText(e), 5000); return; } finally { UI.busy(null); } App.sel = null; App.selIds.clear(); App.setTime(0); UI.refresh(); Cuts.snd('success'); this.after(n);
+  },
+  // Aiming is a step of its own; both together are one Undo.
+  join() { if (this.depth != null && App.undoStack.length > this.depth) App.squash(this.depth - 1, 'Flow'); this.depth = null; },
+  // A held moment stays where it was played when its clip starts earlier or ends sooner.
+  recurve(l, lead, was, now) { const c = l.video && l.video.curve; if (!c) return; const y = (u) => curveSpeedAt(c, u), pts = c.map(([u, v]) => [(u * was + lead) / now, v]).filter(([u]) => u > 1e-4 && u < 1 - 1e-4); l.video.curve = [[0, lead ? c[0][1] : y(0)], ...pts, [1, y(clamp((now - lead) / was, 0, 1))]]; },
+  build(S, end) {
+    const fps = S.p.fps, fr = (t) => Math.round(t * fps) / fps, at = (t) => fr(t - S.from), R = this; App._label = 'Flow'; App.time = 0; const total = Math.max(0.5, at(end));
+    App.change(p => {
+      const main = App.mainTrack(p), gone = new Set(p.layers.filter(l => l.track === main.id && (l.type === 'video' || l.type === 'image' || l.type === 'group') || l.hitsLayer || l.sfxFor || l.frontId || l.follow).map(l => l.id)); p.layers = p.layers.filter(l => !gone.has(l.id)); for (const l of p.layers) { if (gone.has(l.parent)) delete l.parent; if (l.matte && gone.has(l.matte.src)) delete l.matte; } const made = [];
+      S.shots.forEach((s, i) => {
+        const m = s.q.m, nx = S.shots[i + 1], a = i ? at(s.t) : 0, z = nx ? at(nx.t) : total, dur = Math.max(2 / fps, fr(z - a)), l = App.baseLayer(m.type, m.name.replace(/\.[^.]+$/, '')); l.mediaId = m.id; l.flow = true; l.track = main.id; l.start = a; l.dur = dur; l.transform.scale = Math.ceil(Math.max(p.width / m.w, p.height / m.h) * 1000) / 10;
+        if (m.type === 'video') {
+          l.in = Math.max(0, s.q.in); l.muted = true; l.video = { speed: 1, interp: 'none', srcFps: m.fps || 30 }; const sl = s.slow.map(([x, y]) => [clamp((x - s.t) / dur, 0, 1), clamp((y - s.t) / dur, 0, 1)]).filter(([x, y]) => y - x > 0.02);
+          if (sl.length) { const e = Math.min(0.06, 0.08 / dur), c = [[0, sl[0][0] < e ? R.SLOW : 1]]; for (const [x, y] of sl) { if (x >= e) c.push([x, 1], [Math.min(1, x + e), R.SLOW]); c.push([Math.max(x + e, y - e * 0.5), R.SLOW]); if (y + e * 0.5 < 1) c.push([y + e * 0.5, 1]); } if (c[c.length - 1][0] < 1) c.push([1, c[c.length - 1][1]]); l.video.curve = c.filter((q, k) => !k || q[0] > c[k - 1][0] + 1e-4); l.video.curveName = 'Held'; l.video.interp = 'flow'; }
+          const need = dur * (l.video.curve ? curveIntegral(l.video.curve, 1) : 1), room = m.duration - 0.04 - l.in; if (need > room) { const back = Math.min(l.in, need - room); l.in -= back; if (need > room + back) l.video.speed = Math.max(0.2, Math.round((room + back) / need * 100) / 100); }
+        }
+        p.layers.push(l); made.push(l);
+      });
+      S.shots.forEach((s, i) => {
+        const l = made[i], pv = S.shots[i - 1], nx = S.shots[i + 1]; if (s.card) Space.put(l, { dirIn: s.move === 'fly' && pv ? s.dir : null, dirOut: nx && nx.move === 'fly' && nx.card ? nx.dir : null });
+        else if (s.move === 'fly' && i) { const id = s.dir[0] < 0 ? 'rushL' : s.dir[0] > 0 ? 'rushR' : s.dir[1] < 0 ? 'rushU' : 'rushD', T = transitionById(id), P = made[i - 1], pk = T.peak || 0.42; let d = fr(Math.min(T.dur || 0.35, l.dur * 0.9, P.dur * 0.9)); if (d >= 4 / fps) { const shift = fr(Math.min(pk * d, P.dur - 2 / fps)); l.transIn = { id, dur: d }; this.recurve(P, 0, P.dur, fr(P.dur - shift)); P.dur = fr(P.dur - shift); this.recurve(l, shift, l.dur, fr(l.dur + shift)); l.start = fr(l.start - shift); l.dur = fr(l.dur + shift); if (l.video) l.in = Math.max(0, l.in - shift * (l.video.speed || 1)); } }
+      });
+      S.shots.forEach((s, i) => { const l = made[i]; for (const h of s.hits) { const t = at(h.t) - l.start; if (t < l.dur - 1 / fps) Hits.write(l, h.k, Math.max(0, t), h.k === 'punch' ? 0.9 : 1, i % 2 ? -1 : 1); } });
+      const m = S.song; let a = p.layers.filter(l => l.type === 'audio' && !l.sfx).find(l => l.mediaId === m.id); for (const l of p.layers.filter(l => l.type === 'audio' && !l.sfx && l !== a && l.flow)) p.layers.splice(p.layers.indexOf(l), 1); if (!a) { a = App.baseLayer('audio', m.name.replace(/\.[^.]+$/, '')); a.mediaId = m.id; a.audioOpts = { speed: 1 }; a.start = 0; a.dur = total; a.track = App.trackFor('audio', 0, total).id; p.library = p.library || []; if (!p.library.includes(m.id)) p.library.push(m.id); p.layers.push(a); } a.flow = true; a.start = 0; a.in = S.from; a.dur = Math.min(total, m.duration - S.from); a.fadeOut = Math.min(0.5, a.dur / 4);
+      if (m.beats && m.beats.length > 1) { p.beatSrc = { layer: a.id, src: m.beats.slice(), down: (m.downbeats || []).slice(), bpm: m.bpm || 0, sig: '' }; Sound.followBeats(p, true); } App.removeEmptyTracks(p); App.fitDuration(p, true); if (!p.layers.some(l => l.start + l.dur > total + 0.05)) p.duration = total;
+    });
+    this.depth = App.undoStack.length; Runtime.clearCaches(); for (const id of Array.from(Runtime.map.keys())) if (!App.project.layers.some(l => l.id === id) && !String(id).startsWith('bgimg')) Runtime.drop(id); return S.shots.length;
+  },
+  // A quiet list of things to do by hand next. Nothing here has to be done.
+  after(n) {
+    const go = (fn) => () => { UI.closeModal(); setTimeout(fn, 60); }, T = [['glowTitle', 'Title', 'Tap words to color them', () => GlowTitle.open()], ['nameLine', 'Your name', 'A line writes it', () => NameLine.open()], ['scissor', 'Cut someone out', 'Draw around them, they pop out', () => { const c = Lessons.clips().slice().sort((a, b) => b.dur - a.dur)[0]; if (c) { App.sel = c.id; App.selIds = new Set([c.id]); App.setTime(c.start + c.dur * 0.4); } UI.refresh(); CutOut.open(); }], ['mvGrade', 'Color', 'Pick a look for all of it', () => { Moves.all_(); UI.openTool('moves'); }], ['sfx', 'Sounds', 'Whooshes and hits on your cuts', async () => { const k = await SoundLib.onCuts(Lessons.clips(), true, { amt: 0.7 }); UI.refresh(); toast(`Sounds on ${k} cuts. One Undo takes them off.`); }], ['flow', 'Play it again', 'Same clips, new take', () => this.open()]];
+    UI.modal('That’s your edit: ' + n + (n === 1 ? ' clip' : ' clips'), el('div', { class: 'fl-after' }, T.map(([ic, a, b, fn]) => el('button', { 'data-next': ic, onclick: go(fn) }, el('i', { html: ICON[ic] || ICON.flow }), el('span', {}, el('b', {}, a), el('small', {}, b))))), [['Watch it', go(() => { App.setTime(0); Player.play(); }), 'primary']], 'flow-after');
+  }
+};
+window.Flow = Flow;
+(() => {
+  const add = (t, x, ...after) => { if (t.some(q => q && q[0] === x[0])) return t; let at = -1; for (const a of after) { at = t.findIndex(q => q && q[0] === a); if (at >= 0) break; } t.splice(at < 0 ? t.length : at + 1, 0, x); return t; };
+  const asset = UI.assetTools; UI.assetTools = function () { const t = asset.call(this); return Layout.mode === 'desktop' ? t : add(t, ['flow', 'Flow', 'flow'], 'add', 'media'); }; const pt = UI.projectTools; if (pt) UI.projectTools = function () { return add(pt.call(this), ['flow', 'Flow', 'flow', () => Flow.open()], 'add'); };
+  const ot = UI.openTool; UI.openTool = function (id, ...a) { if (id === 'flow') { Flow.open(); return; } return ot.call(this, id, ...a); };
+  // First on the home screen: it is the way in between doing everything and doing nothing.
+  const home = UI.showHome, put = () => { const h = $('#v4Home'); if (!h || h.querySelector('[data-home=flow]')) return; h.prepend(el('button', { 'data-home': 'flow', onclick: () => Flow.start() }, el('i', { html: ICON.flow }), el('span', {}, el('b', {}, 'Flow'), el('small', {}, 'Play a song and edit by hand')))); }; UI.showHome = function (...a) { const r = home.apply(this, a); put(); setTimeout(put, 250); return r; }; setTimeout(put, 30); addEventListener('load', () => setTimeout(put, 260));
+  // Text gets the glow title and the name line.
+  const pTx = UI.panel_text; if (pTx) UI.panel_text = function (body, ...a) { const r = pTx.call(this, body, ...a), l = App.layer(); if (!l || l.type !== 'text') body.prepend(el('div', { class: 'cine-two fl-text' }, el('button', { class: 'btn', onclick: () => GlowTitle.open(), html: `<i>${ICON.glowTitle}</i>Glow title` }), el('button', { class: 'btn', onclick: () => NameLine.open(), html: `<i>${ICON.nameLine}</i>Name line` }))); return r; };
 })();
 </script>
 <script>

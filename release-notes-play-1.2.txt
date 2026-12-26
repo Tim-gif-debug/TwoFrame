@@ -1,14 +1,15 @@
 Finished videos now save straight to your gallery, in the Maximum album.
 
-• Instant edit: pick a style and clips, get a finished edit
+• Flow: play a song, tap and swipe your clips in
+• Draw around someone to cut them out
+• Instant edit: pick clips, get a finished edit
 • 52 sound effects and 10 songs built in
 • Lessons with a voice
-• Edit moves: zoom, shake, slow motion, ripple and color, one tap or all on the beat
-• Crop on the picture
+• Edit moves: zoom, shake, slow motion and color
 • A simpler layout
 • New text looks and 3D text
 • Auto captions
 • Fix stutter
-• Beat Edit, new transitions and color grades
+• Beat Edit, transitions, color grades
 • Compound clips
-• Voiceover and camera recording
+• Voiceover

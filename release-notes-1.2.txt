@@ -1,5 +1,8 @@
 The biggest update so far.
 
+• Flow: play your song and edit with your hands. Tap for the next clip, swipe to throw it in, hold for slow motion.
+• Cut out by hand: draw a loop around someone and they jump out of the picture.
+• Clips in a frame flying through space, ghost shakes, glowing titles and a name written by a moving line.
 • Instant edit: pick a style and your clips, and get a finished edit you can still change.
 • 52 sound effects and 10 songs built in, and one button that puts sounds on your cuts.
 • Lessons with a voice that show you where to press and wait until you’ve done it.
