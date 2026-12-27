@@ -87,13 +87,59 @@ const Heic = {
 
     const cfg = prop(tiles[0], 'hvcC'), ts = prop(tiles[0], 'ispe'); if (!cfg || !ts || !w || !h) throw new Error('the picture’s size is missing');
     const turns = []; for (const b of props.get(primary) || []) { if (b.type === 'irot') turns.push(['turn', u8(b.p) & 3]); if (b.type === 'imir') turns.push(['flip', u8(b.p) & 1]); }
-    let color = null; const cl = prop(primary, 'colr') || prop(tiles[0], 'colr');
-    if (cl && /^(prof|rICC)$/.test(tag(cl.p))) color = this.profile(new Uint8Array(buf, cl.p + 4, cl.end - cl.p - 4));
-    return { w, h, cols, rows, tw: u32(ts.p + 4), th: u32(ts.p + 8), config: new Uint8Array(buf.slice(cfg.p, cfg.end)), chunks: () => tiles.map(data), turns, color };
+    const config = new Uint8Array(buf.slice(cfg.p, cfg.end)); let color = null, sig = this.signal(config);
+    for (const id of new Set([tiles[0], primary])) for (const b of (props.get(id) || []).filter((q) => q.type === 'colr')) {
+      if (/^(prof|rICC)$/.test(tag(b.p))) color = this.profile(new Uint8Array(buf, b.p + 4, b.end - b.p - 4));
+      else if (tag(b.p) === 'nclx') sig = { primaries: u16(b.p + 4), transfer: u16(b.p + 6), matrix: u16(b.p + 8), full: !!(u8(b.p + 10) & 128) };
+    }
+    if (sig && sig.primaries === 12) color = 'p3';
+    // Decoders tend to assume TV brightness range and miss that iPhone photos use the full range, which adds contrast. Say it outright.
+    const space = {
+      fullRange: sig ? sig.full : color === 'p3', matrix: { 1: 'bt709', 9: 'bt2020-ncl' }[sig && sig.matrix] || 'smpte170m',
+      primaries: color === 'p3' ? 'smpte432' : (sig && sig.primaries === 9 ? 'bt2020' : 'bt709'), transfer: { 16: 'pq', 18: 'hlg' }[sig && sig.transfer] || 'iec61966-2-1'
+    };
+    return { w, h, cols, rows, tw: u32(ts.p + 4), th: u32(ts.p + 8), config, space, chunks: () => tiles.map(data), turns, color };
   },
 
   // iPhones label their photos Display P3. The name inside the colour profile is enough to tell.
   profile(b) { let s = ''; for (let i = 0; i < Math.min(b.length, 4096); i++) if (b[i] > 31 && b[i] < 127) s += String.fromCharCode(b[i]); return /Display P3/.test(s) ? 'p3' : null; },
+
+  // Reads the brightness range and colour numbers from the HEVC header (the SPS). Gives null if the header can't be read.
+  signal(c) {
+    try {
+      let nal = null;
+      for (let p = 23, a = c[22]; a > 0; a--) { const kind = c[p] & 63; let n = c[p + 1] << 8 | c[p + 2]; p += 3; for (; n > 0; n--) { const l = c[p] << 8 | c[p + 1]; p += 2; if (kind === 33 && !nal) nal = c.subarray(p, p + l); p += l; } }
+      if (!nal) return null;
+      const b = []; for (let i = 2, z = 0; i < nal.length; i++) { if (z >= 2 && nal[i] === 3) { z = 0; continue; } z = nal[i] ? 0 : z + 1; b.push(nal[i]); }
+      let at = 0;
+      const u = (n) => { let v = 0; for (; n > 0; n--, at++) { if (at >> 3 >= b.length) throw new Error('header ended early'); v = v * 2 + (b[at >> 3] >> (7 - (at & 7)) & 1); } return v; };
+      const ue = () => { let z = 0; while (!u(1)) if (++z > 32) throw new Error('bad number'); return 2 ** z - 1 + u(z); };
+      u(4); const subs = u(3); u(1); u(96);
+      const has = []; for (let i = 0; i < subs; i++) has.push([u(1), u(1)]); if (subs) for (let i = subs; i < 8; i++) u(2);
+      for (const [x, y] of has) { if (x) u(88); if (y) u(8); }
+      ue(); if (ue() === 3) u(1); ue(); ue(); if (u(1)) for (let i = 0; i < 4; i++) ue();
+      ue(); ue(); const poc = ue() + 4; for (let i = u(1) ? 0 : subs; i <= subs; i++) { ue(); ue(); ue(); }
+      for (let i = 0; i < 6; i++) ue();
+      if (u(1) && u(1)) for (let s = 0; s < 4; s++) for (let m = 0; m < 6; m += s === 3 ? 3 : 1) { if (!u(1)) ue(); else { if (s > 1) ue(); for (let i = Math.min(64, 1 << (4 + s * 2)); i > 0; i--) ue(); } }
+      u(2); if (u(1)) { u(8); ue(); ue(); u(1); }
+      const sets = ue(), size = []; if (sets > 64) return null;
+      for (let i = 0; i < sets; i++) {
+        let n = 0;
+        if (i && u(1)) { u(1); ue(); for (let j = 0; j <= size[i - 1]; j++) if (u(1) || u(1)) n++; }
+        else { n = ue(); n += ue(); if (n > 32) return null; for (let j = 0; j < n; j++) { ue(); u(1); } }
+        size.push(n);
+      }
+      if (u(1)) for (let n = ue(); n > 0; n--) u(poc + 1);
+      u(2);
+      const out = { primaries: 2, transfer: 2, matrix: 2, full: false };
+      if (u(1)) {
+        if (u(1) && u(8) === 255) u(32);
+        if (u(1)) u(1);
+        if (u(1)) { u(3); out.full = !!u(1); if (u(1)) { out.primaries = u(8); out.transfer = u(8); out.matrix = u(8); } }
+      }
+      return out;
+    } catch (e) { return null; }
+  },
 
   codec(c) {
     let r = 0; const f = ((c[2] << 24) | (c[3] << 16) | (c[4] << 8) | c[5]) >>> 0; for (let i = 0; i < 32; i++) if (f & (1 << i)) r |= 1 << (31 - i);
@@ -109,7 +155,7 @@ const Heic = {
     let config = null;
     for (const codec of [this.codec(pic.config), (pic.config[2] & 0x40) ? 'hvc1.1.6.L120.90' : '']) {
       if (!codec) continue;
-      const c = { codec, codedWidth: pic.tw, codedHeight: pic.th, description: pic.config };
+      const c = { codec, codedWidth: pic.tw, codedHeight: pic.th, description: pic.config, colorSpace: pic.space };
       try { if ((await VideoDecoder.isConfigSupported(c)).supported) { config = c; break; } } catch (e) { }
     }
     if (!config) throw cannot();
