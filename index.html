@@ -29863,22 +29863,36 @@ const CutOut = {
       else if (cur) { path(cur.p); if (cur.p.length < 2) g.lineTo(cur.p[0][0] + 0.1, cur.p[0][1]); g.strokeStyle = st.mode === 'add' ? 'rgba(60,220,140,.7)' : 'rgba(255,70,80,.7)'; g.lineWidth = cur.r * 2; g.stroke(); }
     };
     // What the loop and the strokes say about every pixel of the small copy (the numbers are explained at cut() in 15-cutmath.js).
-    const hint = () => {
+    const hint = (strokes) => {
       const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d', { willReadFrequently: true }), out = new Uint8Array(w * h), fill = (fn) => { q.clearRect(0, 0, w, h); q.fillStyle = q.strokeStyle = '#fff'; q.lineJoin = q.lineCap = 'round'; fn(); return q.getImageData(0, 0, w, h).data; };
       const poly = () => { q.beginPath(); st.loop.forEach(([x, y], i) => i ? q.lineTo(x * k, y * k) : q.moveTo(x * k, y * k)); q.closePath(); }, d = fill(() => { poly(); q.fill(); }); let x0 = w, y0 = h, x1 = 0, y1 = 0; for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 127) { out[i] = 3; const x = i % w, y = (i / w) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
       // Only the surroundings close by say what the background looks like. Right outside the loop, hair may still go on.
       const mx = Math.max(12, (x1 - x0) * 0.35), my = Math.max(12, (y1 - y0) * 0.35), near = fill(() => { poly(); q.lineWidth = Math.max(6, Math.max(x1 - x0, y1 - y0) * 0.24); q.stroke(); }); for (let i = 0; i < w * h; i++) if (!out[i]) { const x = i % w, y = (i / w) | 0; if (near[i * 4 + 3] > 127) out[i] = 6; else if (x < x0 - mx || x > x1 + mx || y < y0 - my || y > y1 + my) out[i] = 4; }
       // The loop itself runs outside of them, except where it follows the edge of the picture.
       const e = fill(() => { poly(); q.lineWidth = Math.max(2, Math.max(w, h) * 0.012); q.stroke(); }); for (let i = 0; i < w * h; i++) if (e[i * 4 + 3] > 127 && out[i] === 3) { const x = i % w, y = (i / w) | 0; if (x > 3 && y > 3 && x < w - 4 && y < h - 4) out[i] = 2; }
-      for (const s of st.strokes) { const z = fill(() => { q.lineWidth = Math.max(2, s.r * 2 * k); q.beginPath(); s.p.forEach(([x, y], i) => i ? q.lineTo(x * k, y * k) : q.moveTo(x * k, y * k)); if (s.p.length < 2) q.lineTo(s.p[0][0] * k + 0.1, s.p[0][1] * k); q.stroke(); }); for (let i = 0; i < w * h; i++) if (z[i * 4 + 3] > 127) out[i] = s.add ? 5 : 8; } return out;
+      for (const s of strokes) { const z = fill(() => { q.lineWidth = Math.max(2, s.r * 2 * k); q.beginPath(); s.p.forEach(([x, y], i) => i ? q.lineTo(x * k, y * k) : q.moveTo(x * k, y * k)); if (s.p.length < 2) q.lineTo(s.p[0][0] * k + 0.1, s.p[0][1] * k); q.stroke(); }); for (let i = 0; i < w * h; i++) if (z[i * 4 + 3] > 127) out[i] = s.add ? 5 : 8; } return out;
     };
     // Where the picture itself ends in the middle of them: a flat edge once the cutout moves. At the bottom that only shows when the clip ends above the bottom of the screen.
     const lift = (() => { if (old) return !!(old.cut.low); const p = App.project, tr = worldTransform(l, clamp(App.time - l.start, 0, l.dur), p.layers); return tr.y + m.h / 2 * (tr.scale ?? 100) / 100 < p.height - 3; })();
     const flat = (al) => { const run = (n, f) => { let c = 0; for (let i = 0; i < n; i++) if (al[f(i)] > 140) c++; return c; }, o = { t: run(W, i => W * 2 + i) > W * 0.03, l: run(H, i => i * W + 2) > H * 0.05, r: run(H, i => i * W + W - 3) > H * 0.05, b: lift && run(W, i => (H - 3) * W + i) > W * 0.03 }; return o.t || o.l || o.r || o.b ? o : null; };
     const show = () => { const im = new ImageData(new Uint8ClampedArray(st.px), W, H); for (let i = 0; i < st.mask.length; i++) im.data[i * 4 + 3] = st.mask[i]; maskPic.getContext('2d').putImageData(im, 0, 0); tint(); draw(); }, tint = () => { const q = shape.getContext('2d'); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H); q.drawImage(maskPic, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = st.color; q.fillRect(0, 0, W, H); };
     let edging = false, again2 = false; const edge = async () => { if (!st.raw) return; if (edging) { again2 = true; return; } edging = true; const raw = st.raw; try { const r = await this.ask({ op: 'trim', al: raw, W, H, soft: st.soft, size: st.size, fade: st.fade && st.cutSides }); if (raw === st.raw) { st.mask = r.al; show(); } } catch (e) { console.warn('cut out', e); } edging = false; if (again2) { again2 = false; await edge(); } };
+    // The cutout after the first n strokes. Every stroke makes the whole edge new, so on its own a stroke here could drop
+    // a hat over there: that's why Add only ever adds to what was there before it, and Take away only takes away.
+    const kept = new Map(), after = async (n, my) => {
+      const list = st.strokes.slice(0, n), loop = st.loop, key = n ? list[n - 1] : loop, had = kept.get(key); if (had) { kept.delete(key); kept.set(key, had); return had; }
+      const was = n ? await after(n - 1, my) : null; if (n && !was || my !== st.busy) return null; const px = new Uint8ClampedArray(full), r = await this.ask({ op: 'find', px, W, H, w, h, hint: hint(list) }, this.worker === false ? [] : [px.buffer]); if (!r) return null;
+      if (was) {
+        // It also stays close to where it was painted, so a slip onto the floor doesn't bring the whole floor.
+        const { add, p, r: rr } = list[n - 1], q = document.createElement('canvas'); q.width = W; q.height = H; const o = q.getContext('2d', { willReadFrequently: true }); o.lineCap = o.lineJoin = 'round'; o.lineWidth = rr * 2 * (add ? 3.5 : 9); o.beginPath(); p.forEach(([x, y], i) => i ? o.lineTo(x, y) : o.moveTo(x, y)); if (p.length < 2) o.lineTo(p[0][0] + 0.1, p[0][1]); o.stroke();
+        const lim = o.getImageData(0, 0, W, H).data, near = (i) => lim[i * 4 + 3], a = r.al, b = was.al, c = new Uint32Array(r.px.buffer, r.px.byteOffset, W * H), d = new Uint32Array(was.px.buffer, was.px.byteOffset, W * H);
+        for (let i = 0; i < a.length; i++) { const v = add ? Math.max(b[i], Math.min(a[i], near(i))) : Math.min(b[i], Math.max(a[i], 255 - near(i))); if (v === b[i] && v !== a[i]) c[i] = d[i]; a[i] = v; }
+        if (r.small && was.small) for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) { const by = near(Math.min(H - 1, Math.floor((y + 0.5) / k)) * W + Math.min(W - 1, Math.floor((x + 0.5) / k))) > 127; r.small[i] = !by ? was.small[i] : add ? Math.max(was.small[i], r.small[i]) : Math.min(was.small[i], r.small[i]); }
+      }
+      kept.set(key, r); while (kept.size > (mouse ? 8 : 4)) kept.delete(kept.keys().next().value); return r;
+    };
     const find = async () => {
-      const my = ++st.busy; say.textContent = 'Finding the edge…'; wrap.classList.add('wait'); let r = null; const px = new Uint8ClampedArray(full); try { r = await this.ask({ op: 'find', px, W, H, w, h, hint: hint() }, this.worker === false ? [] : [px.buffer]); } catch (e) { console.warn('cut out', e); } if (my !== st.busy || !cv.isConnected) return; wrap.classList.remove('wait'); if (!r) { say.textContent = 'That didn’t work. Try again.'; return; }
+      const my = ++st.busy; say.textContent = 'Finding the edge…'; wrap.classList.add('wait'); let r = null; try { r = await after(st.strokes.length, my); } catch (e) { console.warn('cut out', e); } if (my !== st.busy || !cv.isConnected) return; wrap.classList.remove('wait'); if (!r) { say.textContent = 'That didn’t work. Try again.'; return; }
       st.small = r.small; st.raw = r.al; st.px = r.px; st.cutSides = flat(r.al); st.mask = r.al; if (st.soft || st.size || st.fade && st.cutSides) st.mask = (await this.ask({ op: 'trim', al: r.al, W, H, soft: st.soft, size: st.size, fade: st.fade && st.cutSides })).al; if (my !== st.busy || !cv.isConnected) return; mode(st.mode === 'loop' ? 'add' : st.mode); show(); if (window.TFFx) TFFx.haptic('light');
     };
 
@@ -30264,7 +30278,7 @@ window.Flow = Flow;
   // First on the home screen: it is the way in between doing everything and doing nothing.
   const home = UI.showHome, put = () => { const h = $('#v4Home'); if (!h || h.querySelector('[data-home=flow]')) return; h.prepend(el('button', { 'data-home': 'flow', onclick: () => Flow.start() }, el('i', { html: ICON.flow }), el('span', {}, el('b', {}, 'Flow'), el('small', {}, 'Play a song and edit by hand')))); }; UI.showHome = function (...a) { const r = home.apply(this, a); put(); setTimeout(put, 250); return r; }; setTimeout(put, 30); addEventListener('load', () => setTimeout(put, 260));
   // Text gets the glow title and the name line.
-  const pTx = UI.panel_text; if (pTx) UI.panel_text = function (body, ...a) { const r = pTx.call(this, body, ...a), l = App.layer(); if (!l || l.type !== 'text') body.prepend(el('div', { class: 'cine-two fl-text' }, el('button', { class: 'btn', onclick: () => GlowTitle.open(), html: `<i>${ICON.glowTitle}</i>Glow title` }), el('button', { class: 'btn', onclick: () => NameLine.open(), html: `<i>${ICON.nameLine}</i>Name line` }))); return r; };
+  const pTx = UI.panel_text; if (pTx) UI.panel_text = function (body, ...a) { const r = pTx.call(this, body, ...a), l = App.layer(); if (!l || l.type !== 'text' || Layout.mode !== 'mobile') body.prepend(el('div', { class: 'cine-two fl-text' }, el('button', { class: 'btn', onclick: () => GlowTitle.open(), html: `<i>${ICON.glowTitle}</i>Glow title` }), el('button', { class: 'btn', onclick: () => NameLine.open(), html: `<i>${ICON.nameLine}</i>Name line` }))); return r; };
 })();
 </script>
 <script>
