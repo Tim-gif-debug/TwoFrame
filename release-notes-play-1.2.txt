@@ -1,15 +1,12 @@
-Finished videos now save straight to your gallery, in the Maximum album.
-
+• 3D camera: fly through your clips, text and cutouts
+• 240+ new effects and transitions to stack
+• 37 text styles made for edits
 • Flow: play a song, tap and swipe your clips in
-• Space edit: clips fly as cards, then flash on the drop
 • Cut people out, still or moving
+• Reverse and smooth turns in the clip settings
 • Bigger sound for songs
-• Instant edit: pick clips, get a finished edit
 • 52 sound effects and 10 songs built in
-• Edit moves: zoom, shake, slow motion, color
-• A simpler layout
-• 3D text
-• Auto captions
-• Beat Edit, transitions, color grades
+• Auto captions, 3D text
+• Beat Edit and color grades
 • Compound clips
-• Voiceover
+• Finished videos save to your gallery

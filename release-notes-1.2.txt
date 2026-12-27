@@ -1,17 +1,20 @@
 The biggest update so far.
 
-• Space edit: your clips fly through the stars as cards, then fill the screen with flashes when the song drops.
+• 3D camera: lay clips, text and cutouts at different depths, set a few points, and fly through them with focus and motion blur.
+• More than 240 new effects and transitions you can put on top of each other.
+• 37 new text styles for edits, and effects made for letters: embers that gather into a word, lit edges, smoke, ice and torn paper.
+• An effect can work on just a part of the picture, so a face stays sharp while the rest blurs.
+• Stars background: make a clip small and it floats in space. Build the rest with keyframes, your way.
+• Reverse in every clip’s settings: a reversed clip takes its place, or the clip slows down, turns around and glides back.
 • Flow: play your song and edit with your hands. Tap for the next clip, swipe to throw it in, hold for slow motion.
 • Cut out by hand: draw a loop around someone. The edge follows hair, they can keep moving, and other clips can flash by behind them.
-• Flash cuts, ghost shakes, teal and coral color, glowing titles, old letters and a name written by a moving line.
+• New effects to keyframe: flash, slam, shake and ghost in Hits, plus Teal & Coral. Also glowing titles and a name written by a moving line.
 • Bigger sound: one button gives a song deep bass, sparkle and a wide 3D feel.
-• Instant edit: pick a style and your clips, and get a finished edit you can still change.
 • 52 sound effects and 10 songs built in, and one button that puts sounds on your cuts.
 • Lessons with a voice that show you where to press and wait until you’ve done it.
-• Edit moves: straight zoom, shake, smooth slow motion, ripple and a color grade. One tap each, or all of them on the beat of your song.
 • Crop by dragging on the picture, and Find the action, which slides a wide clip so what moves is in view.
 • A simpler layout, with the buttons you use most in front.
-• New text looks made for edits: bold letters, strong glow and full 3D.
+• 3D letters in metal, neon, stone and more.
 • Auto Cinema Captions writes your captions, picks the big words and styles every line.
 • Smooth Zoom: aim at a face, tap, and the picture glides there.
 • Fix stutter skips repeated frames, and slow motion is much smoother.
