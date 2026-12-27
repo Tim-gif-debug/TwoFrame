@@ -2041,9 +2041,16 @@ body.lay-mobile .pc-fold > summary { height: 50px; font-size: 15px; padding: 0 4
 body.lay-desktop .fun-side { display: flex; flex-direction: column; } body.lay-desktop .fun-side .openproj { flex: none; } body.lay-desktop .fun-side .v4-home { flex: 1; grid-template-columns: 1fr; margin: 0; } body.lay-desktop .v4-home button { padding: 14px 18px; } body.lay-desktop .v4-home b { font-size: 16.5px; } .cropwin .seg button { white-space: nowrap; } .cw { gap: 9px; } .ls-act .ls-voice { width: 34px; padding: 0; display: grid; place-items: center; } .ls-voice svg { width: 17px; height: 17px; } .ls-voice.off { opacity: .45; }
 body.lay-mobile .cw-stage { height: min(38vh, 340px); }
 </style>
+<style>/* The Cut out window: the picture on top, then three small pages (Fix, Edge, Place). */
+.cutoutwin .mbox { width: min(720px, calc(100vw - 20px)); max-width: none; } .co { display: flex; flex-direction: column; gap: 10px; align-items: center; } .co-stage { position: relative; width: 100%; height: min(43vh, 420px); display: grid; place-items: center; background: #08080a; border-radius: 12px; overflow: hidden; container-type: size; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; } .co-cv { width: min(100cqw, calc(100cqh * var(--ar))); height: auto; display: block; touch-action: none; cursor: crosshair; } .co-cv.still { cursor: default; } .co-stage.wait .co-cv { animation: coWait 1s infinite alternate; } @keyframes coWait { to { opacity: .55; } }
+.co-ring { position: absolute; left: 0; top: 0; display: none; border: 1.5px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #000a; pointer-events: none; } .co-whole { position: absolute; right: 8px; bottom: 8px; min-height: 44px; background: #000b; } .co-whole[hidden] { display: none; }
+.co-say { margin: 0; color: #c6c6cf; font-size: 14px; text-align: center; min-height: 20px; } .co-say[hidden], .co-page[hidden], .co-tabs[hidden], .co-note[hidden], .co-color[hidden], .co-tog[hidden] { display: none; } .co-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; width: 100%; max-width: 420px; background: #0d0d10; border-radius: 13px; padding: 3px; } .co-tabs button { min-height: 44px; border: 0; border-radius: 10px; background: none; color: #a9a9b4; font: inherit; font-weight: 600; cursor: pointer; } .co-tabs button.on { background: #34343b; color: #fff; }
+.co-page { width: 100%; min-height: 108px; display: flex; flex-direction: column; gap: 8px; align-items: center; } .co-page .chips { justify-content: center; flex-wrap: wrap; padding: 0; } .co-page .chip, .co-note .chip { min-height: 44px; padding: 0 14px; font-size: 14px; } .co-page .chip:disabled { opacity: .35; } .co-ic { display: grid; place-items: center; width: 44px; padding: 0 !important; } .co-ic svg { width: 20px; height: 20px; } .co-row { display: grid; grid-template-columns: 62px 1fr 62px; gap: 10px; align-items: center; width: 100%; max-width: 420px; min-height: 44px; font-size: 13px; color: #b4b4bf; } .co-row span { display: flex; justify-content: center; } .co-dot { display: block; border-radius: 50%; background: #b4b4bf; }
+.co-two { display: flex; gap: 8px; align-items: center; } .co-color { width: 44px; height: 44px; padding: 4px; border: 0; border-radius: 12px; background: #2a2a30; } .co-tip { margin: 0; min-height: 18px; font-size: 13px; color: #9c9ca8; text-align: center; } .co-note { display: flex; gap: 10px; align-items: center; justify-content: center; font-size: 13px; line-height: 1.3; color: #ffd98a; } .co-note .chip { flex: none; } .co-see span { font-size: 13px; color: #b4b4bf; white-space: nowrap; } .co-see .chips, .co-two .chips { flex-wrap: nowrap; } body.lay-mobile .co-stage { height: min(40vh, 380px); } body.lay-mobile .co-page { min-height: 200px; } body.lay-mobile .co-page .chip { padding: 0 12px; } body.lay-desktop .co-page[data-page=edge]:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; justify-items: center; }
+.cutoutwin .mact .btn { min-height: 44px; }
+body.lay-mobile .co-page[data-page=fix] { min-height: 170px; } body.lay-mobile .co-note:not([hidden]) ~ .co-page[data-page=fix] { min-height: 146px; }
+</style>
 <style>.nl-see { width: 100%; height: auto; display: block; background: #050508; border-radius: 12px; margin-bottom: 10px; } .gt-words { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; } .gt-words button { font: 700 17px Syne, sans-serif; padding: 10px 14px; border-radius: 10px; border: 1px solid #ffffff1f; background: #101014; cursor: pointer; }
-.cutoutwin .mbox { width: min(720px, calc(100vw - 20px)); max-width: none; } .co { display: flex; flex-direction: column; gap: 10px; align-items: center; } .co-stage { width: 100%; height: min(52vh, 460px); display: grid; place-items: center; background: #08080a; border-radius: 12px; overflow: hidden; container-type: size; } .co-cv { width: min(100cqw, calc(100cqh * var(--ar))); height: auto; display: block; touch-action: none; cursor: crosshair; } .co-stage.wait .co-cv { animation: coWait 1s infinite alternate; } @keyframes coWait { to { opacity: .55; } }
-.co-say { margin: 0; color: #c6c6cf; font-size: 14px; text-align: center; min-height: 20px; } .co-fix, .co-ways { justify-content: center; flex-wrap: wrap; } .co-fix[hidden], .co-last[hidden] { display: none; } .co-last { display: flex; flex-direction: column; gap: 10px; align-items: center; border-top: 1px solid #ffffff14; padding-top: 10px; width: 100%; } body.lay-mobile .co-stage { height: min(43vh, 400px); } .co-last { gap: 8px; } .co-ways .chip, .co-blur, .co-fix .chip { white-space: nowrap; padding-left: 12px; padding-right: 12px; }
 .flow { position: fixed; inset: 0; z-index: 45; background: #000; color: #f2f2f5; display: flex; flex-direction: column; align-items: stretch; padding: max(8px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); gap: 10px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; }
 .fl-top { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; } .fl-ic { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: #c9c9d2; font-size: 24px; cursor: pointer; } .fl-ic svg { width: 22px; height: 22px; } .fl-time { text-align: right; font-size: 13px; color: #9c9ca8; font-variant-numeric: tabular-nums; }
 .fl-dots { display: flex; justify-content: center; gap: 10px; } .fl-dots i { width: 6px; height: 6px; border-radius: 50%; background: #ffffff2e; transition: background .25s, transform .25s; } .fl-dots i.on { background: #fff; transform: scale(1.5); transition: none; }
@@ -2059,6 +2066,12 @@ body.lay-mobile .cw-stage { height: min(38vh, 340px); }
 .fl-after { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .fl-after button { display: flex; gap: 11px; align-items: center; text-align: left; padding: 13px 12px; border-radius: 14px; border: 1px solid #ffffff12; background: #232328; color: #f1f1f4; font: inherit; cursor: pointer; } .fl-after svg { width: 22px; height: 22px; display: block; } .fl-after small { display: block; color: #a3a3ae; font-size: 12px; line-height: 1.25; margin-top: 2px; } .fl-text { margin-bottom: 12px; } .fl-text .btn i { width: 18px; height: 18px; display: inline-block; margin-right: 6px; vertical-align: -4px; } .fl-text .btn svg { width: 18px; height: 18px; }
 body.lay-desktop .fl-play { max-width: 760px; } body.lay-desktop .fl-pad { height: 60px; } body.lay-desktop .fl-how div { width: 138px; } body.lay-mobile .v4-home { grid-template-columns: 1fr 1fr; } body.lay-mobile .v4-home [data-home=flow] { grid-column: 1 / -1; } @media (max-height: 640px) { .fl-pad { height: 56px; } .fl-next button { height: 34px; } }
 @media (prefers-reduced-motion: reduce) { .fl-pulse.go { animation: none; } }
+/* Space edit and which way a card flies */
+.se-go{width:100%;margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px}.se-go i,.se-go svg{width:18px;height:18px;display:block}
+.se-card{display:grid;gap:8px;margin:10px 0 4px}.se-fly>span{display:block;font-size:12px;opacity:.7;margin-bottom:5px}.se-fly>div{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}.se-fly button{min-width:0;height:34px;border-radius:8px;border:1px solid transparent;background:var(--panel-3,#23232b);color:inherit;font-size:11px;padding:0;display:grid;place-items:center}.se-fly button.on{border-color:var(--accent);color:var(--accent)}.se-fly svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.se-grow{justify-self:start}
+.se-drop{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin:14px 0 8px}.se-at{display:block;margin-bottom:12px;font-size:14px}
+body.mobile .se-fly button{height:44px}@media (pointer:coarse){.se-fly button{height:44px}}
+.bs{display:grid;gap:8px;margin-bottom:12px}.bs-on{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px}.bs-on svg{width:18px;height:18px;display:block}
 </style>
 </head>
 <body class="lay-mobile">
@@ -9940,7 +9953,7 @@ const App = {
   // The timeline ends where the last picture or video clip ends (sound alone can't make it longer), unless a length was typed in by hand.
   autoEnd(p = this.project) {
     if (!p || p.autoEnd === false || !p.layers.length) return;
-    const endOf = (list) => list.reduce((m, l) => Math.max(m, l.start + l.dur), 0), pics = p.layers.filter(l => !l.wm && (l.type === 'video' || l.type === 'image')), vis = p.layers.filter(l => !l.wm && l.type !== 'audio' && l.type !== 'caption' && l.type !== 'adjust');
+    const endOf = (list) => list.reduce((m, l) => Math.max(m, l.start + l.dur), 0), pics = p.layers.filter(l => !l.wm && ['video', 'image', 'group'].includes(l.type)), vis = p.layers.filter(l => !l.wm && l.type !== 'audio' && l.type !== 'caption' && l.type !== 'adjust');
     const end = endOf(pics.length ? pics : vis.length ? vis : p.layers); if (end < 0.05) return;
     const d = Math.max(1 / p.fps, Math.round(end * p.fps) / p.fps); if (Math.abs(d - p.duration) > 1e-6) { p.duration = d; if (this.time >= d) this.time = Math.max(0, d - 1 / p.fps); }
   },
@@ -19230,6 +19243,9 @@ window.TFFx = (() => {
 window.TFHome = (() => {
   const WN_VERSION = 'v1.2';
   const whatsNew = [
+    'Bigger sound: one button gives a song deep bass, sparkle and a wide 3D feel.',
+    'Space edit: your clips fly through the stars as cards, and when the song drops they fill the screen with flashes. You pick the drop, the title and who jumps out.',
+    'Flash cuts in Edit moves: every clip comes in bright and blurred, snaps sharp, and leaves the same way. Teal & Coral gives you those edit colors.',
     'Flow: your song plays and you edit with your hands. Tap for the next clip, swipe to make it fly, hold for slow motion. It all lands on the beat.',
     'Cut someone out by drawing around them, and they pop out in front of the picture.',
     'Card in space, ghost shakes, titles with glowing words, and a line that writes your name.',
@@ -28828,7 +28844,7 @@ Object.assign(PC, {
       const slow = sec('Slow motion'), between = take('In-between', slow), rev = take('Reverse', slow); const base = sec('Constant speed'); for (const n of base) { const t = n.querySelector('span'); if (t && /^Keep the normal pitch/.test(t.textContent)) { n.title = t.textContent; t.textContent = 'Keep pitch'; } for (const b of n.querySelectorAll('button')) if (b.textContent === '0.1×') b.remove(); } if (between) { const t = between.querySelector('span'); if (t) t.textContent = 'Smooth slow-mo'; } put(base, rev, between); if (page === undefined) { put(ramps); fold('More curves', curve); fold('My speed curves', mine); fold('Live ramp', live); } put(steady); fold('Slow motion quality', [...sec('Smooth mode'), ...slow]); rest();
     },
     volume({ top, take, sec, put, rest, fold }) { const quick = top.filter(n => n.classList.contains('sq-quickfade')); for (const n of quick) top.splice(top.indexOf(n), 1); const voice = sec('Voice'), fx = take('Voice effect', voice), nr = take('Noise reduction', voice); put(top, nr, fx); fold('Fades', quick); fold('Lower music under a voice', voice); rest(); },
-    sound({ rest }) { rest(); },
+    sound({ top, put, rest }) { put(top); rest(); },
     quickAnim({ top, put }) { put(top.filter(n => !n.classList.contains('hint'))); }
   }
 });
@@ -29415,16 +29431,15 @@ const GlowTitle = {
 })();
 </script>
 <script>// ===========================================================================
-// Cut out by hand: draw loosely around someone, and the edge snaps to them.
-// Works on anything (people, drawings, cars), with no connection, because it
-// runs the picture itself: colors inside the loop are compared with colors
-// outside, and the best border between the two is found (a graph cut).
-// The result is a photo of its own that pops out in front of the clip.
+// The eyes of the Cut out tool: finds someone's edge in a picture, and follows
+// them through a clip. Pictures are plain RGBA bytes, and there is no DOM in
+// here, so it runs in a worker (see CutOut.ask) and in tests with Node.
+//   cut      a first, rough answer on a small copy (a graph cut on colors)
+//   refine   a second look, close to the border, on a larger copy
+//   finish   how much of each pixel on the rim is the person, and its own color
+//   tracker  carries a cutout from one picture of a clip to the next
+//   trim     softer or sharper, smaller or larger, a fade where the picture ends
 // ===========================================================================
-ICON.scissor = svgIcon('<circle cx="6" cy="6.500" r="2.700"/><circle cx="6" cy="17.500" r="2.700"/><path d="M8.300 8L20 17.500M8.300 16L20 6.500"/>');
-
-// Self-contained, so it can run in a worker. px: RGBA of a w x h picture, hint: 0 surely out, 1 surely in, 2 perhaps out,
-// 3 perhaps in. Returns 1 where the thing is.
 function CutMaker() {
   // Max-flow on a pixel grid with 8 neighbors (search trees grown from both ends, reused between paths).
   function mincut(w, h, cap, tr) {
@@ -29458,7 +29473,7 @@ function CutMaker() {
     return tree;
   }
   // Colors described as a few soft blobs.
-  const K = 5, LEAN = 2.4;
+  const K = 7, LEAN = 0.6, OUTER = 3, GAMMA = 0.65, ODD = 0.7, EDGE = 0.3;
   function blobs(px, idx, old) {
     const n = idx.length, lab = new Uint8Array(n), mu = []; if (!n) return null;
     if (old) for (let i = 0; i < n; i++) lab[i] = near(old, px, idx[i] * 4); else { for (let k = 0; k < K; k++) { const q = idx[Math.floor((k + 0.5) * n / K)] * 4; mu.push([px[q], px[q + 1], px[q + 2]]); } const far = (q, m) => (px[q] - m[0]) ** 2 + (px[q + 1] - m[1]) ** 2 + (px[q + 2] - m[2]) ** 2;
@@ -29469,102 +29484,489 @@ function CutMaker() {
   }
   const val = (b, px, q) => { const x = px[q] - b.m[0], y = px[q + 1] - b.m[1], z = px[q + 2] - b.m[2], v = b.i; return b.c * Math.exp(-0.5 * (x * (v[0] * x + 2 * v[1] * y + 2 * v[2] * z) + y * (v[3] * y + 2 * v[4] * z) + z * z * v[5])); };
   const near = (g, px, q) => { let b = 0, bv = -1; g.forEach((x, k) => { const v = val(x, px, q); if (v > bv) { bv = v; b = k; } }); return b; }, like = (g, px, q) => { let s = 0; for (const b of g) s += val(b, px, q); return -Math.log(Math.max(s, 1e-14)); };
-  return function cut(px, w, h, hint, rounds = 4) {
-    const n = w * h, off = [1, w, w + 1, w - 1], inside = new Uint8Array(n); for (let i = 0; i < n; i++) inside[i] = hint[i] & 1; let sum = 0, cnt = 0; const diff = (i, j) => (px[i * 4] - px[j * 4]) ** 2 + (px[i * 4 + 1] - px[j * 4 + 1]) ** 2 + (px[i * 4 + 2] - px[j * 4 + 2]) ** 2;
+  // ---- small helpers on w x h fields --------------------------------------------------------------------
+  // Dark colors are spread out, so black hair on a night sky is still two different colors.
+  const T8 = new Uint8ClampedArray(256); for (let i = 0; i < 256; i++) T8[i] = Math.round(255 * Math.pow(i / 255, GAMMA));
+  const tone = (px) => { const o = new Uint8ClampedArray(px.length); for (let i = 0; i < o.length; i++) o[i] = T8[px[i]]; return o; };
+  // Average over a square of side 2r + 1.
+  function box(s, w, h, r) {
+    const n = w * h, t = new Float32Array(n), o = new Float32Array(n), d = 1 / (2 * r + 1), c = new Float64Array(w); if (r < 1) { o.set(s); return o; }
+    for (let y = 0; y < h; y++) { const b = y * w; let v = s[b] * r; for (let x = 0; x <= r; x++) v += s[b + Math.min(w - 1, x)]; for (let x = 0; x < w; x++) { t[b + x] = v * d; v += s[b + (x + r + 1 < w ? x + r + 1 : w - 1)] - s[b + (x > r ? x - r : 0)]; } }
+    for (let y = -r; y <= r; y++) { const b = Math.max(0, Math.min(h - 1, y)) * w; for (let x = 0; x < w; x++) c[x] += t[b + x]; }
+    for (let y = 0; y < h; y++) { const b = y * w, p = Math.min(h - 1, y + r + 1) * w, q = Math.max(0, y - r) * w; for (let x = 0; x < w; x++) { o[b + x] = c[x] * d; c[x] += t[p + x] - t[q + x]; } } return o;
+  }
+  // How far (in steps) every pixel is from where the test is true.
+  function away(w, h, yes) {
+    const n = w * h, d = new Float32Array(n), F = 1e6, D = 1.4142; for (let i = 0; i < n; i++) d[i] = yes(i) ? 0 : F;
+    for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (d[i]) { let v = d[i]; if (x) v = Math.min(v, d[i - 1] + 1); if (y) { v = Math.min(v, d[i - w] + 1); if (x) v = Math.min(v, d[i - w - 1] + D); if (x < w - 1) v = Math.min(v, d[i - w + 1] + D); } d[i] = v; }
+    for (let y = h - 1, i = n - 1; y >= 0; y--) for (let x = w - 1; x >= 0; x--, i--) if (d[i]) { let v = d[i]; if (x < w - 1) v = Math.min(v, d[i + 1] + 1); if (y < h - 1) { v = Math.min(v, d[i + w] + 1); if (x < w - 1) v = Math.min(v, d[i + w + 1] + D); if (x) v = Math.min(v, d[i + w - 1] + D); } d[i] = v; } return d;
+  }
+  // A field made larger or smaller, smoothly.
+  function fit(s, w, h, W, H) {
+    const o = new Float32Array(W * H), X0 = new Int32Array(W), X1 = new Int32Array(W), A = new Float32Array(W); for (let x = 0; x < W; x++) { const f = Math.max(0, Math.min(w - 1, (x + 0.5) * w / W - 0.5)); X0[x] = f; X1[x] = Math.min(w - 1, X0[x] + 1); A[x] = f - X0[x]; }
+    for (let y = 0; y < H; y++) { const f = Math.max(0, Math.min(h - 1, (y + 0.5) * h / H - 0.5)), y0 = f | 0, y1 = Math.min(h - 1, y0 + 1), b = f - y0, p = y0 * w, q = y1 * w; for (let x = 0; x < W; x++) { const a = A[x], i = X0[x], j = X1[x]; o[y * W + x] = (s[p + i] * (1 - a) + s[p + j] * a) * (1 - b) + (s[q + i] * (1 - a) + s[q + j] * a) * b; } } return o;
+  }
+  // The picture made smaller by averaging.
+  function shrink(px, W, H, w, h) {
+    if (w === W && h === H) return px; const o = new Uint8ClampedArray(w * h * 4); for (let y = 0; y < h; y++) { const a = Math.floor(y * H / h), b = Math.max(a + 1, Math.floor((y + 1) * H / h)); for (let x = 0; x < w; x++) { const c = Math.floor(x * W / w), d = Math.max(c + 1, Math.floor((x + 1) * W / w)); let r = 0, g = 0, l = 0, n = 0; for (let j = a; j < b; j++) for (let i = c; i < d; i++) { const q = (j * W + i) * 4; r += px[q]; g += px[q + 1]; l += px[q + 2]; n++; } const q = (y * w + x) * 4; o[q] = r / n; o[q + 1] = g / n; o[q + 2] = l / n; o[q + 3] = 255; } } return o;
+  }
+  // The rectangle that holds everything marked, with room around it.
+  function frame(m, w, h, pad, lim) { let x0 = w, y0 = h, x1 = -1, y1 = -1; for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (m[i] > lim) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 < 0) return null; x0 = Math.max(0, x0 - pad); y0 = Math.max(0, y0 - pad); x1 = Math.min(w - 1, x1 + pad); y1 = Math.min(h - 1, y1 + pad); return { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 }; }
+  const part = (s, w, R, k = 1) => { const o = new s.constructor(R.w * R.h * k); for (let y = 0; y < R.h; y++) o.set(s.subarray(((y + R.y) * w + R.x) * k, ((y + R.y) * w + R.x + R.w) * k), y * R.w * k); return o; };
+
+  // Cuts only inside a thin band (free = 1); everything else keeps its side. want: how much each pixel looks like part of it.
+  function bandcut(px, w, h, inside, free, want, G = 50) {
+    const n = w * h, off = [1, w, w + 1, w - 1], cap = new Float32Array(n * 8), tr = new Float32Array(n), diff = (i, j) => (px[i * 4] - px[j * 4]) ** 2 + (px[i * 4 + 1] - px[j * 4 + 1]) ** 2 + (px[i * 4 + 2] - px[j * 4 + 2]) ** 2; let sum = 0, cnt = 0;
+    const each = (fn) => { for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) for (let k = 0; k < 4; k++) { if (k === 0 ? x >= w - 1 : k === 1 ? y >= h - 1 : k === 2 ? x >= w - 1 || y >= h - 1 : x < 1 || y >= h - 1) continue; const j = i + off[k]; if (free[i] || free[j]) fn(i, j, k); } };
+    each((i, j) => { sum += diff(i, j); cnt++; }); if (!cnt) return inside; const beta = 1 / (2 * sum / cnt + 1e-3); each((i, j, k) => { const v = G * Math.exp(-beta * diff(i, j)) * (k > 1 ? 0.7071 : 1) + 0.6; cap[i * 8 + k * 2] = v; cap[j * 8 + k * 2 + 1] = v; for (const q of [i, j]) if (!free[q]) tr[q] = inside[q] ? 1e6 : -1e6; });
+    for (let i = 0; i < n; i++) if (free[i]) tr[i] = want[i]; const t = mincut(w, h, cap, tr), o = new Uint8Array(n); for (let i = 0; i < n; i++) o[i] = free[i] ? (t[i] === 1 ? 1 : 0) : inside[i]; return o;
+  }
+  // The colors that are surely in and surely out, listed per tile of the picture, so each pixel is compared with what is really next to it.
+  function nearby(px, w, h, sure, g, step = 3) {
+    const cw = Math.ceil(w / g), ch = Math.ceil(h / g), L = [[], []]; for (const l of L) for (let i = 0; i < cw * ch; i++) l.push([]); const seen = [new Int32Array(cw * ch), new Int32Array(cw * ch)];
+    for (let y = 0; y < h; y++) for (let x = (y * 7) % step; x < w; x += step) { const s = sure[y * w + x]; if (s > 1) continue; const c = ((y / g) | 0) * cw + ((x / g) | 0), n = ++seen[s][c], l = L[s][c], q = (y * w + x) * 4; if (l.length < 60) l.push(px[q], px[q + 1], px[q + 2]); else { const k = (n * 7919) % n < 20 ? ((n * 31) % 20) * 3 : -1; if (k >= 0) { l[k] = px[q]; l[k + 1] = px[q + 1]; l[k + 2] = px[q + 2]; } } }
+    return (q, x, y, S) => { const cx = (x / g) | 0, cy = (y / g) | 0, r = px[q], gr = px[q + 1], b = px[q + 2], v = [0, 0], nn = [0, 0]; for (let s = 0; s < 2; s++) { for (let j = Math.max(0, cy - 1); j <= Math.min(ch - 1, cy + 1); j++) for (let i = Math.max(0, cx - 1); i <= Math.min(cw - 1, cx + 1); i++) { const l = L[s][j * cw + i]; for (let k = 0; k < l.length; k += 3) { const d = (r - l[k]) ** 2 + (gr - l[k + 1]) ** 2 + (b - l[k + 2]) ** 2; if (d < S * 12) v[s] += Math.exp(-d / S); nn[s]++; } } } const e = 0.004; if (!nn[1]) return nn[0] ? Math.log(e / (v[0] / nn[0] + e)) : 0; if (!nn[0]) return Math.log((v[1] / nn[1] + e) / e); return Math.log((v[1] / (nn[1] || 1) + e) / (v[0] / (nn[0] || 1) + e)); };
+  }
+
+  // hint: 0 surely out, 1 surely in, 2 perhaps out, 3 perhaps in, 4 far away (out, and not looked at), 6 just outside the loop: perhaps out, but
+  // hair that goes on over the line may still be kept. Painted by hand: 5 in, 8 out. Returns 1 where the thing is.
+  const OUT = (t) => t === 0 || t === 4 || t === 8, IN = (t) => t === 1 || t === 5;
+  function cut(px, w, h, hint, rounds = 4) {
+    px = tone(px); const n = w * h, off = [1, w, w + 1, w - 1], inside = new Uint8Array(n); for (let i = 0; i < n; i++) inside[i] = hint[i] & 1; let sum = 0, cnt = 0; const diff = (i, j) => (px[i * 4] - px[j * 4]) ** 2 + (px[i * 4 + 1] - px[j * 4 + 1]) ** 2 + (px[i * 4 + 2] - px[j * 4 + 2]) ** 2;
     const okn = (i, k) => { const x = i % w, y = (i / w) | 0; return k === 0 ? x < w - 1 : k === 1 ? y < h - 1 : k === 2 ? x < w - 1 && y < h - 1 : x > 0 && y < h - 1; }; for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) if (okn(i, k)) { sum += diff(i, i + off[k]); cnt++; } const beta = sum > 0 ? 1 / (2 * sum / cnt) : 0, G = 50, base = new Float32Array(n * 8);
     for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) if (okn(i, k)) { const j = i + off[k], v = G * Math.exp(-beta * diff(i, j)) * (k > 1 ? 0.7071 : 1); base[i * 8 + k * 2] = v; base[j * 8 + k * 2 + 1] = v; }
     let fg = null, bg = null;
-    // Whoever is circled fills the loop: the deeper inside it, the more proof it takes to call something background.
-    const deep = new Float32Array(n); let mx = 0; for (let i = 0; i < n; i++) { const x = i % w, y = (i / w) | 0, d = hint[i] & 1 ? 1e6 : 0; deep[i] = Math.min(d, x > 0 ? deep[i - 1] + 1 : 1e6, y > 0 ? deep[i - w] + 1 : 1e6); } for (let i = n - 1; i >= 0; i--) { const x = i % w; deep[i] = Math.min(deep[i], x < w - 1 ? deep[i + 1] + 1 : 1e6, i + w < n ? deep[i + w] + 1 : 1e6); if (deep[i] > mx && deep[i] < 1e5) mx = deep[i]; }
+    // Whoever is circled fills the loop: the deeper inside it, the more proof it takes to call something background. Outside it is the other way round.
+    const deep = away(w, h, i => !(hint[i] & 1)), out = away(w, h, i => hint[i] !== 6); let mx = 0, ox = 0; for (let i = 0; i < n; i++) { if (deep[i] < 1e5 && deep[i] > mx) mx = deep[i]; if (out[i] < 1e5 && out[i] > ox) ox = out[i]; } const fromLoop = ox ? away(w, h, i => hint[i] === 3 || hint[i] === 2 || IN(hint[i])) : null;
+    // Where the loop follows the side of the picture there is no background to learn from, so the loop itself has to be believed more.
+    let side = 0, rim = 0; for (let y = 0, i = 0; y < h; y++) for (let x = 0; x < w; x++, i++) if (x < 1 || y < 1 || x > w - 2 || y > h * 0.9) { if (y > h * 0.9) continue; rim++; side += hint[i] & 1; } const trust = LEAN + 3.2 * Math.max(0, side / rim - 0.12);
+    const lean = new Float32Array(n); for (let i = 0; i < n; i++) lean[i] = hint[i] === 6 ? -OUTER * (0.35 + 0.65 * Math.min(1, fromLoop[i] / (ox * 2))) : mx ? trust * Math.sqrt(Math.min(1, deep[i] / mx * 1.5)) : 0;
+    // Paint works close by: it takes what looks the same along with it, a few brush widths around, and leaves the rest of the picture alone.
+    if (hint.includes(5) || hint.includes(8)) { const D = Math.max(w, h) * 0.055, near = away(w, h, i => hint[i] === 5 || hint[i] === 8), sure = new Uint8Array(n); for (let i = 0; i < n; i++) sure[i] = hint[i] === 8 ? 0 : hint[i] === 5 ? 1 : 2; const see = nearby(px, w, h, sure, Math.ceil(D), 1); for (let i = 0; i < n; i++) if (near[i] < D && sure[i] === 2) lean[i] += 4 * see(i * 4, i % w, (i / w) | 0, 160) * (1 - near[i] / D); }
+    // There may be hair in the strip just outside the loop. The first time, what looks like the middle of the loop and unlike what lies further out there doesn't count as background.
+    // The same goes for the strip just inside the loop, and along the top and the sides of the picture: often still background, so it doesn't say what the person looks like.
+    const core = (i, d) => { const x = i % w; return Math.min(deep[i], x + 1, w - x, ((i / w) | 0) + 1) > d; }, mid = Math.min(ox, mx);
+    const sideOf = new Uint8Array(n), hairy = new Uint8Array(n); for (let i = 0; i < n; i++) sideOf[i] = hint[i] === 3 ? core(i, mid * 0.5) ? 1 : 2 : hint[i] === 0 || hint[i] === 4 ? 0 : 2; { const see = nearby(px, w, h, sideOf, Math.ceil(Math.max(w, h) * 0.1), 2); for (let i = 0; i < n; i++) if (hint[i] === 6 && see(i * 4, i % w, (i / w) | 0, 160) > ODD) hairy[i] = 1; }
     for (let r = 0; r < rounds; r++) {
-      const a = [], b = []; for (let i = 0; i < n; i++) if (hint[i] !== 4) (inside[i] ? a : b).push(i); if (a.length < 12 || b.length < 12) break; fg = blobs(px, a, fg); bg = blobs(px, b, bg);
-      const tr = new Float32Array(n), cap = base.slice(); for (let i = 0; i < n; i++) tr[i] = hint[i] === 0 || hint[i] === 4 ? -1e6 : hint[i] === 1 ? 1e6 : Math.max(-12, Math.min(12, like(bg, px, i * 4) - like(fg, px, i * 4))) + (mx ? LEAN * Math.sqrt(Math.min(1, deep[i] / mx * 1.5)) : 0); const t = mincut(w, h, cap, tr); let ch = 0; for (let i = 0; i < n; i++) { const v = t[i] === 1 ? 1 : 0; if (v !== inside[i]) { inside[i] = v; ch++; } } if (ch < n * 0.0008) break;
+      const a = [], b = []; for (let i = 0; i < n; i++) { const t = hint[i]; if (t !== 4 && t !== 5 && t !== 8 && !(r === 0 && (t === 6 ? hairy[i] : t === 3 && !core(i, mid * EDGE)))) (inside[i] ? a : b).push(i); } if (a.length < 12 || b.length < 12) break; fg = blobs(px, a, fg); bg = blobs(px, b, bg);
+      const tr = new Float32Array(n), cap = base.slice(); for (let i = 0; i < n; i++) tr[i] = OUT(hint[i]) ? -1e6 : IN(hint[i]) ? 1e6 : Math.max(-12, Math.min(12, like(bg, px, i * 4) - like(fg, px, i * 4))) + lean[i]; const t = mincut(w, h, cap, tr); let ch = 0; for (let i = 0; i < n; i++) { const v = t[i] === 1 ? 1 : 0; if (v !== inside[i]) { inside[i] = v; ch++; } } if (ch < n * 0.0008) break;
     }
-    // Specks go, small holes fill up.
-    const seen = new Uint8Array(n), stack = []; let total = 0; for (let i = 0; i < n; i++) total += inside[i];
-    for (let i = 0; i < n; i++) if (!seen[i]) { const v = inside[i], list = []; let keep = false; stack.push(i); seen[i] = 1; while (stack.length) { const q = stack.pop(), x = q % w; list.push(q); if (hint[q] === (v ? 1 : 0)) keep = true; for (const j of [x > 0 ? q - 1 : -1, x < w - 1 ? q + 1 : -1, q - w, q + w]) if (j >= 0 && j < n && !seen[j] && inside[j] === v) { seen[j] = 1; stack.push(j); } } if (!keep && list.length < (v ? total * 0.03 : Math.max(6, total * 0.004))) for (const q of list) inside[q] = v ? 0 : 1; }
-    return inside;
-  };
+    return tidy(inside, w, h, hint);
+  }
+  // Specks go, small holes fill up.
+  function tidy(inside, w, h, hint, big = 0.03, hole = 0.004) {
+    const n = w * h, seen = new Uint8Array(n), stack = []; let total = 0; for (let i = 0; i < n; i++) total += inside[i];
+    for (let i = 0; i < n; i++) if (!seen[i]) { const v = inside[i], list = []; let keep = false; stack.push(i); seen[i] = 1; while (stack.length) { const q = stack.pop(), x = q % w; list.push(q); if (hint && (v ? IN(hint[q]) : OUT(hint[q]))) keep = true; for (const j of [x > 0 ? q - 1 : -1, x < w - 1 ? q + 1 : -1, q - w, q + w]) if (j >= 0 && j < n && !seen[j] && inside[j] === v) { seen[j] = 1; stack.push(j); } } if (!keep && list.length < (v ? total * big : Math.max(6, total * hole))) for (const q of list) inside[q] = v ? 0 : 1; } return inside;
+  }
+  // The second look: the answer is laid over a larger picture, and the border is searched again close to it.
+  function refine(px, W, H, small, w, h, hint) {
+    px = tone(px); const up = fit(small, w, h, W, H), all = new Uint8Array(W * H); for (let i = 0; i < all.length; i++) all[i] = up[i] > 0.5 ? 1 : 0; const k = W / w, R = Math.max(3, 3.4 * k), F = frame(all, W, H, Math.ceil(R + 3), 0); if (!F) return all;
+    const m = part(all, W, F), q = part(px, W, F, 4), n = F.w * F.h, dIn = away(F.w, F.h, i => !m[i]), dOut = away(F.w, F.h, i => m[i]), free = new Uint8Array(n), sure = new Uint8Array(n), want = new Float32Array(n), at = (i) => Math.min(h - 1, ((((i / F.w) | 0) + F.y) / k) | 0) * w + Math.min(w - 1, ((i % F.w + F.x) / k) | 0);
+    for (let i = 0; i < n; i++) { const d = m[i] ? dIn[i] : dOut[i], t = hint ? hint[at(i)] : 2; free[i] = d < R && !IN(t) && !OUT(t) ? 1 : 0; sure[i] = d > R * 0.75 || !free[i] ? m[i] : 2; }
+    const see = nearby(q, F.w, F.h, sure, Math.max(8, Math.round(R * 1.6))); for (let i = 0; i < n; i++) if (free[i]) want[i] = Math.max(-9, Math.min(9, 2 * see(i * 4, i % F.w, (i / F.w) | 0, 500))) + (m[i] ? dIn[i] : -dOut[i]) / R * 3;
+    const r = tidy(bandcut(q, F.w, F.h, m, free, want), F.w, F.h, null, 0.004, 0.0006); for (let y = 0; y < F.h; y++) all.set(r.subarray(y * F.w, y * F.w + F.w), (y + F.y) * W + F.x); return all;
+  }
+  // From yes or no to how much: on the rim, each pixel is a mix of the color just inside and the color just outside, so the share can be worked out.
+  // Also gives the rim its own color back (px is changed), so none of the old background shines around the cutout. mask: 0..1 at full size.
+  function finish(px, W, H, mask, clean = true) {
+    const out = new Uint8ClampedArray(W * H), r = Math.max(1, Math.round(Math.max(W, H) / 640)), F = frame(mask, W, H, r * 6 + 4, 0.02); if (!F) return out; const w = F.w, h = F.h, n = w * h, m = part(mask, W, F), q = part(px, W, F, 4), core = box(m, w, h, r), wide = box(m, w, h, r * 2 + 1);
+    const f = new Float32Array(n), b = new Float32Array(n), I = [0, 1, 2].map(() => new Float32Array(n)); for (let i = 0; i < n; i++) { f[i] = m[i] > 0.9 && core[i] > 0.72 ? 1 : m[i] > 0.9 ? 0.03 : 0; b[i] = m[i] < 0.1 && core[i] < 0.28 ? 1 : m[i] < 0.1 ? 0.03 : 0; for (let c = 0; c < 3; c++) I[c][i] = q[i * 4 + c]; }
+    const mean = (g) => { const R = r * 2 + 1, z = box(box(g, w, h, R), w, h, r), o = I.map(v => { const t = new Float32Array(n); for (let i = 0; i < n; i++) t[i] = v[i] * g[i]; return box(box(t, w, h, R), w, h, r); }); return { z, o }; }, A = mean(f), B = mean(b);
+    for (let i = 0; i < n; i++) {
+      let a = m[i]; const e = wide[i], at = (((i / w) | 0) + F.y) * W + F.x + i % w; if (e < 0.004) { out[at] = 0; continue; } if (e > 0.996) { out[at] = 255; continue; }
+      const za = A.z[i] || 1e-6, zb = B.z[i] || 1e-6, Q = i * 4; let dd = 0, dot = 0; const fc = [0, 0, 0], bc = [0, 0, 0]; for (let c = 0; c < 3; c++) { fc[c] = A.z[i] > 1e-5 ? A.o[c][i] / za : I[c][i]; bc[c] = B.z[i] > 1e-5 ? B.o[c][i] / zb : I[c][i]; const v = fc[c] - bc[c]; dd += v * v; dot += (I[c][i] - bc[c]) * v; }
+      const s = core[i], rim = Math.max(0, 1 - Math.abs(s - 0.5) * 2.15), base = Math.max(0, Math.min(1, (s - 0.5) * 1.6 + 0.5)); if (rim <= 0) a = s > 0.5 ? 1 : 0; else { const mix = Math.max(0, Math.min(1, dot / (dd + 1))), sure = dd / (dd + 900) * Math.min(1, rim * 2.2); a = mix * sure + base * (1 - sure); a = Math.max(0, Math.min(1, (a - 0.06) / 0.88)); }
+      out[at] = a * 255; if (clean && a < 0.985) { const P = at * 4; for (let c = 0; c < 3; c++) { const v = Math.max(0, Math.min(255, (I[c][i] - (1 - a) * bc[c]) / Math.max(a, 0.25))); px[P + c] = v * a + fc[c] * (1 - a); } }
+    } return out;
+  }
+
+  // Follows a cutout through a clip. start() takes the first picture and its cutout, next() each following picture and gives its cutout.
+  // For each new picture: where did every little square come from in the one before (so the old cutout can be carried along), which pixels nearby
+  // looked the same back then, and which colors belonged to the person and to the background at the start. A cut in a thin band then finds the real edge.
+  function tracker(W, H, SM = 400) {
+    const k = Math.min(1, SM / Math.max(W, H)), w = Math.max(8, Math.round(W * k)), h = Math.max(8, Math.round(H * k)), n = w * h, C = 8, gw = Math.ceil(w / C), gh = Math.ceil(h / C); let was = null, mask = null, fg = null, bg = null, area0 = 0, VX = new Float32Array(gw * gh), VY = new Float32Array(gw * gh);
+    const learn = (p, m, d) => { const a = [], b = [], F = frame(m, w, h, Math.round(Math.max(w, h) * 0.12), 0.5); if (!F) return; for (let y = F.y; y < F.y + F.h; y++) for (let x = F.x + (y & 1); x < F.x + F.w; x += 2) { const i = y * w + x; if (d[i] > 1.5) (m[i] > 0.5 ? a : b).push(i); } if (a.length > 40) fg = blobs(p, a, null); if (b.length > 40) bg = blobs(p, b, null); };
+    const edge = (m) => { const a = away(w, h, i => m[i] < 0.5), b = away(w, h, i => m[i] >= 0.5); for (let i = 0; i < n; i++) a[i] = Math.max(a[i], b[i]); return a; };
+    // Where each square of this picture was in the last one: a wide search in a small copy, then a close one.
+    const move = (p, q, F) => {
+      const sw = w >> 2, sh = h >> 2, P = shrink(p, w, h, sw, sh), Q = shrink(q, w, h, sw, sh), R = 9, cost = (A, B, W1, H1, cx, cy, dx, dy, r, st, top) => { let s = 0, c = 0; for (let y = -r; y <= r; y += st) for (let x = -r; x <= r; x += st) { const ax = cx + x, ay = cy + y, bx = ax + dx, by = ay + dy; if (ax < 0 || ay < 0 || ax >= W1 || ay >= H1) continue; if (bx < 0 || by < 0 || bx >= W1 || by >= H1) { s += 60; c++; continue; } const i = (ay * W1 + ax) * 4, j = (by * W1 + bx) * 4; s += Math.abs(A[i] - B[j]) + Math.abs(A[i + 1] - B[j + 1]) + Math.abs(A[i + 2] - B[j + 2]); c++; if (s > top * 49) return 1e9; } return c ? s / c : 1e9; };
+      const vx = new Float32Array(gw * gh), vy = new Float32Array(gw * gh), E = new Float32Array(gw * gh); const g0x = Math.max(0, (F.x / C | 0) - 1), g1x = Math.min(gw - 1, ((F.x + F.w) / C | 0) + 1), g0y = Math.max(0, (F.y / C | 0) - 1), g1y = Math.min(gh - 1, ((F.y + F.h) / C | 0) + 1);
+      for (let gy = g0y; gy <= g1y; gy++) for (let gx = g0x; gx <= g1x; gx++) {
+        const c = gy * gw + gx, X = Math.min(w - 1, gx * C + 4), Y = Math.min(h - 1, gy * C + 4), sx = X >> 2, sy = Y >> 2; let bx = 0, by = 0, bv = cost(P, Q, sw, sh, sx, sy, 0, 0, 3, 1, 1e9) - 3; const tryAt = (dx, dy) => { const v = cost(P, Q, sw, sh, sx, sy, dx, dy, 3, 1, bv) + 0.35 * Math.hypot(dx, dy); if (v < bv) { bv = v; bx = dx; by = dy; } };
+        if (bv > 3) { for (const [a, b] of [[VX[c], VY[c]], gx > g0x ? [vx[c - 1], vy[c - 1]] : [0, 0], gy > g0y ? [vx[c - gw], vy[c - gw]] : [0, 0]]) tryAt(Math.round(a / 4), Math.round(b / 4)); if (bv > 4) for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) tryAt(dx, dy); }
+        let fx = bx * 4, fy = by * 4, fv = cost(p, q, w, h, X, Y, fx, fy, 6, 2, 1e9); for (const st of [2, 1]) { const ox = fx, oy = fy; for (let dy = -st; dy <= st; dy += st) for (let dx = -st; dx <= st; dx += st) if (dx || dy) { const v = cost(p, q, w, h, X, Y, ox + dx, oy + dy, 6, 2, fv); if (v < fv) { fv = v; fx = ox + dx; fy = oy + dy; } } } vx[c] = fx; vy[c] = fy; E[c] = fv;
+      }
+      // One square that disagrees with all its neighbors was a mistake.
+      const med = (s) => { const o = s.slice(), a = []; for (let gy = g0y; gy <= g1y; gy++) for (let gx = g0x; gx <= g1x; gx++) { a.length = 0; for (let y = Math.max(g0y, gy - 1); y <= Math.min(g1y, gy + 1); y++) for (let x = Math.max(g0x, gx - 1); x <= Math.min(g1x, gx + 1); x++) a.push(s[y * gw + x]); a.sort((x, y) => x - y); o[gy * gw + gx] = a[a.length >> 1]; } return o; }; return { vx: med(vx), vy: med(vy), E };
+    };
+    // The fine edge, worked out on just the part of the picture that holds the person.
+    const big = (px, m) => { const F = frame(m, w, h, 8, 0); const B = { x: Math.floor(F.x * W / w), y: Math.floor(F.y * H / h) }; B.w = Math.min(W, Math.ceil((F.x + F.w) * W / w)) - B.x; B.h = Math.min(H, Math.ceil((F.y + F.h) * H / h)) - B.y; const q = part(px, W, B, 4), a = finish(q, B.w, B.h, Float32Array.from(refine(q, B.w, B.h, part(m, w, F), F.w, F.h, null)), false), o = new Uint8ClampedArray(W * H); for (let y = 0; y < B.h; y++) o.set(a.subarray(y * B.w, (y + 1) * B.w), (y + B.y) * W + B.x); return o; };
+    return {
+      w, h,
+      start(px, alpha) { const a = new Float32Array(W * H); for (let i = 0; i < a.length; i++) a[i] = alpha[i] / 255; was = tone(shrink(px, W, H, w, h)); const m = fit(box(a, W, H, Math.max(0, Math.round(0.5 / k - 0.5))), W, H, w, h); mask = m; learn(was, m, edge(m)); area0 = 0; for (let i = 0; i < n; i++) area0 += m[i]; },
+      next(px) {
+        const p = tone(shrink(px, W, H, w, h)), L = Math.max(w, h), F = frame(mask, w, h, Math.round(L * 0.09), 0.5); if (!F) return { lost: true };
+        let same = 0, c = 0; for (let y = F.y; y < F.y + F.h; y += 2) for (let x = F.x; x < F.x + F.w; x += 2) { const i = (y * w + x) * 4; same += Math.abs(p[i] - was[i]) + Math.abs(p[i + 1] - was[i + 1]) + Math.abs(p[i + 2] - was[i + 2]); c++; } if (same / c < 1.2) return { same: true };
+        const V = move(p, was, F), band = Math.max(5, L * 0.016), pred = new Float32Array(n), mx = new Int16Array(n), my = new Int16Array(n); let bad = 0, bn = 0;
+        // The cutout, carried along. Between the middles of the squares the movement is blended.
+        for (let y = F.y; y < F.y + F.h; y++) for (let x = F.x; x < F.x + F.w; x++) { const i = y * w + x, gx = Math.max(0, Math.min(gw - 1.001, (x - 4) / C)), gy = Math.max(0, Math.min(gh - 1.001, (y - 4) / C)), a = gx | 0, b = gy | 0, u = gx - a, v = gy - b, q = b * gw + a, r1 = a + 1 < gw ? 1 : 0, r2 = b + 1 < gh ? gw : 0; const X = V.vx[q] * (1 - u) * (1 - v) + V.vx[q + r1] * u * (1 - v) + V.vx[q + r2] * (1 - u) * v + V.vx[q + r1 + r2] * u * v, Y = V.vy[q] * (1 - u) * (1 - v) + V.vy[q + r1] * u * (1 - v) + V.vy[q + r2] * (1 - u) * v + V.vy[q + r1 + r2] * u * v; mx[i] = Math.round(X); my[i] = Math.round(Y); const sx = x + mx[i], sy = y + my[i]; pred[i] = sx < 0 || sy < 0 || sx >= w || sy >= h ? mask[Math.max(0, Math.min(h - 1, sy)) * w + Math.max(0, Math.min(w - 1, sx))] : mask[sy * w + sx]; if (pred[i] > 0.5 && !(x & 3) && !(y & 3)) { bad += V.E[(y / C | 0) * gw + (x / C | 0)]; bn++; } }
+        const err = bn ? bad / bn : 999; if (err > 95) return { lost: true, err };
+        const d = edge(pred), free = new Uint8Array(n), want = new Float32Array(n), hard = new Uint8Array(n), S = 220; for (let i = 0; i < n; i++) hard[i] = pred[i] > 0.5 ? 1 : 0;
+        for (let y = F.y; y < F.y + F.h; y++) for (let x = F.x; x < F.x + F.w; x++) {
+          const i = y * w + x, Q = i * 4, e = V.E[(y / C | 0) * gw + (x / C | 0)], wide = band * (1 + Math.min(1.5, e / 40)); if (d[i] > wide) continue; free[i] = 1; const r = p[Q], g = p[Q + 1], b = p[Q + 2], cx = x + mx[i], cy = y + my[i]; let sw = 0, sm = 0;
+          for (let v = -4; v <= 4; v++) { const yy = cy + v; if (yy < 0 || yy >= h) continue; for (let u = -4; u <= 4; u++) { const xx = cx + u; if (xx < 0 || xx >= w) continue; const j = yy * w + xx, J = j * 4, dd = (r - was[J]) ** 2 + (g - was[J + 1]) ** 2 + (b - was[J + 2]) ** 2; if (dd > S * 7) continue; const wt = Math.exp(-dd / S - (u * u + v * v) / 14); sw += wt; sm += wt * mask[j]; } }
+          const seen = Math.min(1, sw / 1.2), pr = (sm + 0.02) / (sw + 0.04), near = Math.log((pr + 0.02) / (1.02 - pr)), col = fg && bg ? Math.max(-6, Math.min(6, like(bg, p, Q) - like(fg, p, Q))) : 0; want[i] = seen * near * 3.2 + (1 - seen * 0.75) * col * 0.9 + (hard[i] ? 1 : -1) * Math.min(1, d[i] / band) * 1.2;
+        }
+        const m2 = part(hard, w, F), r = tidy(bandcut(part(p, w, F, 4), F.w, F.h, m2, part(free, w, F), part(want, w, F), 30), F.w, F.h, null, 0.006, 0.0003), m = new Uint8Array(n); let area = 0; for (let y = 0; y < F.h; y++) for (let x = 0; x < F.w; x++) { const v = r[y * F.w + x]; m[(y + F.y) * w + x + F.x] = v; area += v; } if (area < area0 * 0.12 || area < 30) return { lost: true, err };
+        const a = big(px, m), f = new Float32Array(W * H); for (let i = 0; i < f.length; i++) f[i] = a[i] / 255; mask = fit(box(f, W, H, Math.max(0, Math.round(0.5 / k - 0.5))), W, H, w, h); was = p; return { a, err };
+      }
+    };
+  }
+
+  // The finishing touches the person can set. soft: -1 (sharper) to 1 (softer), size: -1 (shrink) to 1 (grow), fade: sides that end softly.
+  function trim(al, W, H, o) {
+    const n = W * H, L = Math.max(W, H), soft = o.soft || 0, size = o.size || 0, fade = o.fade && (o.fade.t || o.fade.l || o.fade.r || o.fade.b) ? o.fade : null; if (!soft && !size && !fade) return al; let a = new Float32Array(n); for (let i = 0; i < n; i++) a[i] = al[i] / 255; const F = frame(al, W, H, Math.ceil(L * 0.03) + 4, 8); if (!F) return al; a = part(a, W, F); const w = F.w, h = F.h, m = w * h;
+    if (size) { const r = Math.max(1, Math.round(Math.abs(size) * L * 0.007)), t = 0.5 - size * 0.46, k = Math.max(1.6, r * 0.9); a = box(box(a, w, h, r), w, h, r); for (let i = 0; i < m; i++) a[i] = Math.max(0, Math.min(1, (a[i] - t) * k + 0.5)); }
+    if (soft > 0) { const r = Math.max(1, Math.round(soft * L * 0.009)); a = box(box(a, w, h, r), w, h, r); for (let i = 0; i < m; i++) a[i] = Math.max(0, Math.min(1, (a[i] - 0.3) / 0.7)); } else if (soft < 0) { const k = 1 + 5 * -soft; for (let i = 0; i < m; i++) a[i] = Math.max(0, Math.min(1, (a[i] - 0.5) * k + 0.5)); }
+    const d = L * 0.075, ease = (v) => { v = Math.max(0, Math.min(1, v)); return v * v * (3 - 2 * v); }, out = new Uint8ClampedArray(n); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { let v = a[y * w + x]; if (fade) { if (fade.t) v *= ease((y + F.y) / d); if (fade.b) v *= ease((H - 1 - y - F.y) / d); if (fade.l) v *= ease((x + F.x) / d); if (fade.r) v *= ease((W - 1 - x - F.x) / d); } out[(y + F.y) * W + x + F.x] = v * 255; } return out;
+  }
+
+  // What the window and the follower ask for, one job at a time.
+  let T = null, last = null;
+  function job(q) {
+    if (q.op === 'find') { const { px, W, H, w, h, hint } = q, small = cut(shrink(px, W, H, w, h), w, h, hint), k = Math.min(1, 1000 / Math.max(W, H)), mw = Math.round(W * k), mh = Math.round(H * k); let sum = 0, loop = 0; for (let i = 0; i < small.length; i++) { sum += small[i]; loop += hint[i] & 1 || hint[i] === 2 ? 1 : 0; } if (sum < Math.max(20, loop * 0.04)) for (let i = 0; i < small.length; i++) small[i] = hint[i] & 1; const r = refine(shrink(px, W, H, mw, mh), mw, mh, small, w, h, hint), al = finish(px, W, H, fit(r, mw, mh, W, H)); return { small, al, px }; }
+    if (q.op === 'trim') return { al: trim(q.al, q.W, q.H, q) };
+    if (q.op === 'start') { T = tracker(q.W, q.H); T.start(q.px, q.al); last = q; return { ...cropped(trim(q.al, q.W, q.H, q), q.W, q.H) }; }
+    if (q.op === 'next') { const r = T.next(q.px); return r.lost ? { lost: true, err: r.err } : r.same ? { same: true } : { ...cropped(trim(r.a, last.W, last.H, last), last.W, last.H), err: r.err }; }
+    if (q.op === 'end') { T = last = null; return {}; }
+  }
+  const cropped = (a, W, H) => { const F = frame(a, W, H, 1, 6); return F ? { box: F, a: part(a, W, F) } : { lost: true }; };
+  return Object.assign(cut, { refine, finish, shrink, fit, tracker, trim, job });
 }
+</script>
+<script>// ===========================================================================
+// Flash cuts: a clip comes in bright and blurred, snaps sharp, and leaves the
+// same way, so every cut feels like a burst of light.
+// Teal & Coral: skies and blue clothes turn teal, greens calm down and oranges
+// lean toward coral, the way bright fan edits are often colored.
+// ===========================================================================
+ICON.flashCut = svgIcon('<path d="M12 3v18"/><path d="M9 7L4 12l5 5M15 7l5 5-5 5"/>');
+ICON.tealCoral = svgIcon('<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>');
+
+fx('tealcoral', 'Teal & Coral', 'Color', 'Blues turn teal, greens calm down, oranges lean toward coral.', [S('amount', 'Amount', 1, 0, 1.5), S('blues', 'Blue to Teal', 1, 0, 2), S('greens', 'Calm Greens', 1, 0, 1.5), S('warm', 'Orange to Coral', 1, 0, 2)], `
+vec3 tcHsv(vec3 c){ vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0); vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g)); vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r)); float d = q.x - min(q.w, q.y); return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + 1e-10)), d / (q.x + 1e-10), q.x); }
+vec3 tcRgb(vec3 c){ vec3 p = abs(fract(c.xxx + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0); return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y); }
+float tcNear(float h, float at, float r){ float d = abs(h - at); d = min(d, 360.0 - d); return smoothstep(r, r * 0.35, d); }
+void main(){ vec4 s = tfGet(vUv); vec3 h = tcHsv(clamp(tfUn(s), 0.0, 1.0)); float deg = h.x * 360.0, k = smoothstep(0.03, 0.2, h.y) * amount;
+  float b = tcNear(deg, 214.0, 62.0) * k * blues, g = tcNear(deg, 112.0, 48.0) * k * min(greens, 1.5), w = tcNear(deg, 30.0, 30.0) * k * warm;
+  h.x = fract((deg - 24.0 * b + 34.0 * g - 9.0 * w) / 360.0 + 1.0); h.y = clamp(h.y * (1.0 - 0.08 * b) * (1.0 - 0.38 * g) * (1.0 - 0.04 * w), 0.0, 1.0); h.z = clamp(h.z + 0.02 * b - 0.02 * g, 0.0, 1.0); gl_FragColor = vec4(tcRgb(h) * s.a, s.a); }`);
+
+const FlashCut = {
+  OUT: [0.08, 0.82, 0.22, 1], SLIDERS: ['flash', 'slam', 'ghost'],
+  on(l) { return !!(l.moves && l.moves.flash); },
+  off(l) { if (!this.on(l)) return; for (const s of this.SLIDERS) Moves.dropKeys(l, s); const u = l.moves.flash; l.effects = l.effects.filter(e => e.uid !== u); if (l.keys) delete l.keys[`fx.${u}.radius`]; delete l.moves.flash; if (l.moves.ghost) Hits.write(l, 'ghost', 0, Moves.strength()); if (!Object.keys(l.moves).length) delete l.moves; },
+  // before / after: is there a clip right next to it on that side? The very first and last picture stay clean on the outside.
+  put(l, before, after, a = 1) {
+    this.off(l); const fps = App.project.fps, fr = (t) => Math.round(t * fps) / fps, d = l.dur, q = Math.min(1, d / 0.42), t = (s) => fr(s * q), b = { uid: uid('fx'), defId: 'tf.blur', enabled: true, params: defaultParams(EffectLib.get('tf.blur')), open: false }; b.params.radius = 0;
+    l.keys = l.keys || {}; const at = l.effects.findIndex(e => e.defId === 'tf.hits'); l.effects.splice(at < 0 ? l.effects.length : at, 0, b); const f = Hits.fxOf(l, true), e = fr(d - t(0.134));
+    // [[time, value, curve]...] for the way in and the way out; a side without a neighbor stays at zero.
+    const set = (path, inn, out) => { const ks = [...(before ? inn : [[0, 0]]), ...(after ? [[e, 0, 'easeIn'], [d, out]] : [])].filter((k, i, A) => !i || k[0] > A[i - 1][0] + 1e-4).map(([x, v, c]) => Array.isArray(c) ? { t: x, v, e: 'bezier', bz: c } : { t: x, v, e: c || 'linear' }); if (ks.length > 1) l.keys[path] = ks; }, P = `fx.${f.uid}.`, one = 1 / Math.min(fps, 30);
+    set(P + 'flash', [[0, Math.min(1, 0.8 + 0.2 * a), 'hold'], [fr(one), 0.34 * a, this.OUT], [t(0.17), 0, 'linear']], Math.min(1, 0.62 * a)); set(P + 'slam', [[0, 1.5 * a, this.OUT], [t(0.2), 0, 'linear']], 1.5 * a); set(P + 'ghost', [[0, 0.9 * a, 'linear'], [t(0.167), 0.75 * a, 'easeOut'], [t(0.267), 0, 'linear']], 1.1 * a); set(`fx.${b.uid}.radius`, [[0, 34 * a, this.OUT], [t(0.167), 0, 'linear']], 30 * a);
+    l.moves = { ...(l.moves || {}), flash: b.uid };
+  },
+  toggle(ls) {
+    const on = !ls.every(l => this.on(l)); App._label = 'Flash cuts'; const near = (x, y) => Math.abs(x - y) < 0.05, V = (l) => ['video', 'image', 'group'].includes(l.type);
+    App.change(p => ls.forEach(l => { if (!on) { this.off(l); return; } const side = p.layers.filter(o => o !== l && o.track === l.track && V(o)); this.put(l, side.some(o => near(o.start + o.dur, l.start)), side.some(o => near(o.start, l.start + l.dur)), Moves.strength()); })); return on;
+  }
+};
+const TealCoral = {
+  ID: 'tf.tealcoral', of(l) { return (l.effects || []).find(e => e.defId === this.ID); },
+  // First in line, so frames, stars and flashes keep their own color.
+  toggle(ls) { const on = !ls.every(l => this.of(l)); App._label = 'Teal & Coral'; App.change(() => ls.forEach(l => { const f = this.of(l); if (!on) { if (f) l.effects = l.effects.filter(e => e !== f); } else if (!f) l.effects.unshift({ uid: uid('fx'), defId: this.ID, enabled: true, params: defaultParams(EffectLib.get(this.ID)), open: false }); })); return on; }
+};
+(() => {
+  const pm = UI.panel_moves; UI.panel_moves = function (body) {
+    pm.call(this, body); const list = body.querySelector('.mv-list'); if (!list) return; const ls = Moves.clips(), again = () => { if (Layout.mode === 'desktop' && UI.leftTool === 'moves') UI.renderLeft(); if (UI.tool === 'moves') UI.refreshPanel(); };
+    const tile = (id, icon, name, hint, on, go) => el('button', { class: 'mv-tile' + (on ? ' on' : ''), 'data-move': id, 'aria-pressed': String(!!on), disabled: ls.length ? null : 'disabled', onclick: () => { go(); Cuts.snd(on ? 'toggle' : 'pop'); Moves.done(ls, !on); again(); }, html: `<i>${ICON[icon]}</i><span><b>${name}</b><small>${hint}</small></span><em></em>` });
+    const g = list.querySelector('[data-move=ghost]'), a = tile('flash', 'flashCut', 'Flash cuts', 'In bright, out bright', ls.length && ls.every(l => FlashCut.on(l)), () => FlashCut.toggle(ls)), b = tile('teal', 'tealCoral', 'Teal & Coral', 'Bright edit colors', ls.length && ls.every(l => TealCoral.of(l)), () => TealCoral.toggle(ls)); if (g) { g.before(a); } else list.append(a); list.append(b);
+  };
+  window.FlashCut = FlashCut; window.TealCoral = TealCoral;
+})();
+</script>
+<script>// ===========================================================================
+// Space edit: the clips before the drop become framed cards that fly through
+// the stars, and from the drop on they fill the screen with flash cuts.
+// It only sets the scene. Title, name, words and cutouts stay yours to do.
+// Also here: which way a card flies, a card that grows into the full screen,
+// and a word in old letters on top of a clip.
+// ===========================================================================
+ICON.spaceEdit = svgIcon('<rect x="3" y="9" width="7" height="7"/><path d="M13 5h8v14h-8z"/><path d="M5 4v.01M9 5v.01M4 20v.01M9 20v.01"/>');
+ICON.oldWord = svgIcon('<path d="M6 5c4-2 7 2 11 0M8 5v13c0 1-1 2-2 2M15 6v12l3 1.500M8 12h7"/>');
+
+const SpaceEdit = {
+  FLY: [['Left', [-1, 0]], ['Right', [1, 0]], ['Up', [0, -1]], ['Down', [0, 1]], ['Up left', [-0.8, -1]], ['Up right', [0.8, -1]], ['Down left', [-0.8, 1]], ['Down right', [0.8, 1]]], ARROW: { Left: 180, Right: 0, Up: -90, Down: 90, 'Up left': -135, 'Up right': -45, 'Down left': 135, 'Down right': 45 },
+  clips() { const p = App.project, m = p && App.mainTrack(p); return m ? p.layers.filter(l => l.track === m.id && ['video', 'image', 'group'].includes(l.type)).sort((a, b) => a.start - b.start) : []; },
+  // side 'in': where the card comes from. side 'out': where it goes. d null = it just cuts.
+  fly(l, side, d) {
+    const f = Space.fxOf(l); if (!f) return; const fps = App.project.fps, fr = (t) => Math.round(t * fps) / fps, was = this.dirOf(l), a = side === 'in' ? d : was.in, b = side === 'out' ? d : was.out, tin = fr(Math.min(0.42, l.dur * 0.6)), tout = fr(Math.min(0.17, l.dur * 0.3)); l.keys = l.keys || {};
+    [['flyX', 0], ['flyY', 1]].forEach(([k, i]) => { const path = `fx.${f.uid}.${k}`, ks = []; delete l.keys[path]; f.params[k] = 0; if (a && a[i]) ks.push({ t: 0, v: a[i], e: 'bezier', bz: [0.08, 0.82, 0.22, 1] }, { t: tin, v: 0, e: 'linear' }); if (b && b[i]) ks.push({ t: Math.max(ks.length ? tin + 1 / fps : 0, fr(l.dur - tout)), v: 0, e: 'bezier', bz: [0.7, 0, 0.95, 0.5] }, { t: l.dur, v: b[i], e: 'linear' }); if (ks.length) l.keys[path] = ks; });
+  },
+  dirOf(l) { const f = Space.fxOf(l), g = (k, end) => { const ks = f && l.keys && l.keys[`fx.${f.uid}.${k}`]; if (!ks || !ks.length) return 0; const q = end ? ks[ks.length - 1] : ks[0]; return (end ? q.t > l.dur * 0.5 : q.t < l.dur * 0.25) ? q.v : 0; }, v = (e) => { const x = g('flyX', e), y = g('flyY', e); return x || y ? [x, y] : null; }; return { in: v(false), out: v(true) }; },
+  // The card swells until the next clip takes over the whole screen.
+  grow(l, on) {
+    const f = Space.fxOf(l); if (!f) return; const path = `fx.${f.uid}.size`, s = f.params.size; Moves.dropKeys(l, 'ghost'); if (l.keys) delete l.keys[path]; if (on) { const fps = App.project.fps, fr = (t) => Math.round(t * fps) / fps, a = fr(Math.max(0, l.dur - 0.45)), h = Hits.fxOf(l, true); l.keys = l.keys || {}; l.keys[path] = [{ t: a, v: s, e: 'easeIn' }, { t: fr(a + (l.dur - a) * 0.6), v: s * 1.2, e: 'easeIn' }, { t: l.dur, v: Math.min(1, s * 2) }]; l.keys[`fx.${h.uid}.ghost`] = [{ t: a, v: 0, e: 'linear' }, { t: l.dur, v: 2, e: 'linear' }]; } else if (l.moves && l.moves.ghost) Hits.write(l, 'ghost', 0, Moves.strength());
+  },
+  grows(l) { const f = Space.fxOf(l); return !!(f && l.keys && l.keys[`fx.${f.uid}.size`]); },
+  // Where the song gets loud: the biggest step up from the second before to the second after.
+  async findDrop() {
+    try { const b = await Sound.mix(App.project); if (!b) return null; const d = b.getChannelData(0), hop = Math.round(b.sampleRate * 0.1), e = []; for (let i = 0; i + hop <= d.length; i += hop) { let s = 0; for (let k = i; k < i + hop; k += 4) s += d[k] * d[k]; e.push(Math.sqrt(s / (hop / 4))); } const top = Math.max(...e); if (!(top > 0.002)) return null; let best = null, bv = 0.06; for (let i = 10; i < e.length - 10; i++) { let x = 0, y = 0; for (let k = 0; k < 10; k++) { x += e[i - 1 - k]; y += e[i + k]; } const u = i / e.length, v = (y - x) / 10 / top * (u > 0.12 && u < 0.85 ? 1 : 0.4); if (v > bv) { bv = v; best = i * 0.1; } } return best; } catch (x) { return null; }
+  },
+  make(drop, o = {}) {
+    const ls = this.clips(); if (ls.length < 2) return 0; let k = ls.findIndex(l => l.start >= drop - 0.02); if (k < 0) k = ls.length; k = clamp(k, 1, ls.length - 1); App._label = 'Space edit';
+    const T = [[-1, 0], [0.8, 1], [1, 0], [-0.8, -1], [-0.8, 1], [0.8, -1]]; let n = 0; App.change(() => {
+      ls.forEach((l, i) => { FlashCut.off(l); Space.off(l); delete l.transIn; if (o.color !== false && !TealCoral.of(l)) l.effects.unshift({ uid: uid('fx'), defId: TealCoral.ID, enabled: true, params: defaultParams(EffectLib.get(TealCoral.ID)), open: false }); if (i < k) { Space.put(l); const f = Space.fxOf(l); Object.assign(f.params, { size: 0.41, line: 0.9, glow: 0.5, stars: 1.15, drift: 0.7, flyX: 0, flyY: 0 }); } else FlashCut.put(l, true, i < ls.length - 1, 1); });
+      // Every second change is a hard cut. Too much flying gets tiring.
+      for (let i = 1; i < k; i += 2) { if (i + 1 >= k) break; const d = T[n++ % T.length]; this.fly(ls[i], 'out', d); this.fly(ls[i + 1], 'in', [-d[0], -d[1]]); } this.grow(ls[k - 1], true);
+    }); this.cut = ls[k].start; Runtime.clearCaches(); UI.refresh(); return k;
+  },
+  // A clip that leaves empty bars is made to fill the frame, looking at whatever moves. Clips he already sized are left alone.
+  async fill() {
+    const p = App.project, ls = this.clips().filter(l => { const m = l.type === 'group' ? null : Media.items.get(l.mediaId); if (!m || !m.w || l.szoom || Object.keys(l.keys || {}).some(k => k.startsWith('transform.')) || l.transform.rotation) return false; const s = l.transform.scale / 100; return Math.abs(Math.min(p.width / m.w, p.height / m.h) - s) < 0.012 && Math.max(p.width / m.w, p.height / m.h) > s * 1.02; }); if (!ls.length) return;
+    App._label = 'Space edit'; App.change(() => ls.forEach(l => { const m = Media.items.get(l.mediaId); l.transform.scale = Math.ceil(Math.max(p.width / m.w, p.height / m.h) * 1000) / 10; })); await Aim.put(ls);
+  },
+  async open() {
+    const ls = this.clips(); if (ls.length < 4) { toast('Put at least 4 clips on the timeline first. Flow is a fast way to do that.', 4500); return; } if (Player.playing) Player.pause(); UI.busy('Listening for the drop…'); let d = null; try { d = await this.findDrop(); } finally { UI.busy(null); } const cuts = ls.slice(1).map(l => l.start), near = (t) => cuts.reduce((a, b, i) => Math.abs(b - t) < Math.abs(cuts[a] - t) ? i : a, 0); let at = near(d ?? App.project.duration * 0.5), color = true;
+    const say = el('b', { class: 'se-at' }), see = () => { say.textContent = `${at + 1} ${at ? 'cards' : 'card'} in space, then ${ls.length - at - 1} full screen`; App.setTime(cuts[at]); }, r = el('input', { type: 'range', min: 0, max: cuts.length - 1, step: 1, value: at, 'aria-label': 'Where the song drops', oninput: (e) => { at = +e.target.value; see(); } }), hear = el('button', { class: 'chip', onclick: () => Cuts.playSpan(Math.max(0, cuts[at] - 1.5), Math.min(App.project.duration, cuts[at] + 1.2)) }, 'Hear it'), col = el('button', { class: 'chip on', 'aria-pressed': 'true', onclick: () => { color = !color; col.classList.toggle('on', color); col.setAttribute('aria-pressed', String(color)); } }, 'Teal & Coral');
+    UI.modal('Space edit', el('div', { class: 'se' }, el('p', { class: 'hint' }, 'Clips before the drop fly through space as cards. After it, they fill the screen with flashes.'), el('label', { class: 'se-drop' }, el('span', {}, 'The drop'), r), say, el('div', { class: 'chips' }, hear, col)), [['Cancel', () => UI.closeModal()], ['Make it', async () => { UI.closeModal(); Player.pause(); const d = App.undoStack.length; if (!this.make(cuts[at], { color })) return; UI.busy('Finding the action…'); try { await this.fill(); if (App.undoStack.length > d + 1) App.squash(d, 'Space edit'); } catch (e) { console.warn('space edit', e); } finally { UI.busy(null); } Cuts.snd('success'); this.after(); }, 'primary']], 'space-edit'); see();
+  },
+  after() {
+    const go = (fn) => () => { UI.closeModal(); setTimeout(fn, 60); }, T = [['glowTitle', 'Title', 'Glowing words at the start', () => { App.setTime(0); GlowTitle.open(); }], ['nameLine', 'Your name', 'A line writes it', () => NameLine.open()], ['scissor', 'Jump out at the drop', 'Cut someone out, they leap in', () => { const l = this.clips().find(x => Math.abs(x.start - this.cut) < 0.05); if (l) { App.sel = l.id; App.selIds = new Set([l.id]); App.setTime(l.start + Math.min(0.2, l.dur * 0.4)); UI.refresh(); } CutOut.open(l); }], ['oldWord', 'Old letters', 'A word over a clip', () => this.word()], ['bigSound', 'Bigger sound', 'Deep bass, sparkle, 3D', () => { const l = BigSound.song(); if (!l) { toast('Add a song first.'); return; } App._label = 'Bigger sound'; BigSound.set(l, 1, 1); App.setTime(Math.max(0, this.cut - 2)); toast('Bigger sound is on.'); Player.play(); }]];
+    UI.modal('Now it’s your turn', el('div', { class: 'fl-after' }, T.map(([ic, a, b, fn]) => el('button', { 'data-next': ic, onclick: go(fn) }, el('i', { html: ICON[ic] }), el('span', {}, el('b', {}, a), el('small', {}, b))))), [['Watch it', go(() => { App.setTime(0); Player.play(); }), 'primary']], 'flow-after');
+  },
+  // A word in old letters over the clip at the playhead, for as long as that clip lasts.
+  word() {
+    const l = this.clips().find(x => App.time >= x.start - 1e-3 && App.time < x.start + x.dur - 1e-3) || this.clips()[0]; if (!l) { toast('Add a clip first.'); return; } const inp = el('input', { type: 'text', class: 'cine-name', maxlength: 40, placeholder: 'Type a word', 'aria-label': 'Word' }), done = () => { const s = inp.value.trim(); if (!s) { toast('Type a word first.'); inp.focus(); return; } UI.closeModal(); this.addWord(s, l); }; inp.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') done(); }); Fonts.ensure('UnifrakturCook'); UI.modal('Old letters', el('div', {}, inp, el('p', { class: 'hint' }, 'It sits on the clip under the playhead.')), [['Cancel', () => UI.closeModal()], ['Add', done, 'primary']]); if (Layout.mode === 'desktop') inp.focus();
+  },
+  addWord(s, l) {
+    const p = App.project, f = Space.fxOf(l), wide = Math.min(p.width, p.height) * (f ? f.params.size : 1), n = App.baseLayer('text', s.slice(0, 24)), fps = p.fps, fr = (t) => Math.round(t * fps) / fps, d = this.dirOf(l), a = d.in ? Math.min(0.25, l.dur * 0.4) : 0, b = d.out ? Math.min(0.17, l.dur * 0.3) : 0, T = { ...TEXT_DEFAULTS, content: s, font: 'UnifrakturCook', weight: 700, size: 100, glowOn: true, glowColor: [0, 0, 0, 0.9], glowSize: 14, shadowOn: true, animIn: 'none' };
+    n.text = T; const m = drawTextCanvas({ ...T, glowOn: false, shadowOn: false }, 1, 5, 9, 0); T.size = Math.round(Math.min(wide * 0.36, 100 * wide * 0.74 / Math.max(1, m.w))); T.glowSize = Math.round(T.size * 0.15); n.start = fr(l.start + a); n.dur = fr(Math.max(2 / fps, l.dur - a - b)); n.transform.y = Math.round(p.height * 0.5 + (f ? wide * 0.12 : p.height * 0.16)); App._label = 'Old letters'; App.addLayer(n, { kind: 'text' });
+    // Over a full-screen clip it goes with the flash, so it blurs in and out as well.
+    if (!f && n.dur > 0.3) App.change(() => { const x = { uid: uid('fx'), defId: 'tf.blur', enabled: true, params: { ...defaultParams(EffectLib.get('tf.blur')), radius: 0 }, open: false }; n.effects.push(x); n.keys = n.keys || {}; n.keys[`fx.${x.uid}.radius`] = [{ t: 0, v: 40, e: 'easeOut' }, { t: fr(0.2), v: 0, e: 'linear' }, { t: fr(n.dur - 0.13), v: 0, e: 'easeIn' }, { t: n.dur, v: 30, e: 'linear' }]; }); Runtime.clearCaches(); UI.refresh(); return n;
+  }
+};
+(() => {
+  const pm = UI.panel_moves; UI.panel_moves = function (body) {
+    pm.call(this, body); const list = body.querySelector('.mv-list'); if (!list) return; const ls = Moves.clips(), l = ls.length === 1 ? ls[0] : null, again = () => { if (Layout.mode === 'desktop' && UI.leftTool === 'moves') UI.renderLeft(); if (UI.tool === 'moves') UI.refreshPanel(); };
+    if (l && Space.fxOf(l)) {
+      const d = SpaceEdit.dirOf(l), same = (a, b) => a && b ? Math.abs(a[0] - b[0]) < 0.05 && Math.abs(a[1] - b[1]) < 0.05 : !a && !b, row = (side, name) => el('div', { class: 'se-fly', 'data-side': side }, el('span', {}, name), el('div', {}, [['Cut', null], ...SpaceEdit.FLY].map(([n, v]) => el('button', { class: same(d[side], v) ? 'on' : '', title: n, 'aria-label': `${name}: ${n}`, 'data-dir': n, onclick: () => { App._label = 'Card move'; App.change(() => SpaceEdit.fly(l, side, v)); Moves.done(ls, true); again(); }, html: v ? `<svg viewBox="0 0 24 24" style="transform:rotate(${SpaceEdit.ARROW[n]}deg)"><path d="M4 12h15M13 6l6 6-6 6"/></svg>` : 'Cut' }))));
+      list.after(el('div', { class: 'se-card' }, row('in', 'Comes from'), row('out', 'Flies to'), el('button', { class: 'chip se-grow' + (SpaceEdit.grows(l) ? ' on' : ''), 'aria-pressed': String(SpaceEdit.grows(l)), onclick: () => { App._label = 'Card grows'; App.change(() => SpaceEdit.grow(l, !SpaceEdit.grows(l))); Moves.done(ls, true); again(); } }, 'Grows at the end')));
+    }
+    const song = body.querySelector('.mv-song'), b = el('button', { class: 'btn se-go', disabled: SpaceEdit.clips().length > 3 ? null : 'disabled', onclick: () => SpaceEdit.open(), html: `<i>${ICON.spaceEdit}</i>Space edit` }); if (song) song.after(b); else body.append(b);
+  };
+  window.SpaceEdit = SpaceEdit;
+})();
+</script>
+<script>// ===========================================================================
+// Bigger sound for songs: a deep octave under the bass, sparkle on top, and a
+// wide 3D feel. The bass stays in the middle, so it still hits on a phone.
+// ===========================================================================
+ICON.bigSound = svgIcon('<path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/>');
+const BigSound = {
+  on(l) { return !!(l && l.afx && (l.afx.big > 0 || l.afx.wide > 0)); },
+  async make(base, big, wide) {
+    const sr = base.sampleRate, n = base.length, L = base.getChannelData(0), R = base.numberOfChannels > 1 ? base.getChannelData(1) : L, rms = (a) => { let s = 0; for (let i = 0; i < n; i += 7) s += a[i] * a[i]; return Math.sqrt(s / Math.ceil(n / 7)); };
+    const run = async (chs, wire) => { const c = new OfflineAudioContext(chs, n, sr); wire(c); return c.startRendering(); }, buf = (c, arr) => { const b = c.createBuffer(arr.length, n, sr); arr.forEach((a, i) => b.copyToChannel(a, i)); const s = c.createBufferSource(); s.buffer = b; return s; }, bq = (c, type, f, g, q) => { const x = c.createBiquadFilter(); x.type = type; x.frequency.value = f; if (g != null) x.gain.value = g; if (q) x.Q.value = q; return x; }, line = (...ns) => { for (let i = 1; i < ns.length; i++) ns[i - 1].connect(ns[i]); return ns[ns.length - 1]; };
+    const mid = new Float32Array(n), side = new Float32Array(n); for (let i = 0; i < n; i++) { mid[i] = (L[i] + R[i]) * 0.5; side[i] = (L[i] - R[i]) * 0.5; }
+    // Half the speed of the bass wave is one octave lower: flip it every second time it crosses zero, then smooth it.
+    let sub = null; if (big > 0) { const lo = (await run(1, (c) => { const s = buf(c, [mid]); line(s, bq(c, 'highpass', 46), bq(c, 'lowpass', 120), bq(c, 'lowpass', 120), c.destination); s.start(); })).getChannelData(0), fl = new Float32Array(n); let sg = 1, was = false; for (let i = 0; i < n; i++) { const up = lo[i] > 0; if (up && !was) sg = -sg; was = up; fl[i] = Math.abs(lo[i]) * sg; } sub = (await run(1, (c) => { const s = buf(c, [fl]); line(s, bq(c, 'highpass', 26), bq(c, 'lowpass', 62), bq(c, 'lowpass', 62), c.destination); s.start(); })).getChannelData(0); const a = rms(lo), b = rms(sub); if (b > 1e-6) { const k = Math.min(6, a / b) * 0.75 * big; for (let i = 0; i < n; i++) sub[i] *= k; } else sub = null; }
+    const out = await run(2, (c) => {
+      const g = (v) => { const x = c.createGain(); x.gain.value = v; return x; }, both = g(1), mg = c.createChannelMerger(2), starts = [], M = buf(c, [mid]), S = buf(c, [side]); starts.push(M, S); mg.connect(both);
+      const m2 = line(M, bq(c, 'lowshelf', 105, 4.5 * big), bq(c, 'highshelf', 6500, 4 * big)); m2.connect(mg, 0, 0); m2.connect(mg, 0, 1);
+      if (sub) { const s = buf(c, [sub]); starts.push(s); s.connect(mg, 0, 0); s.connect(mg, 0, 1); }
+      if (big > 0) { const sh = c.createWaveShaper(), cv = new Float32Array(1025); for (let i = 0; i < 1025; i++) cv[i] = Math.tanh((i / 512 - 1) * 7); sh.curve = cv; const e = line(M, bq(c, 'highpass', 3200), sh, bq(c, 'highpass', 7500), g(0.07 * big)); e.connect(mg, 0, 0); e.connect(mg, 0, 1); }
+      const s2 = line(S, bq(c, 'highpass', wide > 0 ? 150 : 10), g(1 + 0.35 * wide)), neg = g(-1); s2.connect(mg, 0, 0); s2.connect(neg); neg.connect(mg, 0, 1);
+      if (wide > 0) {
+        // Reflections that differ between the ears, and highs that slowly walk around the head.
+        const len = Math.floor(sr * 0.16), ir = c.createBuffer(2, len, sr); for (let k = 0; k < 2; k++) { const d = ir.getChannelData(k); for (let i = Math.floor(sr * 0.011); i < len; i++) d[i] = (hash01(i, 71 + k) * 2 - 1) * Math.exp(-i / sr / 0.034); } const cv = c.createConvolver(); cv.buffer = ir; line(M, bq(c, 'highpass', 320), cv, g(0.17 * wide), both);
+        const pan = c.createStereoPanner(), lfo = c.createOscillator(), dep = g(0.85); lfo.frequency.value = 1 / 9; lfo.connect(dep); dep.connect(pan.pan); lfo.start(); line(M, bq(c, 'highpass', 1600), g(0.34 * wide), pan, both);
+      }
+      both.connect(c.destination); starts.forEach(s => s.start());
+    });
+    // As loud as before, plus a little, and never past the limit: peaks are eased down a few milliseconds ahead.
+    const a = out.getChannelData(0), b = out.getChannelData(1), want = Math.max(rms(L), rms(R)) * (1 + 0.12 * big), k = want / Math.max(1e-6, Math.max(rms(a), rms(b))), W = Math.max(8, Math.round(sr * 0.003)), top = 0.93, blocks = Math.ceil(n / W) + 2, need = new Float32Array(blocks).fill(1); for (let i = 0; i < n; i++) { const p = Math.max(Math.abs(a[i]), Math.abs(b[i])) * k; if (p > top) { const j = (i / W) | 0; need[j] = Math.min(need[j], top / p); } }
+    const hold = need.map((v, i) => Math.min(v, need[Math.max(0, i - 1)], need[Math.min(blocks - 1, i + 1)])), rel = Math.exp(-W / sr / 0.07); let cur = 1; for (let i = 0; i < blocks; i++) { cur = Math.min(hold[i], 1 - (1 - cur) * rel); hold[i] = cur; } for (let i = 0; i < n; i++) { const j = (i / W) | 0, f = i / W - j, q = (Math.min(hold[j], j ? hold[j] : 1) * (1 - f) + hold[j + 1] * f) * k; a[i] = clamp(a[i] * q, -0.98, 0.98); b[i] = clamp(b[i] * q, -0.98, 0.98); } return out;
+  },
+  set(l, big, wide) { App.change(() => { l.afx = { low: 0, mid: 0, high: 0, comp: false, reverb: 0, ...(l.afx || {}), big, wide }; }, 'big' + l.id); UI.refresh(); },
+  song() { const p = App.project; return p.layers.filter(l => l.type === 'audio' && !l.sfx).sort((a, b) => b.dur - a.dur)[0] || null; }
+};
+(() => {
+  const proc = Sound.processed; Sound.processed = async function (m, l) {
+    const base = await proc.call(this, m, l); if (!base || !BigSound.on(l)) return base; const a = l.afx, key = m.id + '|big|' + (l.voice || '') + (l.denoise ? 1 : 0) + JSON.stringify(a); if (this.cache.has(key)) return this.cache.get(key); const job = BigSound.make(base, clamp(+a.big || 0, 0, 1.5), clamp(+a.wide || 0, 0, 1.5)).catch(e => { console.warn('bigger sound', e); this.cache.delete(key); return base; }); this.cache.set(key, job); return job;
+  };
+  const ps = UI.panel_sound; UI.panel_sound = function (body, l) {
+    ps.call(this, body, l); const m = Media.items.get(l.mediaId); if (!m || !m.audio) return; const on = BigSound.on(l), a = l.afx || {}, sl = (k, label) => el('label', { class: 'cutp-len' }, el('span', {}, label), el('input', { type: 'range', min: 0, max: 1.5, step: 0.05, value: a[k] || 0, 'aria-label': label, onchange: (e) => { App._label = 'Bigger sound'; BigSound.set(l, k === 'big' ? +e.target.value : a.big || 0, k === 'wide' ? +e.target.value : a.wide || 0); } }));
+    body.prepend(el('div', { class: 'bs' }, el('button', { class: 'btn bs-on' + (on ? ' primary' : ''), 'aria-pressed': String(on), onclick: () => { App._label = 'Bigger sound'; BigSound.set(l, on ? 0 : 1, on ? 0 : 1); if (!on) toast('Bigger sound is on. Give it a moment, then play.'); if (UI.tool === 'sound') UI.refreshPanel(); else UI.refresh(); }, html: `<i>${ICON.bigSound}</i>Bigger sound` }), on ? sl('big', 'Bass and sparkle') : null, on ? sl('wide', '3D') : null));
+  };
+  window.BigSound = BigSound;
+})();
+</script>
+<script>// ===========================================================================
+// Cut out by hand: draw loosely around someone, and the edge snaps to them.
+// Works on anything (people, drawings, cars), with no connection, because it
+// runs the picture itself (see 15-cutmath.js). The result is a photo of its
+// own that pops out in front of the clip, or a moving copy (25-cutmove.js).
+// Loop, brush strokes and settings stay with the cutout, so it can be opened
+// again: layer.cut { m: media, t: moment in it, loop, strokes, ... } with every
+// place as a share of the picture (0 to 1).
+// ===========================================================================
+ICON.scissor = svgIcon('<circle cx="6" cy="6.500" r="2.700"/><circle cx="6" cy="17.500" r="2.700"/><path d="M8.300 8L20 17.500M8.300 16L20 6.500"/>');
 
 const CutOut = {
-  SMALL: 340, worker: null, jobs: new Map(), n: 0,
-  run(px, w, h, hint) {
+  SMALL: 340, worker: null, jobs: new Map(), n: 0, math: null,
+  // Hands one job to the worker (or does it here, where workers are not allowed). Big pictures are handed over, not copied.
+  ask(q, move = []) {
     return new Promise((ok, no) => {
-      const here = () => setTimeout(() => { try { ok(CutMaker()(px, w, h, hint)); } catch (e) { no(e); } }, 20);
+      const here = () => setTimeout(() => { try { this.math = this.math || CutMaker(); ok(this.math.job(q)); } catch (e) { no(e); } }, 20);
       try {
-        if (this.worker === null) { this.worker = new Worker(URL.createObjectURL(new Blob([`const C=(${CutMaker.toString()})();onmessage=e=>{const d=e.data;try{postMessage({n:d.n,r:C(d.px,d.w,d.h,d.hint)})}catch(x){postMessage({n:d.n,e:String(x)})}}`], { type: 'text/javascript' }))); this.worker.onmessage = (e) => { const j = this.jobs.get(e.data.n); this.jobs.delete(e.data.n); if (j) e.data.r ? j.ok(e.data.r) : j.no(new Error(e.data.e)); }; this.worker.onerror = () => { this.worker = false; for (const j of this.jobs.values()) j.here(); this.jobs.clear(); }; }
-        if (!this.worker) return here(); const n = ++this.n; this.jobs.set(n, { ok, no, here }); this.worker.postMessage({ n, px, w, h, hint });
+        if (this.worker === null) { this.worker = new Worker(URL.createObjectURL(new Blob([`const C=(${CutMaker.toString()})();onmessage=e=>{const d=e.data;try{const r=C.job(d.q);postMessage({n:d.n,r},[...new Set([r.al,r.px,r.a].filter(Boolean).map(x=>x.buffer))])}catch(x){postMessage({n:d.n,e:String(x)})}}`], { type: 'text/javascript' }))); this.worker.onmessage = (e) => { const j = this.jobs.get(e.data.n); this.jobs.delete(e.data.n); if (j) e.data.r ? j.ok(e.data.r) : j.no(new Error(e.data.e)); }; this.worker.onerror = () => { this.worker = false; for (const j of this.jobs.values()) j.no(new Error('worker stopped')); this.jobs.clear(); }; }
+        if (!this.worker) return here(); const n = ++this.n; this.jobs.set(n, { ok, no }); this.worker.postMessage({ n, q }, move);
       } catch (e) { this.worker = false; here(); }
     });
   },
-  clip() { const l = App.layer(), vis = (x) => x && (x.type === 'video' || x.type === 'image') && !x.hidden, T = App.time; if (vis(l) && T >= l.start - 1e-6 && T < l.start + l.dur) return l; return App.project.layers.filter(x => vis(x) && T >= x.start - 1e-6 && T < x.start + x.dur).sort((a, b) => (App.track(b.track)?.kind === 'main') - (App.track(a.track)?.kind === 'main'))[0] || null; },
-  // The picture of the clip at the playhead, at its own size (up to 1600 pixels).
-  async still(l) {
-    const m = Media.items.get(l.mediaId), k = Math.min(1, 1600 / Math.max(m.w, m.h)), c = document.createElement('canvas'); c.width = Math.round(m.w * k); c.height = Math.round(m.h * k); const g = c.getContext('2d', { willReadFrequently: true });
-    if (m.type === 'image') { g.drawImage(m.image, 0, 0, c.width, c.height); return { c, k, m }; } const t = clamp(srcTimeFor(l, clamp(App.time - l.start, 0, l.dur)), 0, Math.max(0, m.duration - 0.05)); let f = null; try { f = typeof FrameSource !== 'undefined' ? await FrameSource.frameAt(m, t) : null; } catch (e) { }
-    if (f) { try { g.drawImage(f, 0, 0, c.width, c.height); } finally { f.close(); } } else { const v = await Cuts.reader(m); await withTimeout(seekVideo(v, t), 2500); g.drawImage(v, 0, 0, c.width, c.height); } return { c, k, m };
+  clip() { const l = App.layer(), vis = (x) => x && (x.type === 'video' || x.type === 'image') && !x.hidden, T = App.time; if (vis(l) && T >= l.start - 1e-6 && T < l.start + l.dur) return l; return App.project.layers.filter(x => vis(x) && !x.cutout && T >= x.start - 1e-6 && T < x.start + x.dur).sort((a, b) => (App.track(b.track)?.kind === 'main') - (App.track(a.track)?.kind === 'main'))[0] || null; },
+  // One picture of a photo or video, at its own size (up to `most` pixels).
+  async grab(m, t, most = 1600, c = document.createElement('canvas')) {
+    const k = Math.min(1, most / Math.max(m.w, m.h)); c.width = Math.round(m.w * k); c.height = Math.round(m.h * k); const g = c.getContext('2d', { willReadFrequently: true }); g.imageSmoothingQuality = 'high';
+    if (m.type === 'image') { g.drawImage(m.image, 0, 0, c.width, c.height); return { c, k, m }; } t = clamp(t, 0, Math.max(0, m.duration - 0.05)); let f = null; try { f = typeof FrameSource !== 'undefined' ? await FrameSource.frameAt(m, t) : null; } catch (e) { }
+    // Phone clips are stored sideways, with a note to turn them.
+    if (f) { try { const st = FrameSource.map.get(m.id), rot = (st && st.rot) || 0, side = Math.abs(Math.sin(rot)) > 0.5, a = side ? c.height : c.width, b = side ? c.width : c.height; g.save(); g.translate(c.width / 2, c.height / 2); g.rotate(rot); g.drawImage(f, -a / 2, -b / 2, a, b); g.restore(); } finally { f.close(); } } else { const v = await Cuts.reader(m); await withTimeout(seekVideo(v, t), 2500); g.drawImage(v, 0, 0, c.width, c.height); } return { c, k, m };
   },
-  // Turns the small answer into a soft, full-size edge that follows the picture (a guided filter).
-  soften(rgba, W, H, small, w, h) {
-    const n = W * H, I = new Float32Array(n), p = new Float32Array(n); for (let i = 0; i < n; i++) I[i] = (rgba[i * 4] * 0.3 + rgba[i * 4 + 1] * 0.59 + rgba[i * 4 + 2] * 0.11) / 255;
-    for (let y = 0; y < H; y++) { const fy = clamp((y + 0.5) * h / H - 0.5, 0, h - 1), y0 = fy | 0, y1 = Math.min(h - 1, y0 + 1), b = fy - y0; for (let x = 0; x < W; x++) { const fx_ = clamp((x + 0.5) * w / W - 0.5, 0, w - 1), x0 = fx_ | 0, x1 = Math.min(w - 1, x0 + 1), a = fx_ - x0; p[y * W + x] = (small[y0 * w + x0] * (1 - a) + small[y0 * w + x1] * a) * (1 - b) + (small[y1 * w + x0] * (1 - a) + small[y1 * w + x1] * a) * b; } }
-    const r = Math.max(2, Math.round(W / w * 1.3)), box = (s) => { const t = new Float32Array(n), o = new Float32Array(n), d = 2 * r + 1; for (let y = 0; y < H; y++) { let v = 0; const b = y * W; for (let x = -r; x <= r; x++) v += s[b + clamp(x, 0, W - 1)]; for (let x = 0; x < W; x++) { t[b + x] = v / d; v += s[b + Math.min(W - 1, x + r + 1)] - s[b + Math.max(0, x - r)]; } } for (let x = 0; x < W; x++) { let v = 0; for (let y = -r; y <= r; y++) v += t[clamp(y, 0, H - 1) * W + x]; for (let y = 0; y < H; y++) { o[y * W + x] = v / d; v += t[Math.min(H - 1, y + r + 1) * W + x] - t[Math.max(0, y - r) * W + x]; } } return o; };
-    const mul = (a, b) => { const o = new Float32Array(n); for (let i = 0; i < n; i++) o[i] = a[i] * b[i]; return o; }, mI = box(I), mp = box(p), cIp = box(mul(I, p)), cII = box(mul(I, I)), a = new Float32Array(n), b = new Float32Array(n); for (let i = 0; i < n; i++) { a[i] = (cIp[i] - mI[i] * mp[i]) / (cII[i] - mI[i] * mI[i] + 0.0006); b[i] = mp[i] - a[i] * mI[i]; } const A = box(a), Bb = box(b), out = new Uint8ClampedArray(n); for (let i = 0; i < n; i++) { const v = p[i] < 0.002 ? 0 : p[i] > 0.998 ? 1 : clamp((A[i] * I[i] + Bb[i] - 0.56) * 2.6 + 0.5, 0, 1); out[i] = v * 255; } return out;
-  },
+  moment(l) { return l.type === 'video' ? srcTimeFor(l, clamp(App.time - l.start, 0, l.dur)) : 0; },
+  // The picture of the clip at the playhead.
+  still(l) { return this.grab(Media.items.get(l.mediaId), this.moment(l)); },
+  canMove(l) { return !!l && l.type === 'video' && !(l.video && l.video.freeze != null); },
 
+  // ---- the window ------------------------------------------------------------------------------------------
   async open(layer) {
-    const l = layer || this.clip(); if (!l) { toast('Move the playhead over a video or photo first.'); return; } if (Player.playing) Player.pause(); if (Layout.mode === 'mobile' && UI.sheetOpen) UI.closeSheet(true); let s; UI.busy('Getting the picture…'); try { s = await this.still(l); } catch (e) { console.warn('cut out', e); toast('That picture couldn’t be read.'); return; } finally { UI.busy(null); }
-    const { c: pic, m } = s, W = pic.width, H = pic.height, k = Math.min(1, this.SMALL / Math.max(W, H)), w = Math.max(8, Math.round(W * k)), h = Math.max(8, Math.round(H * k)), tiny = document.createElement('canvas'); tiny.width = w; tiny.height = h; const tg = tiny.getContext('2d', { willReadFrequently: true }); tg.imageSmoothingQuality = 'high'; tg.drawImage(pic, 0, 0, w, h); const px = tg.getImageData(0, 0, w, h).data;
-    const st = { loop: null, strokes: [], mode: 'loop', small: null, mask: null, busy: 0 }, cv = el('canvas', { class: 'co-cv', width: W, height: H }), g = cv.getContext('2d'), say = el('p', { class: 'co-say' }), wrap = el('div', { class: 'co-stage' }, cv); wrap.style.setProperty('--ar', W / H); let cur = null, pid = null, dash = 0;
-    const maskPic = document.createElement('canvas'); maskPic.width = W; maskPic.height = H;
+    const l = layer || this.clip(); if (!l) { toast('Move the playhead over a video or photo first.'); return; } const old = l.cut && l.cutout ? l : null; if (Player.playing) Player.pause(); Cuts.stopPlay(); if (Layout.mode === 'mobile' && UI.sheetOpen) UI.closeSheet(true); let s; const src = old ? Media.items.get(old.cut.m) : Media.items.get(l.mediaId), at = old ? old.cut.t : this.moment(l); if (!src) { toast('The clip this was cut from is gone.'); return; }
+    UI.busy('Getting the picture…'); try { s = await this.grab(src, at); } catch (e) { console.warn('cut out', e); toast('That picture couldn’t be read.'); return; } finally { UI.busy(null); }
+    const { c: pic, m } = s, W = pic.width, H = pic.height, k = Math.min(1, this.SMALL / Math.max(W, H)), w = Math.max(8, Math.round(W * k)), h = Math.max(8, Math.round(H * k)), full = pic.getContext('2d').getImageData(0, 0, W, H).data, mouse = Layout.mode !== 'mobile';
+    const st = { loop: null, strokes: [], mode: 'loop', small: null, raw: null, px: null, mask: null, busy: 0, soft: 0, size: 0, look: 'none', color: '#ffffff', fade: false, on: Cuts.load('coOn', 'dim'), brush: Cuts.load('coBrush', 1), tab: 'fix', back: [], fwd: [], cutSides: null }; if (old) Object.assign(st, { loop: old.cut.loop.map(([x, y]) => [x * W, y * H]), strokes: old.cut.strokes.map(z => ({ add: z.add, r: z.r * W, p: z.p.map(([x, y]) => [x * W, y * H]) })), soft: old.cut.soft || 0, size: old.cut.size || 0, fade: !!old.cut.fade, look: this.lookOf(old).look, color: this.lookOf(old).color });
+    const cv = el('canvas', { class: 'co-cv', width: W, height: H, 'aria-label': 'The picture' }), g = cv.getContext('2d'), say = el('p', { class: 'co-say', 'aria-live': 'polite' }), ring = el('i', { class: 'co-ring' }), whole = el('button', { class: 'chip co-whole', hidden: true, onclick: () => look(1, 0, 0) }, 'Whole picture'), wrap = el('div', { class: 'co-stage' }, cv, ring, whole); wrap.style.setProperty('--ar', W / H); let cur = null, pid = null;
+    const maskPic = document.createElement('canvas'), shape = document.createElement('canvas'), soft = document.createElement('canvas'); maskPic.width = shape.width = W; maskPic.height = shape.height = H; soft.width = Math.max(2, Math.round(24 * W / Math.max(W, H))); soft.height = Math.max(2, Math.round(24 * H / Math.max(W, H))); soft.getContext('2d').drawImage(pic, 0, 0, soft.width, soft.height);
     const draw = () => {
-      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.drawImage(pic, 0, 0); const lw = Math.max(W, H) / 260;
-      if (st.mask) { g.fillStyle = 'rgba(6,6,10,.74)'; g.fillRect(0, 0, W, H); g.drawImage(maskPic, 0, 0); } else if (cur && st.mode === 'loop' || st.loop) { g.fillStyle = 'rgba(6,6,10,.35)'; g.fillRect(0, 0, W, H); }
+      g.globalAlpha = 1; g.globalCompositeOperation = 'source-over'; g.imageSmoothingQuality = 'high'; const lw = Math.max(W, H) / 260;
+      if (st.mask && st.on !== 'dim') { if (st.on === 'blur') g.drawImage(soft, 0, 0, W, H); else { g.fillStyle = st.on === 'white' ? '#fff' : '#000'; g.fillRect(0, 0, W, H); } } else { g.drawImage(pic, 0, 0); if (st.mask || cur && st.mode === 'loop' || st.loop) { g.fillStyle = st.mask ? 'rgba(6,6,10,.74)' : 'rgba(6,6,10,.35)'; g.fillRect(0, 0, W, H); } }
+      if (st.mask) { if (st.look === 'none' && st.on === 'dim') { const e = Math.max(1, lw * 0.55); for (let i = 0; i < 8; i++) g.drawImage(shape, Math.cos(i * 0.7854) * e, Math.sin(i * 0.7854) * e); } if (st.look !== 'none') { const r = Math.max(W, H) * (st.look === 'outline' ? 0.0055 : 0.004); g.save(); if (st.look === 'glow') { g.shadowColor = st.color; g.shadowBlur = r * 6; g.drawImage(shape, 0, 0); g.shadowBlur = r * 12; g.drawImage(shape, 0, 0); } else for (let i = 0; i < 16; i++) g.drawImage(shape, Math.cos(i * 0.3927) * r, Math.sin(i * 0.3927) * r); g.restore(); } g.drawImage(maskPic, 0, 0); }
       const path = (p, close) => { g.beginPath(); p.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (close) g.closePath(); }; g.lineJoin = g.lineCap = 'round';
       if (cur && st.mode === 'loop' || st.loop && !st.mask) { path(cur && st.mode === 'loop' ? cur.p : st.loop, !cur); g.strokeStyle = '#000a'; g.lineWidth = lw * 2.4; g.stroke(); g.strokeStyle = '#fff'; g.lineWidth = lw * 1.2; g.stroke(); }
-      else if (cur) { path(cur.p); g.strokeStyle = st.mode === 'add' ? 'rgba(60,220,140,.7)' : 'rgba(255,70,80,.7)'; g.lineWidth = cur.r * 2; g.stroke(); }
+      else if (cur) { path(cur.p); if (cur.p.length < 2) g.lineTo(cur.p[0][0] + 0.1, cur.p[0][1]); g.strokeStyle = st.mode === 'add' ? 'rgba(60,220,140,.7)' : 'rgba(255,70,80,.7)'; g.lineWidth = cur.r * 2; g.stroke(); }
     };
+    // What the loop and the strokes say about every pixel of the small copy (the numbers are explained at cut() in 15-cutmath.js).
     const hint = () => {
       const c = document.createElement('canvas'); c.width = w; c.height = h; const q = c.getContext('2d', { willReadFrequently: true }), out = new Uint8Array(w * h), fill = (fn) => { q.clearRect(0, 0, w, h); q.fillStyle = q.strokeStyle = '#fff'; q.lineJoin = q.lineCap = 'round'; fn(); return q.getImageData(0, 0, w, h).data; };
       const poly = () => { q.beginPath(); st.loop.forEach(([x, y], i) => i ? q.lineTo(x * k, y * k) : q.moveTo(x * k, y * k)); q.closePath(); }, d = fill(() => { poly(); q.fill(); }); let x0 = w, y0 = h, x1 = 0, y1 = 0; for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 127) { out[i] = 3; const x = i % w, y = (i / w) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
-      // Only the surroundings close by say what the background looks like (4 = far away: out, but not looked at).
-      const mx = Math.max(12, (x1 - x0) * 0.35), my = Math.max(12, (y1 - y0) * 0.35); for (let i = 0; i < w * h; i++) if (!out[i]) { const x = i % w, y = (i / w) | 0; if (x < x0 - mx || x > x1 + mx || y < y0 - my || y > y1 + my) out[i] = 4; }
+      // Only the surroundings close by say what the background looks like. Right outside the loop, hair may still go on.
+      const mx = Math.max(12, (x1 - x0) * 0.35), my = Math.max(12, (y1 - y0) * 0.35), near = fill(() => { poly(); q.lineWidth = Math.max(6, Math.max(x1 - x0, y1 - y0) * 0.24); q.stroke(); }); for (let i = 0; i < w * h; i++) if (!out[i]) { const x = i % w, y = (i / w) | 0; if (near[i * 4 + 3] > 127) out[i] = 6; else if (x < x0 - mx || x > x1 + mx || y < y0 - my || y > y1 + my) out[i] = 4; }
       // The loop itself runs outside of them, except where it follows the edge of the picture.
       const e = fill(() => { poly(); q.lineWidth = Math.max(2, Math.max(w, h) * 0.012); q.stroke(); }); for (let i = 0; i < w * h; i++) if (e[i * 4 + 3] > 127 && out[i] === 3) { const x = i % w, y = (i / w) | 0; if (x > 3 && y > 3 && x < w - 4 && y < h - 4) out[i] = 2; }
-      for (const s of st.strokes) { const z = fill(() => { q.lineWidth = Math.max(2, s.r * 2 * k); q.beginPath(); s.p.forEach(([x, y], i) => i ? q.lineTo(x * k, y * k) : q.moveTo(x * k, y * k)); if (s.p.length < 2) q.lineTo(s.p[0][0] * k + 0.1, s.p[0][1] * k); q.stroke(); }); for (let i = 0; i < w * h; i++) if (z[i * 4 + 3] > 127) out[i] = s.add ? 1 : 0; } return out;
+      for (const s of st.strokes) { const z = fill(() => { q.lineWidth = Math.max(2, s.r * 2 * k); q.beginPath(); s.p.forEach(([x, y], i) => i ? q.lineTo(x * k, y * k) : q.moveTo(x * k, y * k)); if (s.p.length < 2) q.lineTo(s.p[0][0] * k + 0.1, s.p[0][1] * k); q.stroke(); }); for (let i = 0; i < w * h; i++) if (z[i * 4 + 3] > 127) out[i] = s.add ? 5 : 8; } return out;
     };
+    // Where the picture itself ends in the middle of them: a flat edge once the cutout moves. At the bottom that only shows when the clip ends above the bottom of the screen.
+    const lift = (() => { if (old) return !!(old.cut.low); const p = App.project, tr = worldTransform(l, clamp(App.time - l.start, 0, l.dur), p.layers); return tr.y + m.h / 2 * (tr.scale ?? 100) / 100 < p.height - 3; })();
+    const flat = (al) => { const run = (n, f) => { let c = 0; for (let i = 0; i < n; i++) if (al[f(i)] > 140) c++; return c; }, o = { t: run(W, i => W * 2 + i) > W * 0.03, l: run(H, i => i * W + 2) > H * 0.05, r: run(H, i => i * W + W - 3) > H * 0.05, b: lift && run(W, i => (H - 3) * W + i) > W * 0.03 }; return o.t || o.l || o.r || o.b ? o : null; };
+    const show = () => { const im = new ImageData(new Uint8ClampedArray(st.px), W, H); for (let i = 0; i < st.mask.length; i++) im.data[i * 4 + 3] = st.mask[i]; maskPic.getContext('2d').putImageData(im, 0, 0); tint(); draw(); }, tint = () => { const q = shape.getContext('2d'); q.globalCompositeOperation = 'source-over'; q.clearRect(0, 0, W, H); q.drawImage(maskPic, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = st.color; q.fillRect(0, 0, W, H); };
+    let edging = false, again2 = false; const edge = async () => { if (!st.raw) return; if (edging) { again2 = true; return; } edging = true; const raw = st.raw; try { const r = await this.ask({ op: 'trim', al: raw, W, H, soft: st.soft, size: st.size, fade: st.fade && st.cutSides }); if (raw === st.raw) { st.mask = r.al; show(); } } catch (e) { console.warn('cut out', e); } edging = false; if (again2) { again2 = false; await edge(); } };
     const find = async () => {
-      const my = ++st.busy; say.textContent = 'Finding the edge…'; wrap.classList.add('wait'); let r = null; const hn = hint(); try { r = await this.run(px.slice(), w, h, hn); } catch (e) { console.warn('cut out', e); } if (my !== st.busy || !cv.isConnected) return;
-      let sum = 0, loop = 0; if (r) for (let i = 0; i < r.length; i++) { sum += r[i]; loop += hn[i] & 1 || hn[i] === 2 ? 1 : 0; } if (!r || sum < Math.max(20, loop * 0.04)) { r = new Uint8Array(w * h); for (let i = 0; i < r.length; i++) r[i] = hn[i] === 1 || hn[i] === 3 ? 1 : 0; }
-      st.small = r; const a = this.soften(pic.getContext('2d').getImageData(0, 0, W, H).data, W, H, r, w, h), mg = maskPic.getContext('2d'), im = pic.getContext('2d').getImageData(0, 0, W, H); for (let i = 0; i < a.length; i++) im.data[i * 4 + 3] = a[i]; mg.putImageData(im, 0, 0); st.mask = a; wrap.classList.remove('wait'); mode(st.mode === 'loop' ? 'add' : st.mode); draw(); if (window.TFFx) TFFx.haptic('light');
+      const my = ++st.busy; say.textContent = 'Finding the edge…'; wrap.classList.add('wait'); let r = null; const px = new Uint8ClampedArray(full); try { r = await this.ask({ op: 'find', px, W, H, w, h, hint: hint() }, this.worker === false ? [] : [px.buffer]); } catch (e) { console.warn('cut out', e); } if (my !== st.busy || !cv.isConnected) return; wrap.classList.remove('wait'); if (!r) { say.textContent = 'That didn’t work. Try again.'; return; }
+      st.small = r.small; st.raw = r.al; st.px = r.px; st.cutSides = flat(r.al); st.mask = r.al; if (st.soft || st.size || st.fade && st.cutSides) st.mask = (await this.ask({ op: 'trim', al: r.al, W, H, soft: st.soft, size: st.size, fade: st.fade && st.cutSides })).al; if (my !== st.busy || !cv.isConnected) return; mode(st.mode === 'loop' ? 'add' : st.mode); show(); if (window.TFFx) TFFx.haptic('light');
     };
-    const pt = (e) => { const r = cv.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width, 0, 1) * W, clamp((e.clientY - r.top) / r.height, 0, 1) * H]; };
-    cv.addEventListener('pointerdown', (e) => { if (pid != null || st.mask && st.mode === 'loop') return; e.preventDefault(); pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (x) { } const r = cv.getBoundingClientRect(); cur = { p: [pt(e)], r: (e.pointerType === 'mouse' ? 9 : 13) * W / r.width, add: st.mode === 'add' }; if (st.mode === 'loop') st.loop = null; draw(); });
-    cv.addEventListener('pointermove', (e) => { if (e.pointerId !== pid || !cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [], q = evs.length ? evs : [e]; for (const x of q) { const a = pt(x), b = cur.p[cur.p.length - 1]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > W / 400) cur.p.push(a); } draw(); });
-    const up = (e) => { if (e.pointerId !== pid) return; pid = null; const c = cur; cur = null; if (!c) return; if (st.mode === 'loop') { let area = 0; c.p.forEach(([x, y], i) => { const [a, b] = c.p[(i + 1) % c.p.length]; area += x * b - a * y; }); if (c.p.length < 6 || Math.abs(area / 2) < W * H * 0.002) { say.textContent = 'Draw all the way around them, like a loop.'; draw(); return; } st.loop = c.p; } else st.strokes.push(c); draw(); find(); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-    const tools = [['add', 'Add'], ['cut', 'Take away']].map(([v, n]) => el('button', { class: 'chip', 'data-co': v, onclick: () => mode(v) }, n)), undo = el('button', { class: 'chip', onclick: () => { if (st.strokes.length) { st.strokes.pop(); find(); } else again(); } }, 'Undo'), blur = { checked: Cuts.load('coBlur', true) }, blurB = el('button', { class: 'chip co-blur' + (blur.checked ? ' on' : ''), 'aria-pressed': String(blur.checked), onclick: () => { blur.checked = !blur.checked; Cuts.store('coBlur', blur.checked); blurB.classList.toggle('on', blur.checked); blurB.setAttribute('aria-pressed', String(blur.checked)); } }, 'Blur what’s behind'), prev = Cuts.before(l), early = Math.abs(App.time - l.start) < 0.5 && prev;
-    const how = [['pop', 'Pop out here'], ...(prev ? [['early', 'Jump in before the cut']] : []), ['still', 'Just add it']]; let way = early ? 'early' : 'pop'; const ways = el('div', { class: 'chips co-ways' }), drawWays = () => { ways.innerHTML = ''; ways.append(...how.map(([v, n]) => el('button', { class: 'chip' + (way === v ? ' on' : ''), 'data-way': v, onclick: () => { way = v; drawWays(); } }, n))); }; drawWays();
-    const fix = el('div', { class: 'chips co-fix' }, tools, undo), last = el('div', { class: 'co-last' }, ways, blurB), mode = (v) => { st.mode = v; for (const b of tools) b.classList.toggle('on', b.dataset.co === v); fix.hidden = last.hidden = !st.loop; say.textContent = v === 'loop' ? 'Draw a loop around them. It doesn’t have to be neat.' : v === 'add' ? 'Missing a bit? Paint over it.' : 'Too much? Paint over what should go.'; const go = $('#modal .btn.primary'); if (go) go.disabled = !st.mask; }, again = () => { st.loop = st.mask = st.small = null; st.strokes = []; st.busy++; wrap.classList.remove('wait'); mode('loop'); draw(); };
-    const done = async () => { if (!st.mask) return; const o = { blur: blur.checked, way }; UI.closeModal(); try { await this.place(l, m, pic, st.mask, s.k, o); } catch (e) { console.warn('cut out', e); toast('The cutout couldn’t be saved: ' + errText(e), 5000); } };
-    UI.modal('Cut out', el('div', { class: 'co' }, wrap, say, fix, last), [['Start over', () => again()], ['Cancel', () => UI.closeModal()], ['Use it', done, 'primary']], 'cutoutwin'); mode('loop'); draw(); this.now = { st, find, cv, done, W, H };
+
+    // ---- zoom and move: two fingers, or the wheel and the right button
+    let z = 1, ox = 0, oy = 0; const base = () => { const r = wrap.getBoundingClientRect(); return { w: r.width, h: r.height, cw: cv.offsetWidth, ch: cv.offsetHeight, l: r.left, t: r.top }; }, look = (nz, x, y) => { const b = base(); z = clamp(nz, 1, 8); const mx = Math.max(0, (b.cw * z - b.w) / 2, b.cw * (z - 1) / 2), my = Math.max(0, (b.ch * z - b.h) / 2, b.ch * (z - 1) / 2); ox = z === 1 ? 0 : clamp(x, -mx, mx); oy = z === 1 ? 0 : clamp(y, -my, my); cv.style.transform = z === 1 ? '' : `translate(${ox}px, ${oy}px) scale(${z})`; whole.hidden = z < 1.05; };
+    const zoomAt = (nz, X, Y) => { nz = clamp(nz, 1, 8); const b = base(), cx = X - b.l - b.w / 2, cy = Y - b.t - b.h / 2, f = nz / z; look(nz, cx - (cx - ox) * f, cy - (cy - oy) * f); }; wrap.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(z * Math.exp(-clamp(e.deltaY, -120, 120) * (e.ctrlKey ? 0.012 : 0.0035)), e.clientX, e.clientY); }, { passive: false }); wrap.addEventListener('contextmenu', (e) => e.preventDefault());
+    const pts = new Map(); let pinch = null, pan = null; const two = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
+    const pt = (e) => { const r = cv.getBoundingClientRect(); return [clamp((e.clientX - r.left) / r.width, 0, 1) * W, clamp((e.clientY - r.top) / r.height, 0, 1) * H]; }, rad = (touch) => (touch ? 13 : 9) * st.brush, ringAt = (e) => { const on = mouse && e && e.pointerType === 'mouse' && st.mask && st.tab === 'fix'; ring.style.display = on ? 'block' : 'none'; if (on) { const b = base(), r = rad(false); ring.style.width = ring.style.height = r * 2 + 'px'; ring.style.translate = `${e.clientX - b.l - r}px ${e.clientY - b.t - r}px`; } };
+    wrap.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return; e.preventDefault(); pts.set(e.pointerId, [e.clientX, e.clientY]); try { wrap.setPointerCapture(e.pointerId); } catch (x) { } if (e.button === 1 || e.button === 2) { pan = [e.pointerId, e.clientX - ox, e.clientY - oy]; return; }
+      // A second finger means zoom: the line that was just begun doesn't count.
+      if (pts.size === 2) { if (cur) { if (st.mode === 'loop') st.loop = cur.was; cur = null; pid = null; draw(); } pinch = { ...two(), z }; return; } if (pts.size > 1 || pid != null || st.mask && st.mode === 'loop' || st.mask && st.tab !== 'fix') return;
+      pid = e.pointerId; const r = cv.getBoundingClientRect(); cur = { p: [pt(e)], r: rad(e.pointerType !== 'mouse') * W / r.width, add: st.mode === 'add', was: st.loop }; if (st.mode === 'loop') st.loop = null; draw();
+    });
+    wrap.addEventListener('pointermove', (e) => { ringAt(e); if (pts.has(e.pointerId)) pts.set(e.pointerId, [e.clientX, e.clientY]); if (pan && pan[0] === e.pointerId) { look(z, e.clientX - pan[1], e.clientY - pan[2]); return; } if (pinch && pts.size === 2) { const q = two(); ox += q.x - pinch.x; oy += q.y - pinch.y; zoomAt(z * q.d / pinch.d, q.x, q.y); pinch = q; return; } if (e.pointerId !== pid || !cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [], q = evs.length ? evs : [e]; for (const x of q) { const a = pt(x), b = cur.p[cur.p.length - 1]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > W / 400 / z) cur.p.push(a); } draw(); }); wrap.addEventListener('pointerleave', () => { ring.style.display = 'none'; });
+    const up = (e) => { pts.delete(e.pointerId); if (pan && pan[0] === e.pointerId) pan = null; if (pts.size < 2) pinch = null; if (e.pointerId !== pid) return; pid = null; const c = cur; cur = null; if (!c) return; if (e.type === 'pointercancel') { if (st.mode === 'loop') st.loop = c.was; draw(); return; } if (st.mode === 'loop') { let area = 0; c.p.forEach(([x, y], i) => { const [a, b] = c.p[(i + 1) % c.p.length]; area += x * b - a * y; }); if (c.p.length < 6 || Math.abs(area / 2) < W * H * 0.002) { say.textContent = 'Draw all the way around them, like a loop.'; draw(); return; } keep(); st.loop = c.p; } else { keep(); st.strokes = [...st.strokes, { p: c.p, r: c.r, add: c.add }]; } draw(); find(); }; wrap.addEventListener('pointerup', up); wrap.addEventListener('pointercancel', up);
+
+    // ---- undo and redo
+    const now = () => ({ loop: st.loop, strokes: st.strokes }), keep = () => { st.back.push(now()); st.fwd = []; }, go = (from, to) => { if (!from.length) return; to.push(now()); Object.assign(st, from.pop()); if (st.loop) find(); else clear(); steps(); }, clear = () => { st.loop = st.mask = st.raw = st.small = st.cutSides = null; st.strokes = []; st.busy++; wrap.classList.remove('wait'); mode('loop'); draw(); };
+    const undo = el('button', { class: 'chip co-ic', 'aria-label': 'Undo', title: 'Undo', html: ICON.undo, onclick: () => go(st.back, st.fwd) }), redo = el('button', { class: 'chip co-ic', 'aria-label': 'Redo', title: 'Redo', html: ICON.redo, onclick: () => go(st.fwd, st.back) }), steps = () => { undo.disabled = !st.back.length; redo.disabled = !st.fwd.length; };
+
+    // ---- the three small pages under the picture
+    const chips = (cls, list, get, set, key) => { const box = el('div', { class: 'chips ' + cls }), paint = () => { box.innerHTML = ''; box.append(...list.map(([v, n]) => el('button', { class: 'chip' + (get() === v ? ' on' : ''), ['data-' + key]: v, 'aria-pressed': String(get() === v), onclick: () => { set(v); paint(); } }, n))); }; paint(); return box; }, slide = (name, min, max, step, val, ends, fn) => el('label', { class: 'co-row' }, el('span', {}, ends[0]), el('input', { type: 'range', min, max, step, value: val, 'aria-label': name, oninput: (e) => fn(+e.target.value) }), el('span', {}, ends[1]));
+    const tools = [['add', 'Add'], ['cut', 'Take away']].map(([v, n]) => el('button', { class: 'chip', 'data-co': v, onclick: () => mode(v) }, n)), dot = (r) => el('i', { class: 'co-dot', style: { width: r + 'px', height: r + 'px' } });
+    const fix = el('div', { class: 'co-page', 'data-page': 'fix' }, el('div', { class: 'chips co-fix' }, tools, undo, redo), slide('Brush size', 0.3, 3, 0.05, st.brush, [dot(6), dot(20)], (v) => { st.brush = v; Cuts.store('coBrush', v); }));
+    const color = el('input', { type: 'color', class: 'co-color', 'aria-label': 'Line color', value: st.color, oninput: (e) => { st.color = e.target.value; if (st.mask) { tint(); draw(); } } }), lookRow = chips('co-look', [['none', 'No line'], ['outline', 'Outline'], ['glow', 'Glow']], () => st.look, (v) => { st.look = v; color.hidden = v === 'none'; draw(); }, 'look'); color.hidden = st.look === 'none';
+    const rim = el('div', { class: 'co-page', 'data-page': 'edge' }, slide('Edge softness', -1, 1, 0.05, st.soft, ['Sharper', 'Softer'], (v) => { st.soft = Math.abs(v) < 0.08 ? 0 : v; edge(); }), slide('Edge size', -1, 1, 0.05, st.size, ['Shrink', 'Grow'], (v) => { st.size = Math.abs(v) < 0.08 ? 0 : v; edge(); }), el('div', { class: 'co-two' }, lookRow, color), el('div', { class: 'co-two co-see' }, el('span', {}, 'See it on'), chips('co-on', [['dim', 'Dim'], ['black', 'Black'], ['white', 'White'], ['blur', 'Blur']], () => st.on, (v) => { st.on = v; Cuts.store('coOn', v); draw(); }, 'on')));
+    const prev = old ? null : Cuts.before(l), early = !old && Math.abs(App.time - l.start) < 0.5 && prev, how = [['pop', 'Pop out here'], ...(prev ? [['early', 'Jump in before the cut']] : []), ['still', 'Just add it']]; let way = early ? 'early' : 'pop'; const toggles = [], tog = (id, name, on) => { const b = el('button', { class: 'chip co-tog' + (on ? ' on' : ''), 'data-tog': id, 'aria-pressed': String(on), onclick: () => { b.val = !b.val; if (id !== 'move') Cuts.store(id === 'blur' ? 'coBlur' : 'coSwap', b.val); b.classList.toggle('on', b.val); b.setAttribute('aria-pressed', String(b.val)); fits(); } }, name); b.val = on; toggles.push(b); return b; };
+    const moves = tog('move', 'Keeps moving', old ? !!old.cutMove : false), blur = tog('blur', 'Blur what’s behind', Cuts.load('coBlur', true)), swap = tog('swap', 'Switch what’s behind', false), tip = el('p', { class: 'co-tip' }), fits = () => { moves.hidden = old ? old.cut.still : !this.canMove(l) || way === 'early'; blur.hidden = swap.hidden = !!old || way === 'still'; tip.textContent = !moves.hidden && moves.val ? 'They keep moving, for up to 3 seconds. This takes a little while.' : !swap.hidden && swap.val ? 'Your other clips flash by behind them.' : ''; };
+    const last = el('div', { class: 'co-page', 'data-page': 'place' }, old ? null : chips('co-ways', how, () => way, (v) => { way = v; fits(); }, 'way'), el('div', { class: 'chips co-togs' }, moves, blur, swap), tip); fits();
+    const note = el('div', { class: 'co-note' }, el('span', {}, 'The picture cuts them off, so one edge is flat.'), el('button', { class: 'chip', onclick: (e) => { st.fade = !st.fade; e.currentTarget.classList.toggle('on', st.fade); edge(); } }, 'Fade it')); note.lastChild.classList.toggle('on', st.fade);
+    const tabs = el('div', { class: 'co-tabs', role: 'tablist' }, [['fix', 'Fix'], ['edge', 'Edge'], ['place', old ? 'Moving' : 'Place']].filter(([v]) => v !== 'place' || !old || !old.cut.still).map(([v, n]) => el('button', { role: 'tab', 'data-tab': v, onclick: () => { st.tab = v; pages(); } }, n))), pages = () => { const on = !!st.loop; tabs.hidden = !on; for (const b of tabs.children) { b.classList.toggle('on', b.dataset.tab === st.tab); b.setAttribute('aria-selected', String(b.dataset.tab === st.tab)); } for (const p of [fix, rim, last]) p.hidden = !on || p.dataset.page !== st.tab; note.hidden = !on || !st.mask || !st.cutSides || st.tab !== 'fix'; say.hidden = on && !!st.mask && (st.tab !== 'fix' || !note.hidden); cv.classList.toggle('still', on && st.tab !== 'fix'); };
+    const mode = (v) => { st.mode = v; for (const b of tools) b.classList.toggle('on', b.dataset.co === v); say.textContent = v === 'loop' ? 'Draw a loop around them. It doesn’t have to be neat.' : v === 'add' ? 'Missing a bit? Paint over it.' : 'Too much? Paint over what should go.'; const go = $('#modal .btn.primary'); if (go) go.disabled = !st.mask; steps(); pages(); }, again = () => { if (!st.loop) return; keep(); st.tab = 'fix'; clear(); };
+    const done = async () => { if (!st.mask) return; const o = { blur: blur.val && !blur.hidden, swap: swap.val && !swap.hidden, way, move: moves.val && !moves.hidden, look: st.look, color: st.color, t: at, sides: st.fade && st.cutSides, cut: { ...this.pack(st, W, H, m, at), low: lift } }; UI.closeModal(); try { if (old) await this.replace(old, m, pic, st, s.k, o); else await this.place(l, m, pic, st.mask, s.k, { ...o, px: st.px, raw: st.raw }); } catch (e) { console.warn('cut out', e); toast('The cutout couldn’t be saved: ' + errText(e), 5000); } };
+    UI.modal(old ? 'Edit cutout' : 'Cut out', el('div', { class: 'co' }, wrap, say, note, tabs, fix, rim, last), [['Start over', () => again()], ['Cancel', () => UI.closeModal()], [old ? 'Save' : 'Use it', done, 'primary']], 'cutoutwin'); $('#modal').onclick = null; mode(old ? 'add' : 'loop'); draw(); this.now = { st, find, edge, cv, done, W, H, draw, pages, look, moves, swap, blur, setWay: (v) => { way = v; fits(); } }; if (old) await find();
+  },
+  // Loop, strokes and settings in a few bytes: points that lie on a straight line are left out, places are shares of the picture.
+  pack(st, W, H, m, t) {
+    const thin = (p, e) => { if (p.length < 3) return p; let a = p[0], b = p[p.length - 1], mx = 0, at = 0; const L = Math.hypot(b[0] - a[0], b[1] - a[1]); for (let i = 1; i < p.length - 1; i++) { const d = L < 1e-6 ? Math.hypot(p[i][0] - a[0], p[i][1] - a[1]) : Math.abs((b[0] - a[0]) * (a[1] - p[i][1]) - (a[0] - p[i][0]) * (b[1] - a[1])) / L; if (d > mx) { mx = d; at = i; } } return mx < e ? [a, b] : [...thin(p.slice(0, at + 1), e).slice(0, -1), ...thin(p.slice(at), e)]; }, r4 = (v) => Math.round(v * 1e4) / 1e4, pts = (p, e) => thin(p, e).map(([x, y]) => [r4(x / W), r4(y / H)]), e = Math.max(W, H) * 0.0015;
+    return { m: m.id, t: Math.round(t * 1e4) / 1e4, loop: pts(st.loop, e), strokes: st.strokes.map(z => ({ add: !!z.add, r: r4(z.r / W), p: pts(z.p, e) })), soft: st.soft, size: st.size, fade: !!(st.fade && st.cutSides) };
+  },
+  LOOKS: { outline: 'tf.freezeoutline', glow: 'tf.neonoutline' },
+  lookOf(l) { for (const k in this.LOOKS) { const f = (l.effects || []).find(f => f.defId === this.LOOKS[k] && f.cutLook); if (f) return { look: k, color: '#' + this.hex(f.params.tint) }; } return { look: 'none', color: '#ffffff' }; },
+  hex(c) { return typeof c === 'string' ? c.replace('#', '').slice(-6) : (Array.isArray(c) ? c : [1, 1, 1]).slice(0, 3).map(v => Math.round(clamp(v, 0, 1) * 255).toString(16).padStart(2, '0')).join(''); },
+  dress(n, look, color) {
+    n.effects = n.effects.filter(f => !f.cutLook); if (!this.LOOKS[look]) return; const d = EffectLib.get(this.LOOKS[look]); if (!d) return; const p = defaultParams(d), c = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16) / 255); p.tint = [...c, 1]; if (look === 'outline') Object.assign(p, { width: 6, shadowamt: 0.25 }); else Object.assign(p, { width: 3, glowamt: 1.6 }); n.effects.push({ uid: uid('fx'), defId: d.id, enabled: true, params: p, open: false, cutLook: 1 });
   },
 
-  // The cutout becomes a photo on its own track, exactly over the place it came from.
-  async place(l, m, pic, mask, k, o) {
+  // ---- onto the timeline -----------------------------------------------------------------------------------
+  // Saves the cut part as a PNG. Gives the media and the rectangle of the picture that it holds.
+  async photo(m, pic, mask, px) {
     const W = pic.width, H = pic.height; let x0 = W, y0 = H, x1 = 0, y1 = 0; for (let i = 0; i < mask.length; i++) if (mask[i] > 20) { const x = i % W, y = (i / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 <= x0) return null; x0 = Math.max(0, x0 - 2); y0 = Math.max(0, y0 - 2); x1 = Math.min(W - 1, x1 + 2); y1 = Math.min(H - 1, y1 + 2);
-    const c = document.createElement('canvas'); c.width = x1 - x0 + 1; c.height = y1 - y0 + 1; const im = pic.getContext('2d').getImageData(x0, y0, c.width, c.height); for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) im.data[(y * c.width + x) * 4 + 3] = mask[(y + y0) * W + x + x0]; c.getContext('2d').putImageData(im, 0, 0); UI.busy('Saving the cutout…');
-    let q; try { const b = await new Promise(r => c.toBlob(r, 'image/png')); q = await Media.importFile(new File([b], 'Cutout ' + (m.name || '').replace(/\.[^.]+$/, '') + '.png', { type: 'image/png' })); Media.makeThumbs(q, () => { UI.renderTimeline(); UI.renderLibrary && UI.renderLibrary(); }); } finally { UI.busy(null); }
-    const p = App.project, fps = p.fps, fr = (t) => Math.round(t * fps) / fps, T = clamp(App.time, l.start, l.start + l.dur - 1 / fps), early = o.way === 'early', tr = worldTransform(l, early ? 0 : T - l.start, p.layers), s = (tr.scale ?? 100) / 100, a = (tr.rotation || 0) * Math.PI / 180, dx = ((x0 + c.width / 2) / k - m.w / 2) * s * (l.transform.flipX ? -1 : 1), dy = ((y0 + c.height / 2) / k - m.h / 2) * s * (l.transform.flipY ? -1 : 1);
-    const cx = tr.x + dx * Math.cos(a) - dy * Math.sin(a), cy = tr.y + dx * Math.sin(a) + dy * Math.cos(a), sc = Math.round(s / k * 1000) / 10, n = App.baseLayer('image', 'Cutout'); n.mediaId = q.id; n.cutout = 1; Object.assign(n.transform, { x: Math.round(cx), y: Math.round(cy), scale: sc, rotation: tr.rotation || 0, flipX: !!l.transform.flipX, flipY: !!l.transform.flipY });
-    const prev = Cuts.before(l), room = early && prev ? Math.min(0.55, prev.dur * 0.6) : 0; n.start = early ? fr(l.start - room) : fr(T); n.dur = early ? fr(room) : Math.max(4 / fps, fr(Math.min(o.way === 'still' ? 99 : 1.4, l.start + l.dur - n.start))); const base = early ? prev : l;
+    const c = document.createElement('canvas'); c.width = x1 - x0 + 1; c.height = y1 - y0 + 1; const im = px ? new ImageData(c.width, c.height) : pic.getContext('2d').getImageData(x0, y0, c.width, c.height); for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) { const q = (y * c.width + x) * 4, i = (y + y0) * W + x + x0; if (px) { im.data[q] = px[i * 4]; im.data[q + 1] = px[i * 4 + 1]; im.data[q + 2] = px[i * 4 + 2]; } im.data[q + 3] = mask[i]; } c.getContext('2d').putImageData(im, 0, 0);
+    UI.busy('Saving the cutout…'); try { const b = await new Promise(r => c.toBlob(r, 'image/png')), q = await Media.importFile(new File([b], 'Cutout ' + (m.name || '').replace(/\.[^.]+$/, '') + '.png', { type: 'image/png' })); Media.makeThumbs(q, () => { UI.renderTimeline(); UI.renderLibrary && UI.renderLibrary(); }); return { q, x: x0, y: y0, w: c.width, h: c.height }; } finally { UI.busy(null); }
+  },
+  // The cutout becomes a photo or a moving copy on its own track, exactly over the place it came from.
+  async place(l, m, pic, mask, k, o) {
+    const p = App.project, fps = p.fps, fr = (t) => Math.round(t * fps) / fps, T = clamp(App.time, l.start, l.start + l.dur - 1 / fps), early = o.way === 'early', prev = Cuts.before(l), room = early && prev ? Math.min(0.55, prev.dur * 0.6) : 0, start = early ? fr(l.start - room) : fr(T); let dur = early ? fr(room) : Math.max(4 / fps, fr(Math.min(o.way === 'still' ? o.move ? 3 : 99 : 1.4, l.start + l.dur - start))), mv = null, cutShort = false;
+    if (o.move && !early && this.canMove(l)) { mv = await CutMove.make(l, m, T, dur, mask.length ? { al: o.raw || mask, W: pic.width, H: pic.height } : null, o); if (!mv || App.project !== p) return null; if (mv.dur < dur - 1.5 / fps) { dur = Math.max(4 / fps, fr(mv.dur)); cutShort = true; } }
+    const ph = mv || await this.photo(m, pic, mask, o.px); if (!ph || App.project !== p) return null; if (mv) k = 1;
+    const at = (t) => this.spot(l, ph, k, early ? 0 : t, p.layers), a = at(T - l.start), n = App.baseLayer(mv ? 'video' : 'image', 'Cutout'); n.mediaId = mv ? m.id : ph.q.id; n.cutout = 1; if (o.cut) n.cut = { ...o.cut, rect: [ph.x / k, ph.y / k, ph.w / k, ph.h / k].map(v => Math.round(v * 10) / 10), k: mv ? 1 : k, still: !this.canMove(l) || early }; if (mv) CutMove.fill(n, mv); Object.assign(n.transform, { x: Math.round(a.x), y: Math.round(a.y), scale: a.scale, rotation: a.rotation, flipX: !!l.transform.flipX, flipY: !!l.transform.flipY });
+    const sc = a.scale, cy = a.y; n.start = start; n.dur = dur; const base = early ? prev : l;
     if (o.way === 'pop') n.keys['transform.scale'] = [{ t: 0, v: sc, e: 'bezier', bz: [0.1, 0.8, 0.25, 1] }, { t: fr(Math.min(0.24, n.dur * 0.5)), v: sc * 1.22, e: 'linear' }, { t: n.dur, v: sc * 1.32, e: 'linear' }];
     else if (early) { const up = Math.min(0.3, n.dur * 0.6); n.keys['transform.y'] = [{ t: 0, v: cy + p.height * 0.85, e: 'bezier', bz: [0.12, 0.85, 0.25, 1] }, { t: fr(up), v: cy, e: 'linear' }]; n.keys['transform.scale'] = [{ t: 0, v: sc * 1.5, e: 'bezier', bz: [0.12, 0.85, 0.25, 1] }, { t: fr(up), v: sc * 1.06, e: 'linear' }, { t: n.dur, v: sc, e: 'linear' }]; }
+    // Just added and moving: it stays exactly on the clip, also when the clip itself zooms or slides.
+    else if (mv) { const z = at(T - l.start + n.dur * 0.5), y = at(T - l.start + n.dur - 1 / fps), far = (q) => Math.abs(q.x - a.x) + Math.abs(q.y - a.y) + Math.abs(q.scale - a.scale) * 5 + Math.abs(q.rotation - a.rotation) * 5; if (far(z) + far(y) > 1) for (const c of ['x', 'y', 'scale', 'rotation']) n.keys['transform.' + c] = Array.from({ length: Math.ceil(n.dur * fps / 2) + 1 }, (_, i) => { const t = Math.min(n.dur, i * 2 / fps); return { t, v: at(T - l.start + t)[c], e: 'linear' }; }); }
+    this.dress(n, o.look, o.color); const swap = o.swap && o.way !== 'still' ? CutMove.behind(base, n.start, n.dur) : null;
     App._label = 'Cut out'; App.change(r => {
-      r.library = r.library || []; if (!r.library.includes(q.id)) r.library.push(q.id); n.track = App.trackFor('overlay', n.start, n.start + n.dur).id; r.layers.push(n);
-      if (o.blur && o.way !== 'still') { const f = { uid: uid('fx'), defId: 'tf.behindblur', enabled: true, params: defaultParams(EffectLib.get('tf.behindblur')), open: false }, at = base.effects.findIndex(e => e.defId === 'tf.spacecard' || e.defId === 'tf.hits'); base.effects.splice(at < 0 ? base.effects.length : at, 0, f); const t0 = fr(n.start - base.start), t1 = Math.min(base.dur, fr(n.start + n.dur - base.start)), ks = [{ t: Math.max(0, t0), v: 0, e: 'easeOut' }, { t: Math.max(0, t0) + Math.min(0.2, n.dur * 0.4), v: 1, e: 'linear' }]; if (t1 < base.dur - 0.12) ks.push({ t: t1, v: 1, e: 'easeOut' }, { t: t1 + 0.12, v: 0, e: 'linear' }); base.keys = base.keys || {}; base.keys[`fx.${f.uid}.amount`] = ks; }
+      r.library = r.library || []; if (ph.q && !r.library.includes(ph.q.id)) r.library.push(ph.q.id); if (swap) CutMove.under(r, base, swap); n.track = this.above(r, swap || base, n).id; r.layers.push(n);
+      if (o.blur && !swap && o.way !== 'still') { const f = { uid: uid('fx'), defId: 'tf.behindblur', enabled: true, params: defaultParams(EffectLib.get('tf.behindblur')), open: false }, at = base.effects.findIndex(e => e.defId === 'tf.spacecard' || e.defId === 'tf.hits'); base.effects.splice(at < 0 ? base.effects.length : at, 0, f); const t0 = fr(n.start - base.start), t1 = Math.min(base.dur, fr(n.start + n.dur - base.start)), ks = [{ t: Math.max(0, t0), v: 0, e: 'easeOut' }, { t: Math.max(0, t0) + Math.min(0.2, n.dur * 0.4), v: 1, e: 'linear' }]; if (t1 < base.dur - 0.12) ks.push({ t: t1, v: 1, e: 'easeOut' }, { t: t1 + 0.12, v: 0, e: 'linear' }); base.keys = base.keys || {}; base.keys[`fx.${f.uid}.amount`] = ks; }
     });
-    App.sel = n.id; App.selIds = new Set([n.id]); Runtime.clearCaches(); UI.refresh(); Cuts.snd('success'); toast(early ? 'They jump in just before the cut. Drag them to move them.' : 'Cut out and placed on top. Drag it to move it.'); if (o.way !== 'still') Cuts.playSpan(Math.max(0, n.start - 0.4), n.start + n.dur + 0.4); return n;
+    App.sel = n.id; App.selIds = new Set([n.id]); Runtime.clearCaches(); UI.refresh(); Cuts.snd('success'); toast(cutShort ? 'The picture changes there, so the cutout ends there.' : early ? 'They jump in just before the cut. Drag them to move them.' : 'Cut out and placed on top. Drag it to move it.'); if (o.way !== 'still') Cuts.playSpan(Math.max(0, n.start - 0.4), n.start + n.dur + 0.4); return n;
+  },
+  // Where the middle of the cut rectangle is on the screen, at a time inside the clip.
+  spot(l, r, k, lt, layers) { const m = Media.items.get(l.mediaId), tr = worldTransform(l, lt, layers), s = (tr.scale ?? 100) / 100, a = (tr.rotation || 0) * Math.PI / 180, dx = ((r.x + r.w / 2) / k - m.w / 2 - (tr.anchorX || 0)) * s * (l.transform.flipX ? -1 : 1), dy = ((r.y + r.h / 2) / k - m.h / 2 - (tr.anchorY || 0)) * s * (l.transform.flipY ? -1 : 1); return { x: tr.x + dx * Math.cos(a) - dy * Math.sin(a), y: tr.y + dx * Math.sin(a) + dy * Math.cos(a), scale: Math.round(s / k * 1000) / 10, rotation: tr.rotation || 0 }; },
+  // A free track that lies over the given clip; a new one if there is none.
+  above(p, under, n) { const at = p.tracks.findIndex(t => t.id === under.track); for (let i = p.tracks.length - 1; i > at; i--) { const t = p.tracks[i]; if (t.kind === 'overlay' && !t.locked && App.trackFree(t.id, n.start, n.start + n.dur, n)) return t; } const t = { id: uid('t'), name: '', kind: 'overlay', locked: false, muted: false, hidden: false }; p.tracks.push(t); return t; },
+
+  // A cutout that was opened again: new edge, same place, same moves.
+  async replace(l, m, pic, st, k, o) {
+    const p = App.project, fps = p.fps; let mv = null, ph; if (o.move) { mv = await CutMove.make(l.cutMove ? l : null, m, l.start, l.dur, { al: st.raw, W: pic.width, H: pic.height }, o, l.cut.t); if (!mv) return null; ph = mv; k = 1; } else ph = await this.photo(m, pic, st.mask, st.px); if (!ph || App.project !== p || !p.layers.includes(l)) return null;
+    const [a, b, c, d] = l.cut.rect, f = l.cut.k / k, x = (ph.x + ph.w / 2) / k - a - c / 2, y = (ph.y + ph.h / 2) / k - b - d / 2; App._label = 'Edit cutout';
+    App.change(r => {
+      if (ph.q) { r.library = r.library || []; if (!r.library.includes(ph.q.id)) r.library.push(ph.q.id); } const S = l.transform.scale / 100 * l.cut.k, th = (l.transform.rotation || 0) * Math.PI / 180, dx = x * S * (l.transform.flipX ? -1 : 1), dy = y * S * (l.transform.flipY ? -1 : 1), move = { x: dx * Math.cos(th) - dy * Math.sin(th), y: dx * Math.sin(th) + dy * Math.cos(th) };
+      for (const q of ['x', 'y']) { l.transform[q] += move[q]; for (const z of l.keys['transform.' + q] || []) z.v += move[q]; } l.transform.scale *= f; for (const z of l.keys['transform.scale'] || []) z.v *= f;
+      l.cut = { ...o.cut, rect: [ph.x / k, ph.y / k, ph.w / k, ph.h / k].map(v => Math.round(v * 10) / 10), k, still: l.cut.still }; l.type = mv ? 'video' : 'image'; l.mediaId = mv ? m.id : ph.q.id; if (mv) { CutMove.fill(l, mv); if (mv.dur < l.dur - 1.5 / fps) l.dur = Math.max(4 / fps, Math.round(mv.dur * fps) / fps); } else { delete l.cutMove; delete l.video; l.in = 0; } this.dress(l, o.look, o.color);
+    });
+    Runtime.drop(l.id); Runtime.clearCaches(); App.sel = l.id; App.selIds = new Set([l.id]); UI.refresh(); Cuts.snd('success'); toast('Cutout changed.'); return l;
   }
 };
 fx('behindblur', 'Blur Behind', 'Blur', 'Blurs, darkens and slowly enlarges the picture, so a cutout stands out in front of it.', [S('amount', 'Amount', 1, 0, 1), S('blur', 'Blur', 1, 0, 3), S('zoom', 'Enlarge', 0.18, 0, 0.6), S('dark', 'Darken', 0.28, 0, 1)], `
@@ -29574,8 +29976,94 @@ FX_HOOKS['tf.behindblur'] = async (l, f, v) => v.amount < 0.002 ? false : {};
 window.CutOut = CutOut;
 (() => {
   const add = (t, x, ...after) => { if (t.some(q => q && q[0] === x[0])) return t; let at = -1; for (const a of after) { at = t.findIndex(q => q && q[0] === a); if (at >= 0) break; } t.splice(at < 0 ? t.length : at + 1, 0, x); return t; }, go = () => CutOut.open();
-  const cf = UI.clipFront; if (cf) UI.clipFront = function (l) { const t = cf.call(this, l); return l && (l.type === 'video' || l.type === 'image') && !l.cutout ? add(t, ['handcut', 'Cut out', 'scissor', go], 'moves', 'volume', 'speed', 'split') : t; };
+  const cf = UI.clipFront; if (cf) UI.clipFront = function (l) { const t = cf.call(this, l); return l && (l.type === 'video' || l.type === 'image') && (!l.cutout || l.cut) ? add(t, ['handcut', l.cut ? 'Edit cutout' : 'Cut out', 'scissor', go], 'moves', 'volume', 'speed', 'split') : t; };
   const ot = UI.openTool; UI.openTool = function (id, ...a) { if (id === 'handcut') { CutOut.open(); return; } return ot.call(this, id, ...a); };
+})();
+</script>
+<script>// ===========================================================================
+// Cutouts that keep moving, and pictures that switch behind them.
+// A moving cutout is a second copy of the clip, muted, of which only the person
+// is drawn. Which part that is comes from a strip of small masks, one for each
+// frame of the video, kept as one ordinary picture (three masks to a tile: one
+// in red, one in green, one in blue). So it plays, exports, saves and travels in
+// a project file like any photo, and speed, reverse, splits and trims just work,
+// because a mask belongs to a frame of the video, not to a moment on the timeline.
+//   layer.cutMove { m: the strip, media, x, y, w, h: the part of the video it covers,
+//                   cols, tw, th, idx: frame numbers, at: the mask of each }
+// ===========================================================================
+const CutMove = {
+  most: () => TF_LOWMEM ? 640 : 800,
+  // How the copy runs: at the clip's own speed; a speed ramp becomes its average over this short stretch.
+  spec(l, m, T, dur) {
+    const v = l.video || {}, vfps = v.srcFps || m.fps || 30, lt = T - l.start, s0 = srcTimeFor(l, lt), s1 = srcTimeFor(l, lt + dur), odd = v.curve || v.reverse || (v.holds && v.holds.length), sp = odd ? Math.max(0.05, Math.abs(s1 - s0) / dur) : v.speed || 1, back = s1 < s0 - 1e-4;
+    return { in: back ? s1 : s0, video: { ...deepCopy(v), speed: sp, curve: undefined, holds: undefined, reverse: back || undefined, srcFps: vfps } };
+  },
+  // Goes through the frames and follows the person. first: their cutout in the first frame { al, W, H }. Gives null when stopped by hand.
+  async make(l, m, T, dur, first, o, from) {
+    const fps = App.project.fps; let sp; if (!l || from != null && !l.cutMove) { const q = App.project.layers.find(x => x.mediaId === m.id && x.video); sp = { in: from ?? 0, video: { speed: 1, interp: 'none', srcFps: (q && q.video.srcFps) || m.fps || 30 } }; } else if (from != null) sp = { in: l.in || 0, video: deepCopy(l.video) }; else sp = this.spec(l, m, T, dur);
+    const vfps = sp.video.srcFps || 30, probe = { type: 'video', start: 0, dur, in: sp.in, video: sp.video }, last = Math.max(0, Math.floor(m.duration * vfps) - 1), num = (t) => clamp(Math.floor(t * vfps + 1e-4), 0, last), count = Math.max(1, Math.round(dur * fps)), order = []; const put = (i) => { if (!order.includes(i)) order.push(i); }; if (from != null) put(num(from)); for (let i = 0; i < count; i++) put(num(srcTimeFor(probe, i / fps)));
+    if (from != null && order.length > 2) { const up = order[order.length - 1] >= order[0]; const rest = order.slice(1).sort((a, b) => up ? a - b : b - a).filter(i => up ? i > order[0] : i < order[0]); order.splice(1, order.length, ...rest); } order.splice(200);
+    let stop = false, lost = false; const says = (i) => UI.busy(`Following them… ${Math.round(i / order.length * 100)}%`, () => { stop = true; UI.busy('Stopping…'); }); says(0); const cv = document.createElement('canvas'), most = this.most(), read = async (i) => { const s = await CutOut.grab(m, (i + 0.5) / vfps, most, cv); return cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height).data; };
+    const boxes = [], idx = [], at = []; let W, H; try {
+      const px = await read(order[0]); W = cv.width; H = cv.height; const math = CutOut.math = CutOut.math || CutMaker(), f = math.fit(first.al, first.W, first.H, W, H), al = new Uint8ClampedArray(W * H); for (let i = 0; i < al.length; i++) al[i] = f[i];
+      const set = { W, H, soft: o.cut ? o.cut.soft : 0, size: o.cut ? o.cut.size : 0, fade: o.sides || null }, r0 = await CutOut.ask({ op: 'start', px, al, ...set }); if (r0.lost) return null; boxes.push(r0); idx.push(order[0]); at.push(0);
+      for (let i = 1; i < order.length && !stop; i++) { const q = await read(order[i]), r = await CutOut.ask({ op: 'next', px: q }, CutOut.worker ? [q.buffer] : []); if (r.lost) { lost = true; break; } if (!r.same) boxes.push(r); idx.push(order[i]); at.push(boxes.length - 1); says(i); }
+    } finally { UI.busy(null); CutOut.ask({ op: 'end' }).catch(() => { }); Cuts.dropReaders(); } if (stop) { toast('Stopped. Nothing was changed.'); return null; }
+    // The strip: every mask covers the same part of the video, the smallest one that holds them all.
+    const x0 = Math.min(...boxes.map(b => b.box.x)), y0 = Math.min(...boxes.map(b => b.box.y)), w = Math.max(...boxes.map(b => b.box.x + b.box.w)) - x0, h = Math.max(...boxes.map(b => b.box.y + b.box.h)) - y0, n = Math.ceil(boxes.length / 3), room = TF_LOWMEM ? 5e6 : 11e6; let k = Math.min(1, Math.sqrt(room / (n * w * h))), tw, th, cols; for (; ; k *= 0.94) { tw = Math.max(4, Math.round(w * k)); th = Math.max(4, Math.round(h * k)); cols = Math.max(1, Math.min(n, Math.floor(4096 / tw))); if (Math.ceil(n / cols) * th <= 4096) break; } cols = Math.min(cols, Math.max(1, Math.ceil(Math.sqrt(n * th / tw)))); while (Math.ceil(n / cols) * th > 4096) cols++;
+    const strip = document.createElement('canvas'); strip.width = cols * tw; strip.height = Math.ceil(n / cols) * th; const g = strip.getContext('2d'), one = document.createElement('canvas'); one.width = w; one.height = h; g.imageSmoothingQuality = 'high'; g.fillStyle = '#000'; g.fillRect(0, 0, strip.width, strip.height);
+    for (let i = 0; i < n; i++) { const im = new ImageData(w, h), d = im.data; for (let j = 3; j < d.length; j += 4) d[j] = 255; for (let c = 0; c < 3; c++) { const b = boxes[i * 3 + c]; if (!b) break; for (let y = 0; y < b.box.h; y++) for (let x = 0, s = y * b.box.w, q = ((y + b.box.y - y0) * w + b.box.x - x0) * 4 + c; x < b.box.w; x++, s++, q += 4) d[q] = b.a[s]; } one.getContext('2d').putImageData(im, 0, 0); g.drawImage(one, (i % cols) * tw, Math.floor(i / cols) * th, tw, th); }
+    UI.busy('Saving the cutout…'); let q; try { const b = await new Promise(r => strip.toBlob(r, 'image/png')); q = await Media.importFile(new File([b], 'Cutout strip.png', { type: 'image/png' })); } finally { UI.busy(null); }
+    const K = m.w / W, r1 = (v) => Math.round(v * 100) / 100, box = { x: r1(x0 * K), y: r1(y0 * m.h / H), w: r1(w * K), h: r1(h * m.h / H) }; let end = dur; if (lost) { const good = new Set(idx); let c = 0; while (c < count && good.has(num(srcTimeFor(probe, c / fps)))) c++; end = c / fps; }
+    return { ...box, ...sp, dur: end, cutMove: { m: q.id, media: m.id, ...box, cols, tw, th, idx, at } };
+  },
+  fill(n, mv) { n.type = 'video'; n.in = mv.in; n.video = JSON.parse(JSON.stringify(mv.video)); n.cutMove = mv.cutMove; n.muted = true; },
+
+  // ---- drawing ---------------------------------------------------------------------------------------------
+  on(l) { return !!(l && l.cutMove && l.type === 'video' && l.cutMove.media === l.mediaId); },
+  // The mask of one frame as bytes, read from the strip.
+  tile(c, n, out) {
+    const m = Media.items.get(c.m); if (!m || !m.image) return null; const s = this._s || (this._s = document.createElement('canvas')); if (s.width !== c.tw || s.height !== c.th) { s.width = c.tw; s.height = c.th; } const g = s.getContext('2d', { willReadFrequently: true }), t = Math.floor(n / 3); g.drawImage(m.image, (t % c.cols) * c.tw, Math.floor(t / c.cols) * c.th, c.tw, c.th, 0, 0, c.tw, c.th); const d = g.getImageData(0, 0, c.tw, c.th).data; for (let i = 0, o = n % 3; i < out.length; i++, o += 4) out[i] = d[o]; return out;
+  },
+  // The masks around a frame of the video (made-up frames in slow motion lie between two). Outside the part that was followed there is nothing.
+  pick(c, f) { let a = -1, b = -1; for (let i = 0; i < c.idx.length; i++) { const v = c.idx[i]; if (v <= f + 1e-3 && (a < 0 || v > c.idx[a])) a = i; if (v >= f - 1e-3 && (b < 0 || v < c.idx[b])) b = i; } if (a < 0) a = b; if (b < 0) b = a; if (a < 0 || Math.min(Math.abs(c.idx[a] - f), Math.abs(c.idx[b] - f)) > 2.5) return null; const d = c.idx[b] - c.idx[a]; return [c.at[a], c.at[b], d > 0 ? clamp((f - c.idx[a]) / d, 0, 1) : 0]; },
+  mask(l, r) {
+    const c = l.cutMove, real = l.video.interp && l.video.interp !== 'none' && App && !Player.playing, f = r.lastSrcF != null ? r.lastSrcF : 0, p = this.pick(c, real ? f : Math.floor(f + 1e-4)); if (!p) return null; const mix = p[2] < 0.04 || p[0] === p[1] ? 0 : p[2] > 0.96 ? 1 : p[2], key = c.m + ':' + p[0] + ':' + p[1] + ':' + mix.toFixed(2); if (r.cmKey === key && r.cmTex) return r.cmTex;
+    const n = c.tw * c.th, buf = (q) => this['_' + q] && this['_' + q].length === n ? this['_' + q] : (this['_' + q] = new Uint8Array(n)); let a = this.tile(c, mix === 1 ? p[1] : p[0], buf('a')); if (!a) return null; if (mix > 0 && mix < 1) { const b = this.tile(c, p[1], buf('b')); for (let i = 0; i < n; i++) a[i] = a[i] + (b[i] - a[i]) * mix; } if (!r.cmTex) r.cmTex = engine.newTex(); uploadMatte(r.cmTex, a, c.tw, c.th); r.cmKey = key; return r.cmTex;
+  },
+  // Just the person, on nothing. On the rim the color comes from a little further inside, so the old background doesn't shine around them.
+  FS: `uniform sampler2D uTex; uniform sampler2D uMask; uniform vec4 uUV; uniform vec2 uPx;
+void main(){ float a = texture2D(uMask, vUv).r; if (a < 0.004) { gl_FragColor = vec4(0.0); return; } vec2 p = mix(uUV.xy, uUV.zw, vUv); vec3 c = texture2D(uTex, p).rgb; vec2 s = uUV.zw - uUV.xy;
+  if (a < 0.97) { vec3 f = vec3(0.0); float n = 0.0; for (int i = 0; i < 16; i++) { float r = i < 8 ? 2.0 : 4.0; float t = float(i) * 0.7854 + (i < 8 ? 0.0 : 0.3927); vec2 d = vec2(cos(t), sin(t)) * r * uPx; float w = texture2D(uMask, vUv + d / s).r; w = w * w * w * w * (i < 8 ? 1.0 : 0.35); f += texture2D(uTex, p + d).rgb * w; n += w; } if (n > 0.02) c = mix(f / n, c, a * a); }
+  gl_FragColor = vec4(c * a, a); }`,
+  sprite(tex, l, r, m) {
+    const E = engine, c = l.cutMove, mk = this.mask(l, r); if (!mk) return null; const tw = tex._w || tex.w || m.w, th = tex._h || tex.h || m.h, uv = [c.x / m.w, c.y / m.h, (c.x + c.w) / m.w, (c.y + c.h) / m.h], rt = E.rt('cm_' + l.id, Math.max(2, Math.round(c.w / m.w * tw)), Math.max(2, Math.round(c.h / m.h * th))); E.draw(E.program('cutmove', VS_FULL, FS_HEAD + this.FS), rt, { uTex: tex, uMask: mk, uUV: uv, uPx: [1 / tw, 1 / th] }); return rt;
+  },
+
+  // ---- other clips behind them -----------------------------------------------------------------------------
+  // One folded clip that holds short pieces of the other clips: a new one on every beat and half beat, or every few frames without beats.
+  behind(base, start, dur) {
+    const p = App.project, fps = p.fps, fr = (t) => Math.round(t * fps) / fps, all = Cuts.clipChoices().map(c => c.m).filter(m => m.w && m.h && !/^Cutout /.test(m.name || '')), other = all.filter(m => m.id !== base.mediaId), use = other.length ? other : all; if (!use.length) return null;
+    const bs = KF.beats(p).slice().sort((a, b) => a - b), cuts = [0], inside = []; bs.forEach((b, i) => { inside.push(b); if (i + 1 < bs.length && bs[i + 1] - b > 0.3) inside.push((b + bs[i + 1]) / 2); }); let on = inside.map(b => fr(b - start)).filter(t => t > 2.5 / fps && t < dur - 2.5 / fps); if (!on.length) { const st = Math.max(4, Math.round(fps * 0.15)); on = []; for (let f = st; f < dur * fps - 2; f += st) on.push(f / fps); } cuts.push(...on); cuts.push(dur); while (cuts.length > 17) cuts.splice(1, cuts.length - 2, ...cuts.slice(1, -1).filter((_, i) => i % 2));
+    const g = App.baseLayer('group', 'Backgrounds'), t = { id: uid('t'), name: 'Main', kind: 'main', locked: false, muted: false, hidden: false }, seen = new Map(); g.start = start; g.dur = dur; g.in = 0; g.tracks = [t]; g.children = []; for (let i = 0; i + 1 < cuts.length; i++) { const m = use[i % use.length], c = App.baseLayer(m.type, m.name), len = cuts[i + 1] - cuts[i], k = seen.get(m.id) || 0; seen.set(m.id, k + 1); c.mediaId = m.id; c.start = cuts[i]; c.dur = len; c.track = t.id; c.muted = true; c.transform.scale = Math.round(Math.max(p.width / m.w, p.height / m.h) * 1000) / 10; if (m.type === 'video') { const sp = App.project.layers.find(x => x.mediaId === m.id && x.video); c.video = { speed: 1, interp: 'none', srcFps: (sp && sp.video.srcFps) || m.fps || 30 }; c.in = fr(Math.max(0, Math.min(m.duration - len - 0.1, m.duration * ((0.22 + k * 0.381966) % 0.9)))); } g.children.push(c); }
+    g.effects.push({ uid: uid('fx'), defId: 'tf.behindblur', enabled: true, params: defaultParams(EffectLib.get('tf.behindblur')), open: false }); return g;
+  },
+  // Right over the clip, and under everything that already lies on top of it.
+  under(p, base, g) { const t = { id: uid('t'), name: '', kind: 'overlay', locked: false, muted: false, hidden: false }; p.tracks.splice(p.tracks.findIndex(x => x.id === base.track) + 1, 0, t); g.track = t.id; p.layers.push(g); }
+};
+window.CutMove = CutMove;
+(() => {
+  // The person alone takes the place of the whole frame, just before the layer is put on the picture.
+  const layer = Renderer.renderLayer, media = Renderer.drawMedia, covers = Renderer.covers, size = UI.layerSize, drop = Runtime.drop, open = App.open, ids = ProjectFile.mediaIds;
+  Renderer.renderLayer = async function (l) { if (!CutMove.on(l)) return layer.apply(this, arguments); const was = this._cutL; this._cutL = l; try { return await layer.apply(this, arguments); } finally { this._cutL = was; } };
+  Renderer.drawMedia = function (tex, m, tr, target, crop, mode, direct) { const l = this._cutL; if (!l || m.id !== l.mediaId) return media.apply(this, arguments); const c = l.cutMove, s = CutMove.sprite(tex, l, Runtime.get(l), m); if (s) media.call(this, s, { ...m, w: c.w, h: c.h }, tr, target, crop, mode, direct); };
+  Renderer.covers = function (l) { return CutMove.on(l) ? false : covers.apply(this, arguments); };
+  UI.layerSize = function (l) { return CutMove.on(l) ? [l.cutMove.w, l.cutMove.h] : size.apply(this, arguments); };
+  Runtime.drop = function (id) { const r = this.map.get(id); if (r && r.cmTex) this.trash.push(r.cmTex); for (const k of [...engine.rts.keys()]) if (k === 'cm_' + id) { engine.freeRT(engine.rts.get(k)); engine.rts.delete(k); } return drop.apply(this, arguments); };
+  // The strips belong to the project like every other file, also inside folded clips.
+  const strips = (p) => { const s = new Set(), walk = (ls) => { for (const l of ls || []) { if (l.cutMove && l.cutMove.m) s.add(l.cutMove.m); if (l.cut && l.cut.m) s.add(l.cut.m); if (l.children) walk(l.children); } }; walk(p && p.layers); return s; };
+  ProjectFile.mediaIds = function (p) { const s = ids.apply(this, arguments); for (const id of strips(p)) s.add(id); return s; };
+  App.open = async function (p) { for (const id of strips(p)) if (!Media.items.has(id)) try { const r = await Store.get('media', id); if (r) await Media.load(r); } catch (e) { console.warn('cutout strip', e); } return open.apply(this, arguments); };
 })();
 </script>
 <script>// ===========================================================================
@@ -29654,7 +30142,10 @@ const Flow = {
   setLook(v, quiet) { const S = this.on; S.look = v; Cuts.store('flowLook', v); S.card.innerHTML = `<i>${ICON[v === 'card' ? 'spaceCard' : 'media'] || ''}</i><b>${v === 'card' ? 'In space' : 'Full screen'}</b>`; S.card.setAttribute('aria-label', v === 'card' ? 'Framed picture in space. Press for full screen.' : 'Full screen. Press for a framed picture in space.'); S.box.classList.toggle('card', v === 'card'); const c = S.shots[S.shots.length - 1]; if (c && S.state !== 'ready' && c.card !== (v === 'card')) this.relook(c, v === 'card'); if (!quiet) this.feel('light'); },
   // Switching in the middle of a clip: the same clip goes on, cut on the beat, in its new look.
   srcAt(c, t) { return c.q.in + (t - c.t) - c.slow.reduce((a, s) => a + Math.max(0, Math.min(s[1], t) - Math.min(s[0], t)), 0) * (1 - this.SLOW); },
-  relook(c, card) { const S = this.on; this.slow(false); const t = this.snap(this.now()); if (t - c.t < 0.3 || c.q.m.type === 'image' && t - c.t < 0.3) { c.card = card; return; } const q = { k: c.k, m: c.q.m, in: c.q.m.type === 'image' ? 0 : this.srcAt(c, t) }; S.shots.push({ t, k: c.k, q, move: 'cut', dir: null, card, more: true, slow: [], hits: [] }); if (S.cur && S.cur.q === c.q) S.cur.q = q; },
+  relook(c, card) { const S = this.on; this.slow(false); const t = this.snap(this.now()); if (t - c.t < 0.3 || c.q.m.type === 'image' && t - c.t < 0.3) { c.card = card; return; } const q = { k: c.k, m: c.q.m, in: c.q.m.type === 'image' ? 0 : this.srcAt(c, t) }, P = S.pool[c.k], v = S.cur && S.cur.q === c.q ? S.cur.v : null;
+    // Nearly out of footage: start it over right here, or it would have to a moment later, off the beat.
+    if (v && c.q.m.type === 'video' && Math.min(P.z, v.duration || 99) - q.in < S.step * 1.08 && P.z - P.a > S.step) { q.in = P.a; try { v.currentTime = q.in + Math.max(0, this.now() - t); } catch (e) { } v.play().catch(() => { }); }
+    S.shots.push({ t, k: c.k, q, move: 'cut', dir: null, card, more: true, slow: [], hits: [] }); if (S.cur && S.cur.q === c.q) S.cur.q = q; },
   feel(k) { try { window.TFFx && TFFx.haptic(k); } catch (e) { } },
   say(t) { const S = this.on; S.tag.textContent = t; S.tag.classList.remove('go'); void S.tag.offsetWidth; S.tag.classList.add('go'); },
   strip() { const S = this.on; S.next.innerHTML = ''; S.next.append(...S.queue.slice(S.state === 'ready' ? 0 : 0, 6).map((q, i) => { const u = this.thumb(q.m); return el('button', { class: i ? '' : 'on', 'aria-label': i ? 'Use this one next' : 'Next clip', style: u ? { backgroundImage: `url("${u}")` } : {}, onclick: () => { if (!i) return; const [x] = S.queue.splice(i, 1); S.queue.unshift(x); this.feel('selection'); this.strip(); this.prep(); } }, i ? null : el('span', {}, 'Next')); })); },
@@ -29680,19 +30171,19 @@ const Flow = {
   },
   pause() { const S = this.on; if (!S || S.state !== 'play') return; this.slow(false); S.clock = this.now(); S.state = 'paused'; S.audio.pause(); if (S.cur && S.cur.v) S.cur.v.pause(); S.box.classList.add('paused'); this.paintReady(); },
   frame() {
-    const S = this.on, t = this.now(); S.clock = t; let i = S.bi || 0; if (S.beats[i] > t) i = 0; while (i < S.beats.length && S.beats[i + 1] <= t) i++; if (i !== S.bi) { S.bi = i; const n = i % 8; [...S.dots.children].forEach((d, k) => d.classList.toggle('on', k === n)); S.pulse.classList.remove('go'); void S.pulse.offsetWidth; S.pulse.classList.add('go'); if (this.left() < S.step * 1.08) this.again(S.beats[i]); } else if (S.cur && S.cur.v && (S.cur.v.ended || this.left() < 0.03)) this.again(t);
+    const S = this.on, t = this.now(); S.clock = t; let i = S.bi || 0; if (S.beats[i] > t) i = 0; while (i < S.beats.length && S.beats[i + 1] <= t) i++; if (i !== S.bi) { S.bi = i; const n = i % 8; [...S.dots.children].forEach((d, k) => d.classList.toggle('on', k === n)); S.pulse.classList.remove('go'); void S.pulse.offsetWidth; S.pulse.classList.add('go'); if (this.left() < S.step * 1.08) this.again(S.beats[i]); } else if (S.cur && S.cur.v && !S.cur.v.seeking && this.left() < (S.cur.v.ended ? 0.2 : 0.03)) this.again(t);
     const s = Math.max(0, t - S.from), txt = Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0'); if (S.time.textContent !== txt) S.time.textContent = txt; const v = S.cur && S.cur.v; if (v && v.ended === false && v.paused && v.readyState > 2) v.play().catch(() => { });
   },
   // How many seconds of footage the clip on screen still has.
   left() { const S = this.on, c = this.cur_(), v = S.cur && S.cur.v; if (!v || !c || S.cur.q !== c.q) return 99; return Math.min(this.on.pool[c.k].z, v.duration || 99) - this.srcAt(c, this.now()) - (S.slowAt != null ? -(this.now() - Math.max(c.t, S.slowAt)) * (1 - this.SLOW) : 0); },
   // A clip that runs out starts over, on the beat, so the picture never freezes.
   again(at) {
-    const S = this.on, c = this.cur_(), P = S.pool[c.k], v = S.cur.v, held = S.slowAt != null; if (at - c.t < 3 / S.p.fps) return; if (held) this.slow(false, at); const q = { k: c.k, m: c.q.m, in: P.z - P.a > 1.4 ? P.a : c.q.in < (P.a + P.z) / 2 ? c.q.in : P.a }; S.shots.push({ t: at, k: c.k, q, move: 'cut', dir: null, card: c.card, more: true, slow: [], hits: [] }); S.cur.q = q; try { v.currentTime = q.in + Math.max(0, this.now() - at); } catch (e) { } v.play().catch(() => { }); if (held) this.slow(true, at);
+    const S = this.on, c = this.cur_(), P = S.pool[c.k], v = S.cur.v, held = S.slowAt != null; if (at - c.t < 3 / S.p.fps) return; if (held) this.slow(false, at); const q = { k: c.k, m: c.q.m, in: P.z - P.a > 1.4 ? P.a : c.q.in < (P.a + P.z) / 2 ? c.q.in : P.a }; S.shots.push({ t: at, k: c.k, q, move: 'cut', dir: null, card: c.card, more: true, loop: true, slow: [], hits: [] }); S.cur.q = q; try { v.currentTime = q.in + Math.max(0, this.now() - at); } catch (e) { } v.play().catch(() => { }); if (held) this.slow(true, at);
   },
   cur_() { return this.on.shots[this.on.shots.length - 1]; },
-  // The next clip. at: the song time of the touch.
+  // The next clip. at: the song time of the touch. A touch right after a clip started over, or after the look changed, takes that same beat.
   next(dir, at) {
-    const S = this.on; if (S.state !== 'play') return; this.slow(false, at); let t = this.snap(at ?? this.now()); const c = this.cur_(), min = 3 / S.p.fps; if (t < c.t + min) t = Math.max(c.t + min, at ?? this.now()); const q = S.queue.shift(); S.shots.push({ t, k: q.k, q, move: dir ? 'fly' : 'cut', dir: dir || null, card: S.look === 'card', slow: [], hits: [] }); this.show(q, 0, false, dir); this.fill(); this.strip(); setTimeout(() => { if (this.on === S) this.prep(); }, dir ? 300 : 30); this.feel(dir ? 'medium' : 'light');
+    const S = this.on; if (S.state !== 'play') return; this.slow(false, at); let t = this.snap(at ?? this.now()); const c = this.cur_(), min = 3 / S.p.fps; if (c.more && S.shots.length > 1 && t < c.t + min) { t = c.t; S.shots.pop(); } else if (t < c.t + min) t = Math.max(c.t + min, at ?? this.now()); const q = S.queue.shift(); S.shots.push({ t, k: q.k, q, move: dir ? 'fly' : 'cut', dir: dir || null, card: S.look === 'card', slow: [], hits: [] }); this.show(q, 0, false, dir); this.fill(); this.strip(); setTimeout(() => { if (this.on === S) this.prep(); }, dir ? 300 : 30); this.feel(dir ? 'medium' : 'light');
   },
   hit(k) {
     const S = this.on; if (!S) return; const pad = S.pads.querySelector(`[data-pad=${k}]`); pad.classList.remove('hit'); void pad.offsetWidth; pad.classList.add('hit'); if (S.state === 'play') { const at = this.now(), t = this.snap(at), c = this.cur_(); let s = c; if (t < c.t - 0.001) s = c; s.hits.push({ k, t: Math.max(t, s.t) }); } this.feel('medium');
@@ -29761,7 +30252,7 @@ const Flow = {
   },
   // A quiet list of things to do by hand next. Nothing here has to be done.
   after(n) {
-    const go = (fn) => () => { UI.closeModal(); setTimeout(fn, 60); }, T = [['glowTitle', 'Title', 'Tap words to color them', () => GlowTitle.open()], ['nameLine', 'Your name', 'A line writes it', () => NameLine.open()], ['scissor', 'Cut someone out', 'Draw around them, they pop out', () => { const c = Lessons.clips().slice().sort((a, b) => b.dur - a.dur)[0]; if (c) { App.sel = c.id; App.selIds = new Set([c.id]); App.setTime(c.start + c.dur * 0.4); } UI.refresh(); CutOut.open(); }], ['mvGrade', 'Color', 'Pick a look for all of it', () => { Moves.all_(); UI.openTool('moves'); }], ['sfx', 'Sounds', 'Whooshes and hits on your cuts', async () => { const k = await SoundLib.onCuts(Lessons.clips(), true, { amt: 0.7 }); UI.refresh(); toast(`Sounds on ${k} cuts. One Undo takes them off.`); }], ['flow', 'Play it again', 'Same clips, new take', () => this.open()]];
+    const go = (fn) => () => { UI.closeModal(); setTimeout(fn, 60); }, T = [['spaceEdit', 'Space edit', 'Cards, then flashes', () => SpaceEdit.open()], ['glowTitle', 'Title', 'Tap words to color them', () => GlowTitle.open()], ['nameLine', 'Your name', 'A line writes it', () => NameLine.open()], ['scissor', 'Cut someone out', 'Draw around them, they pop out', () => { const c = Lessons.clips().slice().sort((a, b) => b.dur - a.dur)[0]; if (c) { App.sel = c.id; App.selIds = new Set([c.id]); App.setTime(c.start + c.dur * 0.4); } UI.refresh(); CutOut.open(); }], ['mvGrade', 'Color', 'Pick a look for all of it', () => { Moves.all_(); UI.openTool('moves'); }], ['sfx', 'Sounds', 'Whooshes and hits on your cuts', async () => { const k = await SoundLib.onCuts(Lessons.clips(), true, { amt: 0.7 }); UI.refresh(); toast(`Sounds on ${k} cuts. One Undo takes them off.`); }], ['flow', 'Play it again', 'Same clips, new take', () => this.open()], ['oldWord', 'Old letters', 'A word over a clip', () => SpaceEdit.word()]];
     UI.modal('That’s your edit: ' + n + (n === 1 ? ' clip' : ' clips'), el('div', { class: 'fl-after' }, T.map(([ic, a, b, fn]) => el('button', { 'data-next': ic, onclick: go(fn) }, el('i', { html: ICON[ic] || ICON.flow }), el('span', {}, el('b', {}, a), el('small', {}, b))))), [['Watch it', go(() => { App.setTime(0); Player.play(); }), 'primary']], 'flow-after');
   }
 };
