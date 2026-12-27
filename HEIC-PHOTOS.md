@@ -31,10 +31,11 @@ The original HEIC stays in the project (`m.blob`), so a project file still opens
 
 ## Checked
 
-- Four HEIC files, two of them real 12-megapixel iPhone photos (one portrait), match libheif's result in size, rotation and color. Average difference 1 to 3 out of 255.
-- Importing them in a copy of the 1.2 app works, and a device that can't decode them gets the plain message above.
-- Those tests used a stand-in for the video decoder, because the test machine has none for this format.
+- Four HEIC files, two of them real 12-megapixel iPhone photos (one portrait), opened with the real decoder in Chrome on a Windows PC. Size and rotation are right, colors are within about 2 steps out of 255 of libheif's, and the big ones take about 0.2 seconds.
+- That test caught a mistake in the first version of `heic.js`: iPhone photos came out with too much contrast, because the decoder assumed TV brightness range. The file now reads the range from the photo and states it. Its reading matches ffprobe on 100 files. Use the version in this branch now, not the first one.
+- Importing the photos works in a copy of the 1.2 app with a stand-in decoder. A device that can't decode them gets the plain message above.
 
 ## Still to check
 
 - A real Android phone.
+- The finished 1.2 build, once this is in its source.
