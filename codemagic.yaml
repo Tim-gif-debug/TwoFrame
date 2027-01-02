@@ -14,7 +14,7 @@ workflows:
     environment:
       vars:
         BUILD_ID: 1de5f477-ea7e-41c4-a66e-0e8861cad045
-        VERSION: "1.2"
+        VERSION: "1.2.1"
     scripts:
       - name: Submit for review
         script: |
@@ -185,7 +185,7 @@ workflows:
           cd ios/App
           agvtool new-version -all $BUILD_NUMBER
           # Version shown on the App Store. Bump this for each update.
-          agvtool new-marketing-version 1.2
+          agvtool new-marketing-version 1.2.1
       - name: Build
         script: |
           if ! xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App --export-options-plist "$HOME/export_options.plist"; then
@@ -219,7 +219,7 @@ workflows:
         PACKAGE_NAME: com.comicbookhistorians.twoframe
         ANDROID_APP_NAME: "Maximum Video Editor"
         # Version shown on Google Play. Bump this for each update.
-        VERSION_NAME: "1.2"
+        VERSION_NAME: "1.2.1"
       node: 22
       java: 21
     scripts:
