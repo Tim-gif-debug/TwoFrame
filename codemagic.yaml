@@ -219,7 +219,7 @@ workflows:
         PACKAGE_NAME: com.comicbookhistorians.twoframe
         ANDROID_APP_NAME: "Maximum Video Editor"
         # Version shown on Google Play. Bump this for each update.
-        VERSION_NAME: "1.2.1"
+        VERSION_NAME: "1.2.2"
       node: 22
       java: 21
     scripts:
@@ -253,6 +253,8 @@ workflows:
         script: |
           set -e
           cd android
+          # Stop here if the age range request did not make it into the app.
+          grep -rq "AgeRange.ask" app/src/main/java || { echo "The age range request is missing."; exit 1; }
           ./gradlew bundleRelease -PversionCode=$BUILD_NUMBER -PversionName=$VERSION_NAME
           # Google Play refuses a bundle that is not signed, so stop here rather than at the upload.
           jarsigner -verify app/build/outputs/bundle/release/app-release.aab | grep -q "jar verified" || { echo "The bundle is not signed. Check the uscb_upload_key keystore in Codemagic."; exit 1; }
