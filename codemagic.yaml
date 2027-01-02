@@ -14,7 +14,7 @@ workflows:
     environment:
       vars:
         BUILD_ID: 1de5f477-ea7e-41c4-a66e-0e8861cad045
-        VERSION: "1.2.1"
+        VERSION: "1.2.2"
     scripts:
       - name: Submit for review
         script: |
@@ -24,7 +24,7 @@ workflows:
             --release-type AFTER_APPROVAL \
             --cancel-previous-submissions \
             --locale en-US \
-            --whats-new @file:release-notes-1.2.txt
+            --whats-new @file:release-notes-1.2.2.txt
   ios-app-store:
     name: Maximum iOS build
     instance_type: mac_mini_m2
@@ -180,12 +180,19 @@ workflows:
             </dict>
           </dict></plist>
           EOF_EO
+      - name: Ask for the age range where the law requires it
+        # Needs the signing profile made above, so it runs after signing. Stops the build if Declared Age Range is off for this app ID.
+        script: |
+          set -e
+          node ios-agerange.cjs "$BUNDLE_ID" /tmp/pp.plist
+          grep -q "AgeRangeCheck.start()" ios/App/App/AppDelegate.swift
+          grep -q "declared-age-range" ios/App/App/App.entitlements
       - name: Set build number
         script: |
           cd ios/App
           agvtool new-version -all $BUILD_NUMBER
           # Version shown on the App Store. Bump this for each update.
-          agvtool new-marketing-version 1.2.1
+          agvtool new-marketing-version 1.2.2
       - name: Build
         script: |
           if ! xcode-project build-ipa --workspace ios/App/App.xcworkspace --scheme App --export-options-plist "$HOME/export_options.plist"; then
